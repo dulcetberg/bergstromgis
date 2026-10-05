@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>57 Square Miles of Asphalt &mdash; Brian Bergstrom</title>
+<meta name="description" content="I trained a model to find every surface parking lot in the six-county Chicago region from 2023 aerial photos. At least 148 km² is parking, OpenStreetMap is missing over half of it, and a quarter sits where the new state law bans parking minimums.">
+<link rel="canonical" href="https://bergstromgis.com/work/chicagoland-parking.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="57 Square Miles of Asphalt &mdash; Brian Bergstrom">
+<meta property="og:description" content="I trained a model to find every surface parking lot in the six-county Chicago region from 2023 aerial photos. At least 148 km² is parking, OpenStreetMap is missing over half of it, and a quarter sits where the new state law bans parking minimums.">
+<meta property="og:image" content="https://bergstromgis.com/images/chicagoland-parking.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Chicago and its inner suburbs on a near-black background, with every surface parking lot glowing coral, brightest along commercial corridors and around malls.">
+<meta property="og:url" content="https://bergstromgis.com/work/chicagoland-parking.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="57 Square Miles of Asphalt &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="I trained a model to find every surface parking lot in the six-county Chicago region from 2023 aerial photos. At least 148 km² is parking, OpenStreetMap is missing over half of it, and a quarter sits where the new state law bans parking minimums.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/chicagoland-parking.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figure.map img { max-height: 900px; object-fit: contain; object-position: left; }
+  .project-body figure.narrow { max-width: 680px; }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="redmap" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" result="gray"/>
+    <feComponentTransfer in="gray" result="normalized">
+      <feFuncR type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncG type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncB type="linear" slope="11.087" intercept="-3.348"/>
+    </feComponentTransfer>
+    <feComponentTransfer in="normalized">
+      <feFuncR type="table" tableValues="0.02 0.18 0.45 0.75 1.0"/>
+      <feFuncG type="table" tableValues="0.00 0.015 0.04 0.10 0.30"/>
+      <feFuncB type="table" tableValues="0.00 0.015 0.03 0.07 0.22"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-civic.html">&larr; Back to civic work</a>
+
+    <header class="project-header">
+      <span class="tag tag-civic">Civic &mdash; Independent Study</span>
+      <h1>57 Square Miles of Asphalt</h1>
+      <p class="subtitle">Mapping every surface parking lot in the six-county Chicago region from aerial photos, and how much of it sits where Chicago and Illinois just ended parking minimums.</p>
+      <div class="meta-row">
+        <span class="stat">Six counties, 9,705 km²</span>
+        <span class="stat">309 NAIP aerial images, 2023</span>
+        <span class="stat">A U-Net trained on a laptop GPU</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../chicagoland-parking/00-hero.webp" width="1200" height="630" alt="Map of Chicago and its inner suburbs on a near-black background, with every surface parking lot glowing coral, brightest along commercial corridors and around malls.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>148&nbsp;km²+</b><span>Surface parking, at least (57&nbsp;sq&nbsp;mi)</span></div><div><b>1.5%</b><span>Of the six counties' land</span></div><div><b>Over half</b><span>Missing from OpenStreetMap</span></div><div><b>24%</b><span>Of it inside the state law's zone</span></div></div>
+
+<h2 id="parking-minimums-are-gone-how-much-parking-is-there">Parking minimums are gone. How much parking is there?</h2>
+<p>For decades, almost every town in the Chicago area required new buildings to come with parking: so many spaces per apartment, per square foot of store, per restaurant seat. That's a big part of why the region looks the way it does.</p>
+<p>That's starting to change. On July 16, 2025, Chicago stopped requiring parking for new development near CTA and Metra stations and along its busiest bus lines. On June 1, 2026, the state went further. The Illinois People Over Parking Act bans parking minimums near rail stations and frequent bus routes in every municipality in the state, home rule or not.</p>
+<p>Neither law removes a single parking space. Developers can still build as much parking as they want, and existing lots stay put. What the laws change is who decides. So it's worth knowing what we're starting from: how much of the region is already parking lot, and how much of that sits where the rules just changed?</p>
+<p>Inside Chicago, there's a good answer already. In 2025, Shirin Qiam and Lewis Lehe at the University of Illinois used a similar machine-learning approach to map surface parking in 15 US cities, Chicago included, and published their data. The Parking Reform Network's Parking Lot Map measures downtowns from OpenStreetMap. But the laws now reach well past the city limits, and I couldn't find anything that covers every lot in the six-county region. So I made one.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<p>In 2023, <strong>at least 148 km² of the six-county region was surface parking. That's 57 square miles, or roughly 36,500 acres.</strong> It works out to <strong>1.5%</strong> of all the land in Cook, DuPage, Kane, Lake, McHenry and Will counties, farms and forest preserves included. It's an area about a quarter the size of the City of Chicago.</p>
+<p>That's a floor, and probably a low one. Inside Chicago, where I could check against a second, independent map, the real figure looks about one and a half times what my model found. If the suburbs are similar, the region's true total is more like 200 to 250 km² (80 to 100 square miles). I'd treat that range as a rough guide, not a measurement.</p>
+<p>A few more numbers from the analysis:</p>
+<ul><li><strong>Cook County is 2.9% parking and DuPage 2.6%.</strong> The outer counties are much lower because so much of them is still farmland: Lake 1.4%, Kane 0.9%, Will 0.8%, McHenry 0.4%.</li><li><strong>Chicago is at least 3.3% parking</strong>, about 19.7 km² (4,870 acres) by my model. Checked against a second map, it's closer to <strong>5%</strong>.</li><li><strong>OpenStreetMap, the biggest free map of the world, is missing at least half of it.</strong></li><li><strong>About a quarter of the region's surface parking (24%) sits where the new state law applies</strong>, even though that area is less than a tenth of the region's land.</li></ul>
+<figure class="map"><img src="../chicagoland-parking/01-region.webp" width="1043" height="1293" loading="lazy" alt="Map of the six-county Chicago region with each 100 meter square colored by how much of it is surface parking. The brightest clusters follow expressways, malls and commercial strips; McHenry, Kane and Will counties are mostly dark farmland."><figcaption>Every 100 m square in the six counties, colored by the share the model marks as surface parking. The model misses some lots, so read the brightness as a floor.</figcaption></figure>
+<h2 id="how-i-measured-it">How I measured it</h2>
+<p>The raw material is <strong>NAIP</strong>, the National Agriculture Imagery Program: aerial photos the USDA flies over every state every few years. The 2023 Illinois flight is sharp enough to see individual parking stripes. I read it at 60 cm per pixel, with four bands (red, green, blue and near-infrared). For the six counties, that's 309 images and about 95 GB.</p>
+<p>Nobody is going to trace 57 square miles of parking lots by hand, so I trained a computer to do it. The model is a <strong>U-Net</strong>, a kind of neural network built for exactly this job: look at an image and label every pixel, here "parking" or "not parking."</p>
+<figure class="wide"><img src="../chicagoland-parking/02-example.webp" width="1556" height="826" loading="lazy" alt="Two copies of the same aerial photo of Woodfield Mall in Schaumburg. On the right, the mall&#x27;s parking lots and the office-park lots around it are shaded coral, while the buildings, roads and grass are left plain."><figcaption>Woodfield Mall, Schaumburg. Left: the NAIP 2023 photo the model reads. Right: what it marks as surface parking. Buildings, roads and landscaping are left out.</figcaption></figure>
+<p>To learn what a parking lot looks like, a model needs examples. I used parking lots that volunteers have already drawn in OpenStreetMap (OSM). OSM's parking coverage is patchy, so I trained only on the places where it looked careful: tiles where mappers had drawn the aisles <em>inside</em> the lots, which is a sign somebody took their time. I also added tiles of plain fields and woods so the model would learn what "definitely nothing here" looks like. That came to about 7,000 training tiles, each 300 m on a side.</p>
+<p>The training ran on my gaming laptop's GPU, an RTX 2060. Once trained, the model labeled the whole region in 53 minutes.</p>
+<p>Then I checked its work by eye, twice:</p>
+<ol><li><strong>48 random tiles held back from training.</strong> I graded each one against the photo. The model got 42 right. On the rest, it more often <em>missed</em> real parking than invented fake parking. So every total in this post should be read as a <strong>floor</strong>.</li><li><strong>24 random spots where the model found parking that OSM doesn't have.</strong> More on this below.</li><li><strong>24 random spots where my map and a second, independent map of Chicago disagree.</strong> That one told me how big the floor problem is. It's the next section.</li></ol>
+<h2 id="checking-against-a-second-map">Checking against a second map</h2>
+<p>UIUC's map of Chicago gave me something rare: a second, independent answer to the same question. Their model used different imagery (Google satellite tiles), different training data and a different network, so comparing the two is a real test.</p>
+<p>The two maps agree on <strong>where</strong> the parking is. Across Chicago's 77 community areas, their parking shares line up closely (a correlation of 0.81), and about 72% of the parking my model found sits within 3 meters of parking on theirs. They disagree on <strong>how much</strong>. UIUC's map has 27.4 km² of surface parking in the city, and mine has 19.7.</p>
+<p>To find out which map was right where they disagreed, I pulled 12 random spots where only UIUC saw parking and 12 where only my model did, and checked each against the 2023 photo.</p>
+<ul><li><strong>Not one of the 24 was a false alarm.</strong> Every disagreement was either a real lot the other map missed, a mix, or a site that had changed between the two image dates.</li><li>Where only UIUC saw parking, <strong>10 of 12 were real lots</strong> my model missed.</li><li>Where only my model saw parking, <strong>8 of 12 were real lots</strong> UIUC missed.</li></ul>
+<p>Adding it up, Chicago has roughly <strong>30.6 km² of surface parking</strong> (somewhere between about 27 and 33), or <strong>5.1% of the city's land</strong>. My model found about two-thirds of that. UIUC's found about nine-tenths. Even 30.6 km² is a floor, since it only counts lots that at least one of the two models caught.</p>
+<figure class="narrow"><img src="../chicagoland-parking/05-uiuc.webp" width="903" height="934" loading="lazy" alt="Scatter plot of Chicago&#x27;s 77 community areas comparing this project&#x27;s parking share with the UIUC map&#x27;s. Most dots sit below the line of equality, close to it and in the same order, with Brighton Park above the line and Pullman well below."><figcaption>Each dot is one of Chicago's 77 community areas. The two maps rank places the same way (correlation 0.81), but most dots sit below the dashed line: my model finds less parking than UIUC's.</figcaption></figure>
+<p>So when I say "at least" in this post, I mean it. The good news for the rest of the analysis is that the two maps agree on where parking is concentrated. Comparisons between places, like near transit vs. not, hold up better than the raw totals do.</p>
+<h2 id="where-the-parking-is">Where the parking is</h2>
+<p>The heaviest concentrations are the places you'd guess: malls, office parks, big-box strips, industrial areas and the land around stadiums.</p>
+<p>Among towns of at least 5 km², the most paved over are <strong>Bedford Park (7.8%)</strong>, <strong>Crestwood (7.6%)</strong>, <strong>Niles (7.2%)</strong>, <strong>Matteson (7.1%)</strong>, <strong>Vernon Hills (6.6%)</strong> and <strong>Schaumburg (6.3%)</strong>. In total acreage, Chicago is far ahead, followed by <strong>Joliet</strong>, <strong>Naperville</strong>, <strong>Aurora</strong> and <strong>Schaumburg</strong>.</p>
+<p>Inside Chicago, the community areas with the highest parking share are <strong>Douglas</strong> (9.8%, which includes the Illinois Institute of Technology campus and its lots), <strong>Armour Square</strong> (8.9%, home of the White Sox's Rate Field), <strong>Brighton Park</strong> (8.8%), <strong>Pullman</strong> (8.2%) and <strong>Archer Heights</strong> (8.2%).</p>
+<p>O'Hare has the most parking of any community area by total area, about 1.4 km². But the airport is so big, and so much of it is runway, that its <em>share</em> (4.0%) doesn't make the top ten.</p>
+<figure class="map"><img src="../chicagoland-parking/03-chicago.webp" width="962" height="626" loading="lazy" alt="Map of Chicago&#x27;s community areas shaded by surface parking share, brightest in Douglas, Armour Square, Brighton Park, Archer Heights, the Near West Side and Pullman."><figcaption>Chicago's community areas by share of land in surface parking (my model, a floor).</figcaption></figure>
+<h2 id="openstreetmap-has-half-of-it-at-most">OpenStreetMap has half of it, at most</h2>
+<p>This was the finding I didn't expect.</p>
+<p>OSM is the free, volunteer-built map behind thousands of apps, including a lot of humanitarian work I do. Of the parking the model found, only <strong>about 47%</strong> lines up with a lot that's already in OSM. The other <strong>79 km²</strong>, roughly 19,500 acres, has no OSM parking lot under it at all. And since the model itself misses some lots, OSM's share of the <em>real</em> total is lower still.</p>
+<p>That raised an obvious question: is the model just wrong? So I pulled 24 random spots from the model-only area, weighted by size, and graded each against the photo.</p>
+<ul><li><strong>20 of 24 were real car parking lots</strong> that nobody had mapped.</li><li>1 was a truck yard, 1 a mix of cars and trucks, and 2 were roads the model mistook for lots.</li></ul>
+<p>With only 24 samples there's real uncertainty, but the conclusion holds: somewhere between about 50 and 75 km² of real, unmapped car parking is sitting in the region's imagery.</p>
+<p>OSM coverage is worst in <strong>Will County</strong>, where it has only about <strong>26%</strong> of the parking the model found. Joliet alone has about 3.9 km² of parking OSM doesn't show.</p>
+<p><strong>One caveat about freight.</strong> The places with the very lowest OSM coverage cluster around intermodal rail yards, where containers and trailers are parked in rows that look a lot like a parking lot from above: Elwood (9%), Northlake (5%), parts of Joliet and Brighton Park near the Corwith yard. I checked eight of those hotspots, and half were truck and container yards. So in those few places, part of the "unmapped parking" is really freight. Across the region as a whole, though, the random sample says it's mostly ordinary lots.</p>
+<figure class="map"><img src="../chicagoland-parking/04-osm-gaps.webp" width="1043" height="1347" loading="lazy" alt="Map of the region&#x27;s municipalities shaded by how much of their parking is missing from OpenStreetMap. Many Will County and far south suburban towns are brightest, meaning most of their lots are unmapped."><figcaption>How much of each town's parking has no OpenStreetMap lot under it. Brighter means bigger gaps. Towns with less than 0.1 km² of parking are left blank.</figcaption></figure>
+<h2 id="chicago-s-2025-rule">Chicago's 2025 rule</h2>
+<p>Chicago's ordinance (O2025-0015577) removed parking minimums in what it calls <strong>transit-served locations</strong>:</p>
+<ul><li>within <strong>2,640 feet (half a mile)</strong> of a CTA or Metra rail station, or</li><li>within <strong>1,320 feet (a quarter mile)</strong> of the CTA bus corridors listed in Table 17-17-0400-B of the zoning code,</li></ul>
+<p>except in the Downtown districts, which kept their own rules.</p>
+<p>To map that area, I matched the table's 225 bus segments, each written as a street between two cross streets, to the actual streets in OSM, and combined them with the rail station buffers.</p>
+<p>The result is bigger than most people would guess. <strong>The rule covers about 420 km², or 70% of Chicago's land.</strong> And it holds <strong>71% of the city's surface parking: about 14.1 km², or 3,470 acres.</strong></p>
+<p>Land near transit isn't much less parking-heavy than the rest of the city: 3.35% of the transit-served area is surface parking, compared with 3.13% everywhere else. A lot of that is commercial strips along the same bus corridors that put the land inside the rule.</p>
+<h2 id="the-state-law-reaches-the-suburbs">The state law reaches the suburbs</h2>
+<p>The <strong>People Over Parking Act</strong> works differently. Instead of a fixed list of streets, it uses a frequency test. Parking minimums are banned within:</p>
+<ul><li><strong>half a mile</strong> of any rail station (CTA, Metra, South Shore or Amtrak), and of any spot where two frequent bus routes cross, and</li><li><strong>an eighth of a mile</strong> of any street where buses come every 15 minutes or better during the morning and evening rush.</li></ul>
+<p>The Northern Illinois Transit Authority (NITA) published the official map of where that applies. It covers <strong>938 km², about 10% of the region's land, but 24% of its surface parking</strong>: about <strong>35.8 km², or 8,850 acres</strong>.</p>
+<figure class="map"><img src="../chicagoland-parking/07-popa-map.webp" width="1061" height="1488" loading="lazy" alt="Map of the region with the People Over Parking Act area shaded teal over the parking map: half-mile circles around Metra stations reaching out to the far suburbs, and a dense web of bus corridors and station circles across Chicago and the inner suburbs."><figcaption>Teal: where the People Over Parking Act bans parking minimums, from NITA's official map. Beads along the Metra lines are half-mile station circles; the web in and near Chicago is frequent bus corridors.</figcaption></figure>
+<p>In the suburbs, the law covers 468 km² that holds about <strong>20 km² (4,940 acres)</strong> of surface parking. Inside that zone, <strong>4.5%</strong> of the land in incorporated towns is surface parking. In the same towns, outside the zone, it's <strong>2.6%</strong>. The pattern repeats in every county: land near transit has more parking, not less. That makes sense. Train stations come with commuter lots, and frequent bus routes run along the busiest commercial streets.</p>
+<p>The suburbs with the most parking inside the zone are <strong>Schaumburg</strong> (about 170 acres), <strong>Orland Park</strong> (160), <strong>Oak Lawn</strong> (150), <strong>Skokie</strong> (140) and <strong>Des Plaines</strong> (120).</p>
+<p>Schaumburg and Oak Brook stand out for another reason. Inside the zone, about <strong>a fifth of their land is parking lot</strong>. That's because Pace buses meet at <strong>Woodfield Mall</strong> and <strong>Oakbrook Center</strong>. Where several routes add up to a bus every 15 minutes, NITA counts the stop as a transportation hub and draws a half-mile circle around it. Those two circles are mostly mall parking. If any surface lots in the suburbs are going to be redeveloped without having to replace every space, these are good candidates.</p>
+<figure class="narrow"><img src="../chicagoland-parking/06-popa-towns.webp" width="1164" height="691" loading="lazy" alt="Bar chart of the twelve suburbs with the most surface parking inside the People Over Parking Act area, led by Schaumburg at 168 acres and Orland Park at 164 acres."><figcaption>Suburbs with the most 2023 surface parking inside the People Over Parking Act area, with the share of each town's land inside the zone that is parking.</figcaption></figure>
+<h2 id="in-chicago-the-two-rules-overlap">In Chicago, the two rules overlap</h2>
+<p>Inside the city, both laws now apply, and they don't cover quite the same ground.</p>
+<ul><li><strong>Both rules:</strong> 402 km²</li><li><strong>State law only:</strong> 67 km². This includes all of the Downtown districts the city left out (62 acres of surface parking there) and frequent bus routes that weren't in the city's 2022 table.</li><li><strong>City rule only:</strong> 18 km², mostly listed bus corridors where service doesn't meet the state's 15-minute test.</li></ul>
+<p>Together, <strong>one rule or the other now covers 81% of Chicago's land and 82% of its surface parking.</strong></p>
+<figure class="map"><img src="../chicagoland-parking/08-chicago-rules.webp" width="975" height="1188" loading="lazy" alt="Map of Chicago showing where the city&#x27;s 2025 ordinance and the state law each remove parking minimums. Most of the city is coral, covered by both; ochre patches covered only by the state law include the Loop; thin teal strips are city-only bus corridors."><figcaption>Where each rule removes parking minimums in Chicago. The Loop's Downtown districts, which the city's rule left out, are covered by the state law.</figcaption></figure>
+<h2 id="what-this-is-and-what-it-isn-t">What this is, and what it isn't</h2>
+<ul><li><strong>It's a baseline, not a before and after.</strong> The imagery is from 2023, before either law. Whether these laws actually shrink the region's parking will take years to show up, and a future NAIP flight could measure it with the same model.</li><li><strong>It only counts surface lots.</strong> Garages, underground parking and curb parking are invisible from the air or deliberately left out.</li><li><strong>The totals are a floor.</strong> On every check I did, the model missed more real parking than it made up. In Chicago it found about two-thirds of what's there.</li><li><strong>Comparisons between places assume the model misses lots at a similar rate everywhere.</strong> The close match with UIUC's map across Chicago's community areas suggests it mostly does, but I haven't checked that in the suburbs.</li><li><strong>Lots aren't wasted land by definition.</strong> Some are full every day. This measures how much land is parking, not whether it's needed.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<p>Everything is open: NAIP 2023 from Microsoft's Planetary Computer, OpenStreetMap, Census boundaries, CTA and Metra GTFS, NITA's POPA layer, and Chicago's zoning code. The notebooks that do every step, from downloading imagery to the final tables, are on <a href="https://github.com/dulcetberg/chicagoland-parking">GitHub</a>.</p>
+<p>If you map in OpenStreetMap, the model-only lots are a ready-made to-do list, and I'm happy to share them.</p>
+
+    <div class="evidence-panel">
+      <p>Every step is a notebook in the repo, from downloading the imagery and training the model to the zonal statistics,
+      the transit-served areas and the two hand-graded checks.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/chicagoland-parking" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
