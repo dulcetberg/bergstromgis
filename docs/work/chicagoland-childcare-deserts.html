@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicagoland's Childcare Deserts Are in the Suburbs, and the Middle Class Is Hit Hardest &mdash; Brian Bergstrom</title>
+<meta name="description" content="About 1 in 4 kids under 5 in Chicagoland lives in a childcare desert, even with a 10-minute drive. The deserts are mostly in the suburbs, middle-income neighborhoods have it worst, and half of suburban households without a car can&#x27;t reach enough licensed childcare by transit.">
+<link rel="canonical" href="https://bergstromgis.com/work/chicagoland-childcare-deserts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Chicagoland's Childcare Deserts Are in the Suburbs, and the Middle Class Is Hit Hardest &mdash; Brian Bergstrom">
+<meta property="og:description" content="About 1 in 4 kids under 5 in Chicagoland lives in a childcare desert, even with a 10-minute drive. The deserts are mostly in the suburbs, middle-income neighborhoods have it worst, and half of suburban households without a car can&#x27;t reach enough licensed childcare by transit.">
+<meta property="og:image" content="https://bergstromgis.com/images/chicagoland-childcare-deserts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark map of the six Chicagoland counties by census tract, blue where there is enough licensed childcare within a 10-minute drive and orange where there isn&#x27;t. Chicago is mostly blue; large orange areas cover McHenry, Kane and Will counties.">
+<meta property="og:url" content="https://bergstromgis.com/work/chicagoland-childcare-deserts.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chicagoland's Childcare Deserts Are in the Suburbs, and the Middle Class Is Hit Hardest &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="About 1 in 4 kids under 5 in Chicagoland lives in a childcare desert, even with a 10-minute drive. The deserts are mostly in the suburbs, middle-income neighborhoods have it worst, and half of suburban households without a car can&#x27;t reach enough licensed childcare by transit.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/chicagoland-childcare-deserts.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Chicagoland's Childcare Deserts Are in the Suburbs, and the Middle Class Is Hit Hardest</h1>
+      <p class="subtitle">453,885 kids under 5, 201,085 licensed childcare slots, and what changes when you measure by drive time and by bus.</p>
+      <div class="meta-row">
+        <span class="stat">453,885 kids under 5</span><span class="stat">201,085 licensed slots</span><span class="stat">1 in 4 kids live in a desert even by car</span><span class="stat">49% of suburban families with no car can&#x27;t reach care by transit</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../chicagoland-childcare-deserts/00-hero.webp" width="1200" height="630" alt="Dark map of the six Chicagoland counties by census tract, blue where there is enough licensed childcare within a 10-minute drive and orange where there isn&#x27;t. Chicago is mostly blue; large orange areas cover McHenry, Kane and Will counties.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>27%</b><span>Of kids under 5 live in a childcare desert, even with a 10-minute drive</span></div><div><b>42%</b><span>Of kids in middle-income suburban neighborhoods live in one</span></div><div><b>49%</b><span>Of suburban households without a car can't reach enough care by transit</span></div><div><b>10,700</b><span>More licensed slots would lift every desert to 3 kids per slot</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>A <strong>childcare desert</strong> is a place with too many young children for the licensed childcare nearby. The usual definition, from the Center for American Progress, is more than three kids under 5 for every licensed slot.</p>
+<p>I counted every licensed daycare center and home in the six Chicagoland counties (Cook, DuPage, Kane, Lake, McHenry and Will), measured how many slots families can reach by car and by transit, and compared that to the number of young kids who live there.</p>
+<p>What I found:</p>
+<ul><li><strong>About 1 in 4 kids under 5 lives in a childcare desert, even if their family has a car.</strong> With a 10-minute drive, it's 27%. With 15 minutes, it's still 20%.</li><li><strong>The deserts are mostly in the suburbs.</strong> By car, 35% of suburban kids live in one, compared to 9% in Chicago. Will and Kane counties are the worst.</li><li><strong>Middle-income neighborhoods have it worst.</strong> That's true in the suburbs and in Chicago. The poorest and richest areas both do better.</li><li><strong>Suburban families without a car are mostly stuck.</strong> About half of suburban households with no car live where transit can't reach enough childcare. In Chicago, it's 8%.</li></ul>
+<h2 id="what-i-measured">What I measured</h2>
+<p><strong>Childcare:</strong> the Illinois Department of Children and Family Services (DCFS) keeps a public list of every licensed provider. I took every open provider in the six counties: <strong>5,292 providers with 201,085 slots</strong>. That includes:</p>
+<ul><li>1,994 daycare centers (173,756 slots)</li><li>2,752 family daycare homes (20,945 slots)</li><li>546 group daycare homes (6,384 slots)</li></ul>
+<p>I found each provider's location from its address. Daycare homes are people's houses, so they don't appear on any map here.</p>
+<p><strong>Kids:</strong> the number of children under 5 in each census tract, from the Census Bureau's American Community Survey (2020 to 2024). There are 453,885 of them.</p>
+<p><strong>Travel:</strong> drive times and transit trips (CTA, Pace and Metra) from every neighborhood (census block group) to every provider, leaving between 7 and 8 am on a weekday.</p>
+<h2 id="three-ways-to-count-a-desert">Three ways to count a desert</h2>
+<p>The standard method counts the slots inside each census tract and divides the kids by them. By that measure, <strong>55% of Chicagoland's young kids live in a childcare desert</strong>.</p>
+<p>But that number is too high. Families don't stop at the tract line. A tract with no daycare might have three of them across the street. So I tried two better ways of counting.</p>
+<p><strong>First, everything within about 2 miles.</strong> I counted every slot within 3 km in a straight line. Each provider's slots are shared among all the kids who live near it, so a big center surrounded by thousands of kids doesn't get counted as enough for all of them. This method has a name, the "two-step floating catchment", and it's the standard way researchers measure access to doctors and clinics. By this count, <strong>31% of kids live in a desert</strong>.</p>
+<p><strong>Second, real travel times.</strong> Two miles is a short trip in the suburbs and a long one without a car. So I did the same count using actual drive times and transit trips.</p>
+<div class="scroll"><table><thead><tr><th></th><th class="num">2 miles</th><th class="num">10-min drive</th><th class="num">15-min drive</th><th class="num">30 min by transit</th></tr></thead><tbody><tr><td>All six counties</td><td class="num">31%</td><td class="num">27%</td><td class="num">20%</td><td class="num">49%</td></tr><tr><td>Chicago</td><td class="num">14%</td><td class="num">9%</td><td class="num">4%</td><td class="num">17%</td></tr><tr><td>Suburbs</td><td class="num">40%</td><td class="num">35%</td><td class="num">28%</td><td class="num">63%</td></tr></tbody></table></div>
+<p>The drive times are best case: they assume no traffic.</p>
+<h2 id="a-car-helps-but-not-enough">A car helps, but not enough</h2>
+<figure class=""><a href="../chicagoland-childcare-deserts/01-drive-map.webp" title="Open full size"><img src="../chicagoland-childcare-deserts/01-drive-map.webp" width="1200" height="1560" loading="lazy" alt="Map of Cook, DuPage, Kane, Lake, McHenry and Will counties by census tract, shaded by kids under 5 per licensed childcare slot within a 10-minute drive. Blue tracts have fewer than 3 kids per slot; orange tracts are deserts with 3 or more. Chicago and the inner suburbs are mostly blue. Most of McHenry, western Kane and southern Will are orange."></a><figcaption>Kids under 5 per licensed slot within a 10-minute drive, by census tract. Orange tracts are childcare deserts: more than 3 kids per slot. The white line is the Chicago city limit. Click to open full size.</figcaption></figure>
+<p>Driving does shrink the deserts. But even with a 15-minute drive to daycare and back every morning, <strong>1 in 5 young kids</strong> still lives in a desert.</p>
+<p>The counties are very different:</p>
+<div class="scroll"><table><thead><tr><th></th><th class="num">2 miles</th><th class="num">10-min drive</th><th class="num">15-min drive</th></tr></thead><tbody><tr><td>Cook</td><td class="num">25%</td><td class="num">20%</td><td class="num">15%</td></tr><tr><td>DuPage</td><td class="num">34%</td><td class="num">27%</td><td class="num">17%</td></tr><tr><td>Lake</td><td class="num">32%</td><td class="num">25%</td><td class="num">14%</td></tr><tr><td>McHenry</td><td class="num">29%</td><td class="num">37%</td><td class="num">33%</td></tr><tr><td>Kane</td><td class="num">60%</td><td class="num">48%</td><td class="num">33%</td></tr><tr><td>Will</td><td class="num">56%</td><td class="num">53%</td><td class="num">55%</td></tr></tbody></table></div>
+<p><strong>Will County doesn't get better by car.</strong> Half of its young kids live in a desert no matter how far you let parents drive. A longer drive reaches more daycares, but it also brings in more families competing for the same slots, and in Will County those cancel out.</p>
+<p><strong>McHenry gets worse by car</strong> than by the 2-mile count. Its towns are spread out, so a 10-minute drive reaches more families than it reaches daycares.</p>
+<h2 id="the-squeezed-middle">The squeezed middle</h2>
+<figure class=""><a href="../chicagoland-childcare-deserts/02-income.webp" title="Open full size"><img src="../chicagoland-childcare-deserts/02-income.webp" width="1200" height="840" loading="lazy" alt="Two bar charts of the share of kids under 5 living in a childcare desert within a 10-minute drive, by neighborhood income from the lowest fifth to the highest. Chicago: 1%, 11%, 22%, 17% and 6%. Suburbs: 27%, 37%, 42%, 36% and 30%. In both, the middle group is highest."></a><figcaption>Census tracts split into five equal groups by median household income, across all six counties. Click to open full size.</figcaption></figure>
+<p>I split neighborhoods into five equal groups by median household income. Here's the share of young kids living in a desert with a 10-minute drive:</p>
+<div class="scroll"><table><thead><tr><th>Neighborhood income</th><th class="num">Median</th><th class="num">Chicago</th><th class="num">Suburbs</th></tr></thead><tbody><tr><td>Lowest fifth</td><td class="num">$49,700</td><td class="num">1%</td><td class="num">27%</td></tr><tr><td>Second</td><td class="num">$73,000</td><td class="num">11%</td><td class="num">37%</td></tr><tr><td>Middle</td><td class="num">$91,600</td><td class="num">22%</td><td class="num">42%</td></tr><tr><td>Fourth</td><td class="num">$115,600</td><td class="num">17%</td><td class="num">36%</td></tr><tr><td>Highest fifth</td><td class="num">$161,900</td><td class="num">6%</td><td class="num">30%</td></tr></tbody></table></div>
+<p>In both Chicago and the suburbs, <strong>middle-income neighborhoods are the most likely to be deserts</strong>. The poorest and richest neighborhoods both do better.</p>
+<p>This data can't say why. One likely reason: poorer neighborhoods have more publicly funded programs like Head Start, and richer ones can support private daycare at high prices. Families in the middle earn too much for public help but may not be a big enough market for private centers.</p>
+<h2 id="no-car-no-care">No car, no care</h2>
+<figure class=""><a href="../chicagoland-childcare-deserts/03-transit-map.webp" title="Open full size"><img src="../chicagoland-childcare-deserts/03-transit-map.webp" width="1200" height="1560" loading="lazy" alt="The same six-county map, shaded by kids under 5 per licensed slot within 30 minutes by transit. Chicago stays mostly blue, but almost all of the suburbs outside a few rail corridors turn orange."></a><figcaption>Kids under 5 per licensed slot within 30 minutes by CTA, Pace or Metra, leaving between 7 and 8 am on a weekday. Orange tracts are childcare deserts. Click to open full size.</figcaption></figure>
+<p>About 266,000 Chicago households and 116,000 suburban households don't have a car. In Chicago, that's a quarter of all households. In the suburbs, it's about 1 in 18.</p>
+<p>For a family without a car, the question is what they can reach by bus, train and walking. With a 30-minute trip:</p>
+<ul><li><strong>In Chicago, 8%</strong> of households without a car live in a childcare desert (about 22,000 households).</li><li><strong>In the suburbs, 49%</strong> do (about 57,000 households).</li></ul>
+<p>Chicago's transit system makes up for a lot. In the suburbs, without a car, half of these families are cut off from enough childcare.</p>
+<h2 id="where-it-s-worst">Where it's worst</h2>
+<p>These are the places that would need the most new slots to get out of desert status (three kids per slot or better), using a 10-minute drive:</p>
+<ol><li><strong>Pingree Grove</strong> (Kane County): 478 kids under 5, and <strong>not one licensed slot within a 10-minute drive</strong>. It would need about 160 slots.</li><li><strong>Joliet</strong> (Will County): about 140 slots short in one neighborhood alone.</li><li><strong>Unincorporated Will County</strong>: about 140 slots short.</li><li><strong>Unincorporated Cook County</strong>: about 135 slots short.</li><li><strong>New Lenox</strong> (Will County): about 115 slots short.</li><li><strong>Justice</strong> (Cook County): about 115 slots short.</li></ol>
+<p>Others near the top: unincorporated Kane County, Hampshire, Hickory Hills, Romeoville and Homer Glen.</p>
+<p>Across every desert neighborhood, <strong>about 10,700 more slots</strong> would bring all of them to three kids per slot. That's about 5% more than exist today. It's a real gap, but not an impossible one. Most of it is in Cook (4,600) and Will (2,400).</p>
+<h2 id="what-this-doesn-t-count">What this doesn't count</h2>
+<ul><li><strong>Only licensed care.</strong> Many families use relatives, neighbors or care that doesn't need a license. Pre-K classes run inside public schools, including Chicago Public Schools, aren't licensed by DCFS either. That probably makes Chicago's supply look smaller than it is.</li><li><strong>Slots aren't vacancies.</strong> A center licensed for 100 kids may be full. Some slots are for older kids before and after school.</li><li><strong>All ages are lumped together.</strong> Infant and toddler care is the hardest to find and the most expensive, and this count treats a baby slot the same as a preschool slot. The gap for babies is almost certainly worse.</li><li><strong>No traffic.</strong> Drive times assume empty roads, so real morning drives reach fewer daycares.</li><li><strong>Neighborhood averages.</strong> Each tract gets one number. A family at the edge of a tract may be better or worse off.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul><li>Childcare providers: Illinois DCFS Sunshine provider list, pulled December 2026.</li><li>Children and income: American Community Survey 2020 to 2024 (5-year).</li><li>Households without a car: same survey, by block group.</li><li>Transit: CTA, Pace and Metra GTFS schedules for December 2026.</li><li>Roads: OpenStreetMap.</li><li>Travel times: r5py.</li><li>Desert definition: Center for American Progress.</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/chicagoland-childcare-deserts">github.com/dulcetberg/chicagoland-childcare-deserts</a></p>
+
+    <div class="evidence-panel">
+      <p>The two notebooks and the figure script are in the repo, from the DCFS provider list and geocoding to
+      the travel-time routing, the catchment math and the figures.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/chicagoland-childcare-deserts" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
