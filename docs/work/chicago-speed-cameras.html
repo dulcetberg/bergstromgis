@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago's Speed Cameras Mostly Miss Its Deadliest Streets &mdash; Brian Bergstrom</title>
+<meta name="description" content="Since 2018, 1,157 people have been killed in Chicago crashes. The city&#x27;s speed cameras mostly miss the deadliest streets on the West Side, even though state law would allow cameras there. New cameras show signs of cutting serious crashes nearby, and 28% of deaths happen when no camera may run.">
+<link rel="canonical" href="https://bergstromgis.com/work/chicago-speed-cameras.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Chicago's Speed Cameras Mostly Miss Its Deadliest Streets &mdash; Brian Bergstrom">
+<meta property="og:description" content="Since 2018, 1,157 people have been killed in Chicago crashes. The city&#x27;s speed cameras mostly miss the deadliest streets on the West Side, even though state law would allow cameras there. New cameras show signs of cutting serious crashes nearby, and 28% of deaths happen when no camera may run.">
+<meta property="og:image" content="https://bergstromgis.com/images/chicago-speed-cameras.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark map of Chicago divided into hexagons shaded blue by the number of serious crashes, brightest downtown and on the West Side, with orange dots for speed cameras. Several of the brightest West Side hexagons are outlined and have no camera.">
+<meta property="og:url" content="https://bergstromgis.com/work/chicago-speed-cameras.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chicago's Speed Cameras Mostly Miss Its Deadliest Streets &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="Since 2018, 1,157 people have been killed in Chicago crashes. The city&#x27;s speed cameras mostly miss the deadliest streets on the West Side, even though state law would allow cameras there. New cameras show signs of cutting serious crashes nearby, and 28% of deaths happen when no camera may run.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/chicago-speed-cameras.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Chicago's Speed Cameras Mostly Miss Its Deadliest Streets</h1>
+      <p class="subtitle">Nine years of serious crashes, 209 speed cameras, and the state law that decides where a camera can go and when it can run.</p>
+      <div class="meta-row">
+        <span class="stat">17,502 serious crashes since 2018</span><span class="stat">1,157 people killed</span><span class="stat">209 speed cameras</span><span class="stat">28% of deaths happen when no camera may run</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../chicago-speed-cameras/00-hero.webp" width="1200" height="630" alt="Dark map of Chicago divided into hexagons shaded blue by the number of serious crashes, brightest downtown and on the West Side, with orange dots for speed cameras. Several of the brightest West Side hexagons are outlined and have no camera.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>17,502</b><span>Crashes that killed or seriously injured someone since 2018</span></div><div><b>1,157</b><span>People killed in those crashes</span></div><div><b>17%</b><span>Fewer serious crashes near new cameras than expected (not yet conclusive)</span></div><div><b>28%</b><span>Of deaths happen late at night, when no camera may legally run</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Since 2018, Chicago police have recorded <strong>17,502 crashes in which someone was killed or seriously injured</strong>. Traffic safety people call these KSI crashes. They killed 1,157 people.</p>
+<p>I wanted to know three things: whether the city's speed cameras are where those crashes happen, whether the newest cameras made their streets safer, and whether state law would even let the city put a camera where people are dying.</p>
+<p>The answers:</p>
+<ul><li><strong>The cameras aren't concentrated where people are hurt.</strong> About 11% of KSI crashes happened within a quarter mile of a running camera. About 12% of the city's land is that close to one. The deadliest stretch of the city, the West Side from Garfield Park to Austin, has very few cameras.</li><li><strong>The new cameras probably help, but it's too early to be sure.</strong> Near the 42 cameras added in 2023 and 2025, serious crashes fell about 17% more than at similar places without a camera, and about 30% more right next to the camera. None of the results clears the bar for statistical certainty yet.</li><li><strong>The law isn't what keeps cameras off the West Side.</strong> Almost all of those deadly streets are close enough to a school or park to qualify. The law's real limit is the clock: cameras can't run late at night, when <strong>28% of the deaths</strong> happen.</li></ul>
+<h2 id="what-i-measured">What I measured</h2>
+<p>All of the data comes from the City of Chicago's open data portal:</p>
+<ul><li><strong>Crashes:</strong> every crash reported to the Chicago police since 2018 in which someone was killed or had an "incapacitating injury". The police switched to electronic crash reports district by district through 2017, so earlier years are incomplete.</li><li><strong>Cameras:</strong> the locations of all 209 speed cameras and the date each one started issuing tickets. Many locations have two cameras, one for each direction, so I grouped cameras within 100 m of each other into <strong>173 camera sites</strong>.</li><li><strong>Tickets:</strong> monthly ticket counts for every camera.</li></ul>
+<p>Most of the analysis compares places: within 400 m of a camera site (about a quarter mile) versus everywhere else.</p>
+<h2 id="where-people-get-hurt">Where people get hurt</h2>
+<figure class=""><a href="../chicago-speed-cameras/01-ksi-map.webp" title="Open full size"><img src="../chicago-speed-cameras/01-ksi-map.webp" width="1200" height="1560" loading="lazy" alt="Map of Chicago in hexagons shaded from dark to light blue by the number of crashes that killed or seriously injured someone since 2018, with orange dots for the 173 speed camera sites. The brightest hexagons are downtown and on the West Side around Garfield Park; the outlined West Side hexagons, among the worst in the city, have no camera nearby."></a><figcaption>Crashes that killed or seriously injured someone, 2018 to November 2026, in hexagons of about 0.74 km². Outlined: places in the city's worst 25 with no camera within 700 m. Click to open full size.</figcaption></figure>
+<p>The worst places fall into two groups.</p>
+<p><strong>Downtown</strong> has the most serious crashes: Lower Wacker, Michigan and State, the Loop. A lot of them involve pedestrians, and a smaller share of them kill someone. That fits crowded streets and slower traffic.</p>
+<p><strong>The West Side</strong> has fewer crashes but more of them are deadly. Three neighboring areas in West Garfield Park, along Madison, Lake and Congress around Pulaski and Kostner, each had <strong>10 or 11 people killed</strong> since 2018. That's the highest in the city, matched only by State Street at 69th in Greater Grand Crossing. Next door in Austin, Cicero and Madison had 8 more. These are wide, fast streets, exactly what speed cameras are meant for.</p>
+<p>Of the 25 worst places in the city, 13 have no camera within about 700 m.</p>
+<p>Across the whole city, a third of KSI crashes involve someone outside a car: pedestrians make up 24% and cyclists 9%.</p>
+<p>Serious crashes have been falling. KSI crashes held steady at about 2,000 to 2,250 a year through 2023, then dropped to 1,573 in 2025. Deaths fell from 165 in 2021 to 93 in 2025. That matters for the next question, because any camera has to beat that citywide drop to count.</p>
+<h2 id="do-the-cameras-work">Do the cameras work?</h2>
+<p>Chicago added cameras at 18 sites in 2023 and 47 in 2025. Those batches came after the crash data was complete, so there are years of "before" to compare against.</p>
+<p>A simple before-and-after comparison would mislead in two ways. Crashes fell citywide, so almost any spot looks better afterward. And if the city put a camera where crashes had just spiked, crashes there would likely have dropped back anyway. Statisticians call that regression to the mean.</p>
+<p>So for each camera site, I found <strong>five comparison places</strong>: spots on main streets, at least 800 m from any camera, that had a similar number of injury crashes in the years before. For the 2025 cameras, that includes 2023 and 2024. Those camera sites had seen crashes rise just before the cameras went in, so their comparison places needed to have risen too. Then I compared how much crashes changed near the cameras with how much they changed at the comparison places.</p>
+<p>I left out new cameras within 800 m of an older one, since those streets already had a camera nearby. That left <strong>42 of the 65 new sites</strong>.</p>
+<figure class="wide"><a href="../chicago-speed-cameras/02-distance-check.webp" title="Open full size"><img src="../chicago-speed-cameras/02-distance-check.webp" width="1200" height="840" loading="lazy" alt="Two dot-and-line charts comparing crashes near 42 new speed cameras with similar places without one. For all injury crashes the ratio is 0.88 within 200 m, 0.94 within 400 m and 1.00 within 800 m. For killed or seriously injured it is 0.69, 0.83 and 0.88. Every 95% interval crosses 1."></a><figcaption>Below 1 means crashes fell more near the new cameras than at the comparison places. The lines are 95% intervals, and every one still includes no difference. Click to open full size.</figcaption></figure>
+<p>Near the new cameras, injury crashes of any severity fell about 6% more than at the comparison places, and <strong>KSI crashes fell about 17% more</strong>. The effect is strongest right next to the camera and fades with distance:</p>
+<ul><li><strong>Within 200 m:</strong> about 12% fewer injury crashes and 31% fewer KSI crashes than expected.</li><li><strong>Within 400 m:</strong> 6% and 17% fewer.</li><li><strong>Within 800 m:</strong> no difference in injury crashes, and 12% fewer KSI crashes.</li></ul>
+<p>That pattern is what a real effect looks like. Cameras slow drivers down near the camera, and slower crashes hurt people less, so the effect on serious crashes should be bigger than the effect on all crashes, and it should fade with distance. It does both.</p>
+<p>But I can't call it proven. Every one of these results has a 95% interval that still includes "no effect". Two to three years of data from 42 sites isn't much, especially for KSI crashes, which near any one camera might happen once or twice a year. The 2025 cameras have only one full year of "after" data.</p>
+<h2 id="could-a-camera-go-there">Could a camera go there?</h2>
+<p>Illinois law (625 ILCS 5/11-208.8) only allows speed cameras in Chicago inside <strong>safety zones</strong>: within one-eighth of a mile of a school's property line, or of Chicago Park District land. If a road enters that zone, the zone runs along the road to the far side of the next intersection. Lake Shore Drive and the expressways are always off limits.</p>
+<figure class=""><a href="../chicago-speed-cameras/03-safety-zones.webp" title="Open full size"><img src="../chicago-speed-cameras/03-safety-zones.webp" width="1200" height="1560" loading="lazy" alt="Map of Chicago with the legal speed camera safety zones around schools and parks shaded warm grey, covering most of the city, and serious crashes as dots: blue inside or probably inside a zone, orange outside every zone (clustered downtown), grey on Lake Shore Drive."></a><figcaption>Safety zones are within 1/8 mile of school grounds or Park District land; the darker band is a generous allowance for the law's next-intersection rule. Click to open full size.</figcaption></figure>
+<p>Chicago has a lot of schools and parks. The zones cover about <strong>half the city's land</strong>, and closer to 80% once roads are extended to the next intersection. <strong>49% of KSI crashes happened inside a zone, and another 35% were close enough that they're probably covered too.</strong> Only 13% were clearly outside every zone, and 4% were on Lake Shore Drive.</p>
+<p>The deadly West Side corridors are almost entirely eligible. The top spot on the list of places where a camera is allowed but missing is <strong>Madison and Pulaski</strong>: 84 serious crashes inside a safety zone and more than 400 m from any camera, with 7 deaths among them. Six of the top ten places on that list are on the West Side.</p>
+<p>The places the law does rule out are mostly downtown. Lower Wacker, for example, is 98% outside any zone, because the core of the city has few schools or parks. Those are also the places where crashes are least likely to kill.</p>
+<h2 id="the-hours-problem">The hours problem</h2>
+<p>The law also limits <em>when</em> a camera can ticket. A camera near a school can only run on school days, from 6am to 8:30pm. A camera near a park can run from an hour before the park opens to an hour after it closes. Chicago parks are generally open from 6am to 11pm, so even park-zone cameras must go dark between midnight and 5am. Some parks close earlier, which only makes the dark hours longer near them.</p>
+<p>Those are deadly hours. <strong>14% of KSI crashes, and 28% of the deaths, happened between midnight and 5am</strong>, when no speed camera in Chicago may legally run. Of the KSI crashes inside a safety zone, about a quarter happened when a camera there would have had to be off.</p>
+<h2 id="what-this-is-and-what-it-isn-t">What this is, and what it isn't</h2>
+<ul><li><strong>Counts, not rates.</strong> I didn't adjust for how much traffic each street carries. A busy street will have more crashes partly because more people use it.</li><li><strong>Distances are straight lines.</strong> "Within 400 m of a camera" can include a crash on a parallel side street the camera never sees.</li><li><strong>The zones are approximations.</strong> I used school grounds from OpenStreetMap instead of legal property lines, and treated the "next intersection" rule as an extra 200 m in every direction, which is generous.</li><li><strong>Some places are left out.</strong> About 1% of crashes have no location. Expressway crashes are mostly handled by the Illinois State Police and aren't in this data.</li><li><strong>The hours are the most generous case.</strong> I assumed every park keeps the standard 6am to 11pm hours. Parks that close earlier, and school-zone cameras, which stop at 8:30pm, have even longer hours without enforcement.</li><li><strong>The camera results are early.</strong> I'll rerun the before-and-after comparison once the 2025 cameras have two full years of data.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<p>All crash, camera, ticket and park data: City of Chicago Data Portal (Traffic Crashes, Speed Camera Locations, Speed Camera Violations, CPD_Parks, Community Areas), downloaded December 14, 2026. School grounds and main streets: © OpenStreetMap contributors. Law: 625 ILCS 5/11-208.8, as amended through Public Act 104-787 (effective August 7, 2026).</p>
+<p>I did everything in Python with geopandas, DuckDB and H3. The comparison places were matched on injury crash counts before each camera went live, and the 95% intervals come from resampling the camera sites 2,000 times.</p>
+
+    <div class="evidence-panel">
+      <p>The three notebooks and the figure script are in the repo, from the crash and camera downloads to
+      the matched before-and-after comparison, the safety-zone map and the figures.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/chicago-speed-cameras" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
