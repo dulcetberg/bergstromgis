@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Measles-Ready Are Illinois Schools? &mdash; Brian Bergstrom</title>
+<meta name="description" content="1,106 Illinois schools are below the 95% vaccination line that keeps measles from spreading, up from 439 in 2016. Religious exemptions have almost quadrupled, concentrated in the outer suburbs and some private Christian schools, while Chicago&#x27;s dip was mostly missing records and is recovering.">
+<link rel="canonical" href="https://bergstromgis.com/work/measles-schools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="How Measles-Ready Are Illinois Schools? &mdash; Brian Bergstrom">
+<meta property="og:description" content="1,106 Illinois schools are below the 95% vaccination line that keeps measles from spreading, up from 439 in 2016. Religious exemptions have almost quadrupled, concentrated in the outer suburbs and some private Christian schools, while Chicago&#x27;s dip was mostly missing records and is recovering.">
+<meta property="og:image" content="https://bergstromgis.com/images/measles-schools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark map of the six Chicagoland counties with a dot for every school. Blue dots are schools where at least 95 percent of students are protected against measles; orange dots, lighter the lower they fall, are schools below that line, clustered on Chicago&#x27;s South and West Sides and scattered through the suburbs.">
+<meta property="og:url" content="https://bergstromgis.com/work/measles-schools.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Measles-Ready Are Illinois Schools? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="1,106 Illinois schools are below the 95% vaccination line that keeps measles from spreading, up from 439 in 2016. Religious exemptions have almost quadrupled, concentrated in the outer suburbs and some private Christian schools, while Chicago&#x27;s dip was mostly missing records and is recovering.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/measles-schools.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>How Measles-Ready Are Illinois Schools?</h1>
+      <p class="subtitle">Ten years of school-by-school vaccination reports show more Illinois schools falling below the line that keeps measles from spreading, and two very different reasons why.</p>
+      <div class="meta-row">
+        <span class="stat">1,106 schools under 95% protected, up from 439</span><span class="stat">Religious exemptions up almost 4 times since 2016</span><span class="stat">321,000 students in schools under the line</span><span class="stat">Chicago&#x27;s dip was mostly missing paperwork</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../measles-schools/00-hero.webp" width="1200" height="630" alt="Dark map of the six Chicagoland counties with a dot for every school. Blue dots are schools where at least 95 percent of students are protected against measles; orange dots, lighter the lower they fall, are schools below that line, clustered on Chicago&#x27;s South and West Sides and scattered through the suburbs.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>1,106</b><span>Illinois schools under 95% protected against measles, up from 439 in 2016-17</span></div><div><b>3.7x</b><span>Religious exemptions per student since 2016-17</span></div><div><b>321,000</b><span>Students attend a school below the line</span></div><div><b>95.9%</b><span>Chicago Public Schools, back up from 92.6% as missing records were filled in</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Measles is one of the most contagious diseases there is. To keep it from spreading through a school, about <strong>95%</strong> of students need to be immune. Below that, one case can become an outbreak.</p>
+<p>That's no longer a hypothetical. The United States had its worst measles year in more than three decades in 2025, cases rose again in 2026, and in November the country lost its measles elimination status. Illinois has had an outbreak this year in Douglas and Moultrie counties.</p>
+<p>Every Illinois school, public and private, reports to the State Board of Education each fall how many students are protected against measles. I looked at those reports for every school from 2016-17 to 2025-26.</p>
+<p>What I found:</p>
+<ul><li><strong>1,106 Illinois schools are below 95%</strong> this school year, up from 439 in 2016-17. About <strong>321,000 students</strong> attend them.</li><li><strong>Religious exemptions have almost quadrupled</strong>, from 3.1 per 1,000 students to 11.7. They went up nearly every year, and they're still rising.</li><li><strong>Chicago's drop was different.</strong> Chicago Public Schools fell to 92.6% protected in 2023-24, but mostly because thousands of students had no record on file, not because parents opted out. CPS is back above 95%.</li><li><strong>The exemptions are concentrated</strong> in some private Christian schools and in the collar counties, especially McHenry County.</li></ul>
+<h2 id="what-i-measured">What I measured</h2>
+<p>The Illinois State Board of Education publishes a report each year for every school, as of October 15. For measles, it counts every enrolled student (preschool through 12th grade) in one of these groups:</p>
+<ul><li><strong>Protected:</strong> documented two doses of the MMR vaccine (or proof of immunity).</li><li><strong>Religious exemption:</strong> a parent's religious objection, on a state form signed by a health care provider. Since 2015, the provider's signature means they talked with the parent about the risks, not that they approve.</li><li><strong>Medical exemption:</strong> a doctor says the child can't be vaccinated.</li><li><strong>Catch-up schedule:</strong> the child is getting doses on a schedule from a doctor.</li><li><strong>No record:</strong> nothing on file, for any reason.</li></ul>
+<p>"Protected" means <em>documented</em>. A child who was vaccinated but whose records never reached the school counts as unprotected. That turns out to matter a lot in Chicago.</p>
+<h2 id="more-schools-below-the-line">More schools below the line</h2>
+<figure class=""><a href="../measles-schools/01-trend.webp" title="Open full size"><img src="../measles-schools/01-trend.webp" width="1350" height="810" loading="lazy" alt="Two bar charts of Illinois schools by school year. Religious exemptions per 1,000 students: 3.1 in 2016-17, 3.6, 4.1, then 7.3 in 2023-24, 9.3 and 11.7 in 2025-26. Schools under 95 percent protected: 439, 455, 514, then 1,095, 1,130 and 1,106. The years 2019-20 to 2022-23 are a gap, because those reports leave out Chicago and most of Cook County."></a><figcaption>All Illinois public and private schools, preschool through 12th grade, as of October 15 each year. 2019-20 to 2022-23 are left out because those reports are missing Chicago and most of Cook County. Click to open full size.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>School year</th><th class="num">Students protected</th><th class="num">Religious exemptions per 1,000 students</th><th class="num">Schools under 95%</th></tr></thead><tbody><tr><td>2016-17</td><td class="num">98.2%</td><td class="num">3.1</td><td class="num">439</td></tr><tr><td>2017-18</td><td class="num">98.2%</td><td class="num">3.6</td><td class="num">455</td></tr><tr><td>2018-19</td><td class="num">98.1%</td><td class="num">4.1</td><td class="num">514</td></tr><tr><td>2023-24</td><td class="num">96.4%</td><td class="num">7.3</td><td class="num">1,095</td></tr><tr><td>2024-25</td><td class="num">96.5%</td><td class="num">9.3</td><td class="num">1,130</td></tr><tr><td>2025-26</td><td class="num">96.8%</td><td class="num">11.7</td><td class="num">1,106</td></tr></tbody></table></div>
+<p>The state's files for 2019-20 through 2022-23 leave out Chicago and most of Cook County, so the table skips those years. To fill the gap, I also followed the same 2,665 schools (mostly outside Cook County) through all ten years. Their religious exemptions went from 4.0 per 1,000 students to 14.1, and they rose in eight of the nine years. The number of these schools under 95% went from 204 to 547.</p>
+<p>The statewide share of students protected looks steady at around 97%. But a statewide average hides where the unprotected children are. They cluster in particular schools, and a school is where measles spreads.</p>
+<h2 id="two-different-reasons">Two different reasons</h2>
+<p>For each school under 95% with at least 50 students, I looked at what makes up most of the gap: religious exemptions, or students with no record.</p>
+<div class="scroll"><table><thead><tr><th>Area</th><th class="num">Schools under 95%</th><th class="num">Mostly exemptions</th><th class="num">Mostly no record</th><th class="num">Mixed</th></tr></thead><tbody><tr><td>Chicago Public Schools</td><td class="num">243</td><td class="num">14</td><td class="num">189</td><td class="num">40</td></tr><tr><td>Other Chicago schools</td><td class="num">59</td><td class="num">6</td><td class="num">14</td><td class="num">39</td></tr><tr><td>Suburban Cook</td><td class="num">148</td><td class="num">75</td><td class="num">33</td><td class="num">40</td></tr><tr><td>Collar counties</td><td class="num">210</td><td class="num">142</td><td class="num">22</td><td class="num">46</td></tr><tr><td>Downstate</td><td class="num">345</td><td class="num">113</td><td class="num">67</td><td class="num">165</td></tr></tbody></table></div>
+<p>"Mixed" includes schools where the state hides the counts because they're under 10.</p>
+<p>In the suburbs, the gap is mostly a choice. In Chicago, it's mostly paperwork.</p>
+<h2 id="chicago-missing-records-now-coming-back">Chicago: missing records, now coming back</h2>
+<figure class=""><a href="../measles-schools/02-chicago.webp" title="Open full size"><img src="../measles-schools/02-chicago.webp" width="1350" height="810" loading="lazy" alt="Bar chart of Chicago Public Schools students by school year. Students with no vaccination record: 4,400 in 2016-17, 2,600, 2,900, then 16,300 in 2023-24, 13,400 and 7,400 in 2025-26. Students with a religious exemption stay near 500 to 1,000 every year. Share protected: 97.6, 98.1 and 97.8 percent, then 92.6, 93.8 and 95.9 percent."></a><figcaption>Chicago Public Schools. The state's reports for 2019-20 to 2022-23 don't include Chicago. Click to open full size.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th></th><th class="num">2016-17</th><th class="num">2018-19</th><th class="num">2023-24</th><th class="num">2024-25</th><th class="num">2025-26</th></tr></thead><tbody><tr><td>CPS students protected</td><td class="num">97.6%</td><td class="num">97.8%</td><td class="num">92.6%</td><td class="num">93.8%</td><td class="num">95.9%</td></tr><tr><td>CPS students with no record</td><td class="num">4,377</td><td class="num">2,944</td><td class="num">16,271</td><td class="num">13,391</td><td class="num">7,380</td></tr><tr><td>CPS schools under 95%</td><td class="num">64</td><td class="num">64</td><td class="num">377</td><td class="num">354</td><td class="num">243</td></tr></tbody></table></div>
+<p>Between 2018-19 and 2023-24, the number of CPS students with no vaccination record on file rose more than five times. Religious exemptions barely moved: about 1,000 across 316,000 students this year, the lowest rate of any area in the state.</p>
+<p>That gap opened over the pandemic years, which the state's files don't cover for Chicago. Since 2023-24, it has been closing quickly.</p>
+<p>A missing record isn't the same as an unvaccinated child. But it isn't proof of protection either. If measles shows up, a school can't tell which of those students are safe.</p>
+<h2 id="the-suburbs-exemptions-and-growing">The suburbs: exemptions, and growing</h2>
+<figure class=""><a href="../measles-schools/03-schools-map.webp" title="Open full size"><img src="../measles-schools/03-schools-map.webp" width="1350" height="1530" loading="lazy" alt="Map of Cook, DuPage, Kane, Lake, McHenry and Will counties with a dot for every school, sized by enrollment. Most suburban schools are blue, at least 95 percent protected; orange dots below 95 percent are scattered through every county and dense on Chicago&#x27;s South and West Sides. An inset shows all of Illinois."></a><figcaption>Every school matched to an address, 2025-26. In Chicago, most orange dots are schools with missing records; in the suburbs, most are schools with many religious exemptions. Click to open full size.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>County</th><th class="num">Students protected</th><th class="num">Religious exemptions per 1,000</th><th class="num">Students in a school under 95%</th></tr></thead><tbody><tr><td>McHenry</td><td class="num">95.9%</td><td class="num">32.8</td><td class="num">26%</td></tr><tr><td>Will</td><td class="num">96.9%</td><td class="num">21.5</td><td class="num">13%</td></tr><tr><td>Kane</td><td class="num">97.0%</td><td class="num">17.9</td><td class="num">12%</td></tr><tr><td>DuPage</td><td class="num">97.0%</td><td class="num">17.1</td><td class="num">12%</td></tr><tr><td>Lake</td><td class="num">97.2%</td><td class="num">11.0</td><td class="num">11%</td></tr><tr><td>Cook</td><td class="num">96.4%</td><td class="num">8.8</td><td class="num">21%</td></tr></tbody></table></div>
+<p>McHenry County has the highest rate of religious exemptions of any large county in the state: about one student in 30. Kankakee County is close behind, at 29.8 per 1,000.</p>
+<p>Among public school districts with at least 3,000 students, the highest rates are in the outer suburbs:</p>
+<div class="scroll"><table><thead><tr><th>District</th><th class="num">Students</th><th class="num">Religious exemptions per 1,000</th><th class="num">Students protected</th></tr></thead><tbody><tr><td>Homer CCSD 33C</td><td class="num">3,636</td><td class="num">51</td><td class="num">94.8%</td></tr><tr><td>Crystal Lake CCSD 47</td><td class="num">6,782</td><td class="num">42</td><td class="num">94.9%</td></tr><tr><td>North Palos SD 117</td><td class="num">3,333</td><td class="num">40</td><td class="num">95.5%</td></tr><tr><td>Huntley CSD 158</td><td class="num">8,187</td><td class="num">38</td><td class="num">96.1%</td></tr><tr><td>Orland SD 135</td><td class="num">5,004</td><td class="num">36</td><td class="num">96.1%</td></tr><tr><td>New Lenox SD 122</td><td class="num">4,950</td><td class="num">33</td><td class="num">96.4%</td></tr><tr><td>St. Charles CUSD 303</td><td class="num">11,592</td><td class="num">30</td><td class="num">96.5%</td></tr></tbody></table></div>
+<p>Big high schools can have dozens of exempt students and still clear 95%. Lockport Township High School East has 93 students with religious exemptions, and Minooka Community High School has 77. A school-wide average doesn't show whether those students sit in the same classes.</p>
+<h2 id="private-schools">Private schools</h2>
+<div class="scroll"><table><thead><tr><th></th><th class="num">Students</th><th class="num">Students protected</th><th class="num">Religious exemptions per 1,000</th><th class="num">Students in a school under 95%</th></tr></thead><tbody><tr><td>Public schools</td><td class="num">1,783,000</td><td class="num">97.0%</td><td class="num">9.9</td><td class="num">14%</td></tr><tr><td>Private schools</td><td class="num">176,000</td><td class="num">94.1%</td><td class="num">30.4</td><td class="num">37%</td></tr></tbody></table></div>
+<p>Private schools enroll about 9% of Illinois students but have about a quarter of the religious exemptions. Rates vary a lot by affiliation:</p>
+<div class="scroll"><table><thead><tr><th>Private schools by affiliation</th><th class="num">Schools</th><th class="num">Students protected</th><th class="num">Religious exemptions per 1,000</th><th class="num">Students in a school under 95%</th></tr></thead><tbody><tr><td>Roman Catholic</td><td class="num">385</td><td class="num">95.7%</td><td class="num">21</td><td class="num">26%</td></tr><tr><td>Lutheran</td><td class="num">92</td><td class="num">91.6%</td><td class="num">39</td><td class="num">71%</td></tr><tr><td>Association of Christian Schools International</td><td class="num">40</td><td class="num">88.7%</td><td class="num">93</td><td class="num">92%</td></tr><tr><td>Baptist</td><td class="num">16</td><td class="num">87.8%</td><td class="num">88</td><td class="num">89%</td></tr><tr><td>Islamic</td><td class="num">23</td><td class="num">93.2%</td><td class="num">30</td><td class="num">25%</td></tr><tr><td>Jewish</td><td class="num">28</td><td class="num">97.1%</td><td class="num">2</td><td class="num">11%</td></tr></tbody></table></div>
+<p>Nine out of ten students at Association of Christian Schools International schools attend one under 95%.</p>
+<h2 id="the-outbreak-counties">The outbreak counties</h2>
+<p>Douglas and Moultrie counties, where this year's Illinois outbreak is centered, looked well protected a few years ago. Their schools were at 98.2% in 2018-19. This year they're at 95.7%, and 7 of their 19 schools are under 95%, mostly around Arthur.</p>
+<h2 id="what-this-doesn-t-count">What this doesn't count</h2>
+<ul><li><strong>Whole schools, not just kindergarten.</strong> These numbers cover preschool through 12th grade. National reports usually look at kindergarten, where new exemptions show up first.</li><li><strong>Small numbers are hidden.</strong> The state hides any count under 10 at a school, so exemption totals here are minimums. Each school's percentage protected is always published.</li><li><strong>Four years missing for Chicago.</strong> The 2019-20 to 2022-23 files leave out Chicago and most of Cook County.</li><li><strong>Records, not blood tests.</strong> "Protected" means the school has proof. Some students counted as unprotected are vaccinated, and their paperwork is missing.</li><li><strong>Homeschooled children</strong> aren't in these reports.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul><li>Immunization reports: Illinois State Board of Education, Immunization School Survey Results (Complete Submission), 2016-17 to 2025-26.</li><li>School addresses: ISBE Directory of Educational Entities, 2025-26.</li><li>Locations: U.S. Census Bureau geocoder, with OpenStreetMap for addresses it missed (91% of schools mapped).</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/measles-schools">github.com/dulcetberg/measles-schools</a></p>
+
+    <div class="evidence-panel">
+      <p>The notebook and the figure script are in the repo, from reading ten years of state reports to
+      geocoding every school and making the figures.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/measles-schools" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>

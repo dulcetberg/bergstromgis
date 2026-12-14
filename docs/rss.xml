@@ -5,7 +5,14 @@
   <link>https://bergstromgis.com/blog.html</link>
   <description>Weekly and biweekly GIS projects and write-ups from Brian Bergstrom: civic data journalism, humanitarian mapping, and personal-interest builds.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 14 Dec 2026 22:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How Measles-Ready Are Illinois Schools?</title>
+      <link>https://bergstromgis.com/work/measles-schools.html</link>
+      <guid isPermaLink="true">https://bergstromgis.com/work/measles-schools.html</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <description>1,106 Illinois schools are below the 95% vaccination line that keeps measles from spreading, up from 439 in 2016. Religious exemptions have almost quadrupled, mostly in the outer suburbs and some private Christian schools, while Chicago's dip was missing records and is recovering.</description>
+    </item>
     <item>
       <title>Who Can Get to Work on Christmas?</title>
       <link>https://bergstromgis.com/work/christmas-transit.html</link>
