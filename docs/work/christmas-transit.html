@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Can Get to Work on Christmas? &mdash; Brian Bergstrom</title>
+<meta name="description" content="On Christmas, CTA, Pace and Metra run a Sunday schedule, and Pace runs just 36 of its 134 routes. Getting to a 7am shift, transit riders can reach about 30% fewer jobs, and in the suburbs health care workers lose two thirds of the health care jobs they can reach, even with an hour-long ride.">
+<link rel="canonical" href="https://bergstromgis.com/work/christmas-transit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Who Can Get to Work on Christmas? &mdash; Brian Bergstrom">
+<meta property="og:description" content="On Christmas, CTA, Pace and Metra run a Sunday schedule, and Pace runs just 36 of its 134 routes. Getting to a 7am shift, transit riders can reach about 30% fewer jobs, and in the suburbs health care workers lose two thirds of the health care jobs they can reach, even with an hour-long ride.">
+<meta property="og:image" content="https://bergstromgis.com/images/christmas-transit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark map of the six Chicagoland counties showing the loss in health care jobs reachable by transit on Christmas morning. The brightest areas, the biggest losses, form a ring around Chicago from the North Shore through the inner west and south suburbs.">
+<meta property="og:url" content="https://bergstromgis.com/work/christmas-transit.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Can Get to Work on Christmas? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="On Christmas, CTA, Pace and Metra run a Sunday schedule, and Pace runs just 36 of its 134 routes. Getting to a 7am shift, transit riders can reach about 30% fewer jobs, and in the suburbs health care workers lose two thirds of the health care jobs they can reach, even with an hour-long ride.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/christmas-transit.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Who Can Get to Work on Christmas?</h1>
+      <p class="subtitle">Hospitals and restaurants stay open on December 25. Chicagoland's buses mostly don't. What that means for the people who ride transit to work.</p>
+      <div class="meta-row">
+        <span class="stat">36 of 134 Pace routes run on Christmas</span><span class="stat">32% fewer health care jobs within reach at 7am</span><span class="stat">196,000 health care workers lose more than half</span><span class="stat">No better in the suburbs with an hour-long ride</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../christmas-transit/00-hero.webp" width="1200" height="630" alt="Dark map of the six Chicagoland counties showing the loss in health care jobs reachable by transit on Christmas morning. The brightest areas, the biggest losses, form a ring around Chicago from the North Shore through the inner west and south suburbs.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>36</b><span>Of Pace's 134 routes run on Christmas, fewer than on a normal Sunday</span></div><div><b>32%</b><span>Fewer health care jobs within reach for a 7am shift</span></div><div><b>196,000</b><span>Health care workers live where transit reaches less than half as many</span></div><div><b>67%</b><span>Lost in the suburbs, even with an hour-long ride</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Christmas is a day off for most people. It isn't for nurses, nursing home aides, cooks, hotel staff and everyone else who keeps the region running. Many of them get to work by bus or train.</p>
+<p>On December 25, CTA, Pace and Metra all run a <strong>Sunday schedule</strong>. I compared Christmas Day (Friday, December 25, 2026) with an ordinary Friday a week earlier, using each agency's published schedules, and measured how many jobs people can reach within 45 minutes by transit and walking.</p>
+<p>What I found:</p>
+<ul><li><strong>Pace runs 36 of its 134 routes on Christmas.</strong> That's even fewer than on a normal Sunday, when 50 run.</li><li><strong>Getting to a 7am shift, transit riders can reach about 30% fewer jobs</strong> on Christmas. For health care workers, it's 32% fewer health care jobs.</li><li><strong>The suburbs lose more than twice as much as Chicago:</strong> 67% of reachable health care jobs, compared to 28% in the city.</li><li><strong>In the suburbs, a longer ride doesn't help.</strong> Even with an hour to get to work, suburban riders still lose two thirds of their reachable jobs. The buses just aren't running.</li></ul>
+<h2 id="how-much-service-runs-on-christmas">How much service runs on Christmas</h2>
+<figure class=""><a href="../christmas-transit/01-service.webp" title="Open full size"><img src="../christmas-transit/01-service.webp" width="1200" height="780" loading="lazy" alt="Three bar charts of routes running on a regular Friday, a Sunday and Christmas in December 2026. CTA: 132, 95 and 96. Pace: 134, 50 and 36. Metra: 11, 8 and 8 lines."></a><figcaption>Routes with at least one trip that day, from each agency's published schedules. Click to open full size.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th></th><th class="num">Regular Friday</th><th class="num">Sunday</th><th class="num">Christmas</th></tr></thead><tbody><tr><td>CTA routes</td><td class="num">132</td><td class="num">95</td><td class="num">96</td></tr><tr><td>Pace routes</td><td class="num">134</td><td class="num">50</td><td class="num">36</td></tr><tr><td>Metra lines</td><td class="num">11</td><td class="num">8</td><td class="num">8</td></tr></tbody></table></div>
+<p>CTA runs about three quarters of its routes, with fewer trips on each. Metra runs 8 of its 11 lines.</p>
+<p>Pace, the suburban bus system, is where the cuts are deepest. <strong>98 of its 134 routes don't run at all on Christmas</strong>, including 95th Street, South Harlem, Oakton Street and Green Bay Road.</p>
+<h2 id="what-i-measured">What I measured</h2>
+<p><strong>Jobs and workers:</strong> the Census Bureau's LEHD data (2023) counts jobs by where they are and workers by where they live, by industry. I looked at all jobs, and at the two kinds of jobs most likely to be open on Christmas: <strong>health care</strong> (hospitals, nursing homes, clinics, home care and social services) and <strong>restaurants and hotels</strong>.</p>
+<p><strong>Travel:</strong> door-to-door trips by transit and walking, from every neighborhood (census block group) in Cook, DuPage, Kane, Lake, McHenry and Will counties to every place with jobs. I used two shift times:</p>
+<ul><li><strong>A 7am shift:</strong> leaving home between 6:00 and 6:30am.</li><li><strong>An 11pm shift:</strong> leaving between 10:00 and 10:30pm.</li></ul>
+<p>A trip counts if it takes <strong>45 minutes or less</strong>, the usual yardstick for a reasonable commute. I used the typical travel time across each half hour, so one lucky connection doesn't count.</p>
+<p>For each kind of job, I measured from where the people who do that work actually live. So the health care numbers are about health care workers getting to health care jobs.</p>
+<h2 id="the-morning-shift-takes-the-biggest-hit">The morning shift takes the biggest hit</h2>
+<div class="scroll"><table><thead><tr><th>Jobs within 45 minutes, Christmas vs a regular Friday</th><th>7am shift</th><th>11pm shift</th></tr></thead><tbody><tr><td>All workers, all jobs</td><td>−28%</td><td>−8%</td></tr><tr><td>Health care workers, health care jobs</td><td>−32%</td><td>−9%</td></tr><tr><td>Restaurant and hotel workers, those jobs</td><td>−30%</td><td>−10%</td></tr></tbody></table></div>
+<p>The night shift loses less, because late-night service on a regular Friday is already thin. The morning is where Christmas really changes things, because Sunday schedules start later:</p>
+<div class="scroll"><table><thead><tr><th>Early morning service</th><th class="num">Regular Friday</th><th class="num">Christmas</th></tr></thead><tbody><tr><td>CTA routes running by 6am</td><td class="num">113</td><td class="num">69</td></tr><tr><td>Pace routes running by 6am</td><td class="num">98</td><td class="num">15</td></tr><tr><td>CTA trips starting 5:30 to 6:30am</td><td class="num">1,162</td><td class="num">383</td></tr><tr><td>Pace trips starting 5:30 to 6:30am</td><td class="num">405</td><td class="num">63</td></tr></tbody></table></div>
+<p>Across the six counties, <strong>about 196,000 health care workers</strong> live where transit reaches less than half as many health care jobs on Christmas morning as on a regular Friday. That's about 1 in 3 of them. Not all of them ride transit, but for the ones who do, Christmas morning is a different commute.</p>
+<h2 id="the-suburbs-lose-the-most">The suburbs lose the most</h2>
+<figure class=""><a href="../christmas-transit/02-health-7am-map.webp" title="Open full size"><img src="../christmas-transit/02-health-7am-map.webp" width="1200" height="1560" loading="lazy" alt="Map of Cook, DuPage, Kane, Lake, McHenry and Will counties by block group, shaded by how many health care jobs health care workers can reach within 45 minutes by transit on Christmas morning compared with a regular Friday. Light orange areas lose 75 to 100 percent, in a ring from Evanston and Skokie through Berwyn to Evergreen Park and the south suburbs, plus Waukegan, Elgin and Joliet. Most of the outer suburbs are dark brown: little transit access even on a normal day."></a><figcaption>Health care jobs within 45 minutes by transit, leaving 6:00 to 6:30am, Christmas vs Friday, December 18. Lighter orange means a bigger loss. Click to open full size.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Change in jobs within 45 minutes, 7am shift</th><th>All jobs</th><th>Health care</th></tr></thead><tbody><tr><td>Chicago</td><td>−26%</td><td>−28%</td></tr><tr><td>Suburbs</td><td>−69%</td><td>−67%</td></tr></tbody></table></div>
+<p>Every collar county loses more than 60% of its reachable jobs, except McHenry (40%), which has little transit to begin with.</p>
+<p>The map shows where it hurts. Downtown and the lakefront barely change. The big losses form a ring around the city: the North Shore, the Northwest and Southwest Sides, the inner west suburbs and the south suburbs. Those are places with good bus service on a normal day, much of it Pace routes that stop for Christmas.</p>
+<p>Most of the outer suburbs are grey on the map. That's not good news: it means transit barely reaches any health care jobs from there even on a normal day.</p>
+<p>These towns have the highest share of health care workers who lose more than half their reachable health care jobs:</p>
+<div class="scroll"><table><thead><tr><th>Town</th><th class="num">Health care workers living there</th><th class="num">Lose more than half</th></tr></thead><tbody><tr><td>Evergreen Park</td><td class="num">1,669</td><td class="num">100%</td></tr><tr><td>Berwyn</td><td class="num">3,754</td><td class="num">98%</td></tr><tr><td>Wilmette</td><td class="num">1,705</td><td class="num">97%</td></tr><tr><td>Norridge</td><td class="num">1,054</td><td class="num">94%</td></tr><tr><td>Skokie</td><td class="num">7,177</td><td class="num">93%</td></tr><tr><td>Park Ridge</td><td class="num">2,398</td><td class="num">91%</td></tr><tr><td>Evanston</td><td class="num">5,407</td><td class="num">89%</td></tr></tbody></table></div>
+<h2 id="what-if-you-leave-earlier">What if you leave earlier?</h2>
+<p>A nurse who knows the buses run late on Christmas might just leave earlier and accept a longer ride. So I ran the 7am shift again with up to an hour door to door.</p>
+<div class="scroll"><table><thead><tr><th>7am shift, change on Christmas</th><th>Up to 45 min</th><th>Up to 60 min</th></tr></thead><tbody><tr><td>Chicago, health care jobs</td><td>−28%</td><td>−23%</td></tr><tr><td>Suburbs, health care jobs</td><td>−67%</td><td>−67%</td></tr></tbody></table></div>
+<p>In Chicago, a longer ride makes up some of the difference. The service is still there, just slower.</p>
+<p><strong>In the suburbs, it makes no difference at all.</strong> With an hour, 42% of suburban health care workers still lose more than half of their reachable jobs, and 3% can't reach a single health care job by transit. For restaurant and hotel workers, it's 6%.</p>
+<h2 id="households-without-a-car">Households without a car</h2>
+<p>About 120,000 suburban households don't have a car. Getting to a 7am shift on Christmas, the jobs they can reach by transit fall by <strong>64%</strong>, from about 26,000 to about 9,000. In Chicago, where 308,000 households have no car, the drop is 21%.</p>
+<h2 id="what-this-doesn-t-count">What this doesn't count</h2>
+<ul><li><strong>Not everyone rides transit.</strong> These numbers are for workers who do. Many health care workers drive, carpool, or get a ride from family on the holiday.</li><li><strong>Published schedules only.</strong> Some hospitals run their own shuttles, and agencies sometimes add holiday service that isn't in their schedule data.</li><li><strong>The 2023 job counts</strong> are the newest available. Jobs are counted where the employer reports them, so a hospital system with many sites may be counted at a central address.</li><li><strong>Commutes outside the six counties</strong> aren't counted.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul><li>Transit schedules: CTA, Pace and Metra GTFS, downloaded December 13, 2026.</li><li>Jobs and workers: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), 2023.</li><li>Households without a car: American Community Survey 2020 to 2024.</li><li>Streets: OpenStreetMap.</li><li>Travel times: r5py.</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/christmas-transit">github.com/dulcetberg/christmas-transit</a></p>
+
+    <div class="evidence-panel">
+      <p>The notebook and the figure script are in the repo, from the schedule counts and job data to the
+      travel-time routing on both days and the figures.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/christmas-transit" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
