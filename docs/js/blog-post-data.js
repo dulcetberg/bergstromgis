@@ -4,6 +4,7 @@
 // whatever happens to be rendered on the current page. Update this
 // alongside blog.html (and rss.xml) whenever a new post goes up.
 window.BLOG_POST_DATES = [
+  "2026-12-15",
   "2026-12-14",
   "2026-12-14",
   "2026-12-14",

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Uses Chicago's Libraries as a Living Room? &mdash; Brian Bergstrom</title>
+<meta name="description" content="In Chicago&#x27;s poorest neighborhoods, people use the public library&#x27;s computers about twice for every item they check out; in the richest, once for every seven. Book borrowing is back to 77% of 2019 in the richest areas and 42% in the poorest.">
+<link rel="canonical" href="https://bergstromgis.com/work/library-branches.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Who Uses Chicago's Libraries as a Living Room? &mdash; Brian Bergstrom">
+<meta property="og:description" content="In Chicago&#x27;s poorest neighborhoods, people use the public library&#x27;s computers about twice for every item they check out; in the richest, once for every seven. Book borrowing is back to 77% of 2019 in the richest areas and 42% in the poorest.">
+<meta property="og:image" content="https://bergstromgis.com/images/library-branches.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark map of Chicago with a dot for every public library. Orange dots, where people used the computers more than they checked items out, fill the South and West Sides; blue dots, where checkouts lead, fill the North Side.">
+<meta property="og:url" content="https://bergstromgis.com/work/library-branches.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Uses Chicago's Libraries as a Living Room? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="In Chicago&#x27;s poorest neighborhoods, people use the public library&#x27;s computers about twice for every item they check out; in the richest, once for every seven. Book borrowing is back to 77% of 2019 in the richest areas and 42% in the poorest.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/library-branches.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Who Uses Chicago's Libraries as a Living Room?</h1>
+      <p class="subtitle">In Chicago's richest neighborhoods, the library is still mostly a place to borrow books. In its poorest, people come to use the computers. I went through 15 years of branch-by-branch numbers from the Chicago Public Library to see who uses their library for what, and who came back after COVID.</p>
+      <div class="meta-row">
+        <span class="stat">80 libraries open in 2025</span><span class="stat">Poorest areas: 2 computer sessions per book checked out</span><span class="stat">Richest areas: 1 per 7 books</span><span class="stat">Checkouts back to 77% of 2019 in the richest areas, 42% in the poorest</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../library-branches/00-hero.webp" width="1200" height="630" alt="Dark map of Chicago with a dot for every public library. Orange dots, where people used the computers more than they checked items out, fill the South and West Sides; blue dots, where checkouts lead, fill the North Side.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>80</b><span>Library locations open in 2025, including Harold Washington downtown</span></div><div><b>2.2</b><span>Computer sessions per item checked out, poorest-quarter neighborhoods</span></div><div><b>0.15</b><span>Computer sessions per item checked out, richest-quarter neighborhoods</span></div><div><b>42% vs 77%</b><span>Checkouts back to their 2019 level, poorest vs richest areas</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Chicago has about 80 public libraries in its neighborhoods, plus the Harold Washington Library Center downtown. The city publishes each branch's numbers every month: how many people came in, how many items were checked out, and how many times someone sat down at a library computer. The library's checkout counts include renewals, so in this post "checkouts" means items checked out or renewed.</p>
+<p>I matched every branch with the neighborhood around it and compared branches in poorer and richer parts of the city.</p>
+<p>What I found:</p>
+<ul><li><strong>Libraries do different jobs in different neighborhoods.</strong> At branches in the poorest quarter of the city, people use the library computers about twice for every item they check out. At branches in the richest quarter, it's about one computer session for every seven items.</li><li><strong>Book borrowing came back unevenly after COVID.</strong> In the richest neighborhoods, checkouts in 2025 were back to 77% of the 2019 level. In the poorest, they were at 42%.</li><li><strong>The slide started before COVID.</strong> Between 2011 and 2019, visits fell by 28%, checkouts by 38% and computer sessions by 46%.</li><li><strong>Some of the visit numbers can't be trusted.</strong> At 21 libraries, the count of visitors jumped by half or more in 2025, while checkouts there didn't change. That looks like a change in how people are counted, not a rush of new visitors, so I left 2025 visits out.</li></ul>
+<h2 id="borrowing-books-or-using-the-computers">Borrowing books or using the computers</h2>
+<figure class=""><a href="../library-branches/01-computers-map.webp" title="Open full size"><img src="../library-branches/01-computers-map.webp" width="1350" height="1470" loading="lazy" alt="Map of Chicago with a dot for every public library open in 2025, sized by checkouts plus computer sessions. Orange dots, where people used the computers more often than they checked items out, are spread across the South and West Sides, including Altgeld, West Pullman and Greater Grand Crossing. Blue dots, where checkouts lead, cover the North Side and the lakefront, including Edgebrook, Lincoln Park and the Harold Washington Library Center, the largest dot."></a><figcaption>Each dot is a library. Checkouts include renewals made at the library; ebooks aren't counted by library. Click to open full size.</figcaption></figure>
+<p>The clearest difference between libraries is what people do once they're inside.</p>
+<p>At Lincoln Park's branch, people checked out about 138,000 items in 2025 and used the computers about 13,000 times. At Greater Grand Crossing, on the South Side, they checked out about 4,400 items and used the computers about 15,000 times. Both branches are busy, but they're busy with different things.</p>
+<div class="scroll"><table><thead><tr><th>Area</th><th class="num">Sessions per checkout</th><th class="num">Checkouts per person</th><th class="num">No internet</th></tr></thead><tbody><tr><td>Poorest quarter</td><td class="num">2.2</td><td class="num">0.2</td><td class="num">12%</td></tr><tr><td>Second quarter</td><td class="num">0.5</td><td class="num">0.5</td><td class="num">9%</td></tr><tr><td>Third quarter</td><td class="num">0.3</td><td class="num">1.2</td><td class="num">7%</td></tr><tr><td>Richest quarter</td><td class="num">0.15</td><td class="num">1.8</td><td class="num">5%</td></tr></tbody></table></div>
+<p>Libraries are grouped into four equal groups of 15 or 16 by the median household income of the neighborhood around them, from $21,000 to $51,000 in the poorest quarter to $92,000 to $171,000 in the richest. "Sessions per checkout" is computer sessions per item checked out, "checkouts per person" is per resident of the library's area, and "no internet" is the share of households without internet at home. Each number is the middle branch of its group. Items and computer sessions are from 2025. The table leaves out the central library, the three regional libraries and branches that were closed for part of a year.</p>
+<p>In 19 of the 62 neighborhood branches, people used the computers more often than they checked anything out. All of them are on the South and West Sides. The most extreme is Altgeld, in the Altgeld Gardens public housing development on the far South Side: about 9,500 computer sessions and 1,800 items checked out, more than five sessions per item. Whitney Young, West Pullman and Greater Grand Crossing all have more than three.</p>
+<p>At the other end, Edgebrook, Lincoln Belmont and Lincoln Park each have about one computer session for every 10 to 17 items checked out.</p>
+<p>The pattern follows income more closely than anything else I checked. Across neighborhood branches, the rank correlation between neighborhood income and computer sessions per checkout is −0.83. It also follows home internet: about 12% of households around the poorest-quarter branches have no internet at home, compared with about 5% around the richest.</p>
+<p>A library computer is the only computer some people have. For them, the library is less a place to borrow books than a place to look for work, fill out forms, print, and get online.</p>
+<h2 id="who-came-back-after-covid">Who came back after COVID</h2>
+<figure class=""><a href="../library-branches/02-comeback.webp" title="Open full size"><img src="../library-branches/02-comeback.webp" width="1350" height="870" loading="lazy" alt="Paired horizontal bars for four groups of neighborhood libraries by median household income nearby, showing 2025 as a share of 2019. Poorest quarter: checkouts 42 percent, computer sessions 67. Second quarter: 55 and 70. Third quarter: 58 and 73. Richest quarter: 77 and 88."></a><figcaption>The middle library in each income group. Central, regional and partly closed libraries are left out. Click to open full size.</figcaption></figure>
+<p>All libraries closed in spring 2020. By 2025, citywide checkouts were back to 71% of the 2019 level, and computer sessions to 74%.</p>
+<p>The recovery wasn't even. Lincoln Park, Logan Square and West Town are checking out as much as they did before COVID, or more. Greater Grand Crossing is at 25% of its 2019 level, and South Chicago, Thurgood Marshall and Whitney Young are at about a third.</p>
+<p>Here is each measure as a share of its 2019 level: checkouts and computer sessions in 2025, and visits in 2024, the last year before the counter problem described below.</p>
+<div class="scroll"><table><thead><tr><th>Area</th><th class="num">Checkouts</th><th class="num">Computer sessions</th><th class="num">Visits</th></tr></thead><tbody><tr><td>Poorest quarter</td><td class="num">42%</td><td class="num">67%</td><td class="num">66%</td></tr><tr><td>Second quarter</td><td class="num">55%</td><td class="num">70%</td><td class="num">61%</td></tr><tr><td>Third quarter</td><td class="num">58%</td><td class="num">73%</td><td class="num">69%</td></tr><tr><td>Richest quarter</td><td class="num">77%</td><td class="num">88%</td><td class="num">81%</td></tr></tbody></table></div>
+<p>Computer use came back more evenly than borrowing did, so in the poorest neighborhoods the library has tilted even further toward computers.</p>
+<p>Part of the drop in physical checkouts is people switching to ebooks, which aren't counted by branch. That switch may be bigger in some neighborhoods than others, and these numbers can't show it.</p>
+<p>Since 2020, the library has also reported automatic renewals separately, not by branch. Renewals that used to be counted at a branch may now be in that citywide number, which would make every branch's 2025 count a little lower than it would have been under the old system. So the overall recovery is probably somewhat better than 71%. The change applies to every branch, so it shouldn't affect the gap between richer and poorer neighborhoods.</p>
+<h2 id="the-long-slide">The long slide</h2>
+<figure class=""><a href="../library-branches/03-trend.webp" title="Open full size"><img src="../library-branches/03-trend.webp" width="1350" height="840" loading="lazy" alt="Line chart of yearly totals for all Chicago Public Library locations, 2011 to 2025. Visits fall from 11.2 million in 2011 to about 8 million in 2019, drop to about 3.3 million in 2020 and climb back to 5.6 million in 2024; the 2025 visit figure of 6.6 million is dotted because of a likely change in door counters. Checkouts fall from 7.8 million to 4.8 million by 2019 and are 3.4 million in 2025. Computer sessions fall from 2.9 million to 1.6 million by 2019 and are 1.1 million in 2025."></a><figcaption>Yearly totals for every library location. The 2025 visit count is dotted: at 21 libraries it jumped in a way checkouts didn't, which suggests a change in how visitors were counted. Click to open full size.</figcaption></figure>
+<p>COVID wasn't the start of the decline. In 2011, Chicago's libraries had about 11.2 million visits, 7.8 million checkouts and 2.9 million computer sessions. By 2019, those were down to 8.0 million, 4.8 million and 1.6 million.</p>
+<p>Computer use fell fastest. That makes sense: over the same years, far more people got smartphones and home internet. The people still using library computers are the ones who don't have another option.</p>
+<h2 id="a-problem-with-the-visitor-counts">A problem with the visitor counts</h2>
+<p>Visits are counted by sensors at the door, and the city notes that the count depends on where each sensor is. In 2025, something changed.</p>
+<p>At 21 libraries, visits from March to October 2025 were at least 50% higher than in the same months of 2024. At King, on the South Side, they nearly tripled. At most of these libraries, the jump came all at once, in a single month, often March 2025. But checkouts at the same libraries barely moved.</p>
+<p>At every other library, visits rose about 5%. Leave out the 21, and citywide visits were 80% of the 2019 level in 2024 and 83% in 2025, almost no change. Include them, and 2025 looks like a big comeback year.</p>
+<p>The likeliest explanation is that door counters were replaced or moved, but I couldn't confirm it. So this post uses visits only through 2024, and relies on checkouts and computer sessions, which the library's systems log directly.</p>
+<h2 id="what-this-doesn-t-count">What this doesn't count</h2>
+<ul><li><strong>Ebooks and audiobooks.</strong> Digital checkouts aren't counted by branch, so a branch whose readers switched to ebooks looks emptier than it is.</li><li><strong>Automatic renewals.</strong> Since 2020 these are reported citywide, not by branch, which lowers recent branch checkout counts somewhat.</li><li><strong>Everything else people do at the library.</strong> Story times, classes, meeting rooms, homework help, reading the paper and just staying warm or cool don't show up in checkouts or computer sessions. Community room and program visitors aren't counted as visitors either.</li><li><strong>Rough service areas.</strong> Each census tract is assigned to its nearest library in a straight line. People don't always use the closest one. The central library and the three regional libraries (Sulzer, Woodson and Legler) draw from all over the city, so I left them out of the comparisons.</li><li><strong>Closures.</strong> Libraries closed for renovations or moves are left out of the comparisons for those years. Galewood-Mont Clare has reported no visits, checkouts or computer sessions since spring 2020. The library lists it as "closed until further notice" and doesn't say why.</li><li><strong>Census numbers are estimates.</strong> Income and home internet come from the 2024 American Community Survey, which has margins of error in small areas.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul><li>Visitors, circulation and computer sessions by branch, 2011 to October 2026: Chicago Public Library, via the City of Chicago Data Portal (one dataset per year for each measure).</li><li>Branch locations: City of Chicago Data Portal, "Libraries - Locations, Contact Information, and Usual Hours of Operation."</li><li>City boundary: City of Chicago Data Portal, community areas.</li><li>Population, median household income and households without internet: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, by census tract.</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/library-branches">github.com/dulcetberg/library-branches</a></p>
+
+    <div class="evidence-panel">
+      <p>The notebook and the figure script are in the repo, from 15 years of the library's monthly branch counts
+      on the city data portal to matching each branch with the census tracts around it.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/library-branches" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
