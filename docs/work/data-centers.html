@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Lives Next to Chicagoland's Data Centers? &mdash; Brian Bergstrom</title>
+<meta name="description" content="About 50,500 people live within 500 m of a Chicagoland data center. Downtown, the neighbors are better off than the city; in the suburbs they are more Hispanic, more likely to rent and poorer. And the data center load lined up at ComEd is 2.3 times what all its customers use today.">
+<link rel="canonical" href="https://bergstromgis.com/work/data-centers.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Who Lives Next to Chicagoland's Data Centers? &mdash; Brian Bergstrom">
+<meta property="og:description" content="About 50,500 people live within 500 m of a Chicagoland data center. Downtown, the neighbors are better off than the city; in the suburbs they are more Hispanic, more likely to rent and poorer. And the data center load lined up at ComEd is 2.3 times what all its customers use today.">
+<meta property="og:image" content="https://bergstromgis.com/images/data-centers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark map of nine Chicagoland counties with a blue dot for every data center campus, sized by building footprint. The biggest cluster is in Elk Grove Village near O&#x27;Hare, with more around Aurora, Northlake, downtown Chicago and DeKalb.">
+<meta property="og:url" content="https://bergstromgis.com/work/data-centers.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Lives Next to Chicagoland's Data Centers? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="About 50,500 people live within 500 m of a Chicagoland data center. Downtown, the neighbors are better off than the city; in the suburbs they are more Hispanic, more likely to rent and poorer. And the data center load lined up at ComEd is 2.3 times what all its customers use today.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/data-centers.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Who Lives Next to Chicagoland's Data Centers?</h1>
+      <p class="subtitle">The Chicago area is one of the country's biggest data center markets, and the next wave could need more power than ComEd now delivers to everyone it serves. I mapped who lives within a few blocks of the buildings, and what the power requests look like next to a typical home.</p>
+      <div class="meta-row">
+        <span class="stat">85 data center sites in nine counties</span><span class="stat">About 50,500 people live within 500 m of one</span><span class="stat">Data centers lined up at ComEd: 23 GW, 2.3 times its current load</span><span class="stat">Home electricity price up 16% in 2025 alone</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../data-centers/00-hero.webp" width="1200" height="630" alt="Dark map of nine Chicagoland counties with a blue dot for every data center campus, sized by building footprint. The biggest cluster is in Elk Grove Village near O&#x27;Hare, with more around Aurora, Northlake, downtown Chicago and DeKalb.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>85</b><span>Data center sites in nine counties, in 58 campuses</span></div><div><b>50,500</b><span>People living within 500 m of a data center building</span></div><div><b>33% vs 22%</b><span>Hispanic residents near suburban data centers, vs all the suburbs</span></div><div><b>2.3x</b><span>Data center load lined up at ComEd, vs all its sales today</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Data centers are the warehouses that hold the internet's computers, and lately the computers behind AI. They run around the clock, they use huge amounts of electricity, and most keep diesel generators on site. The Chicago area has dozens of them, mostly near O'Hare, and many more are planned.</p>
+<p>I mapped 85 data center sites in nine counties and counted who lives nearby. Then I put the region's power requests next to what an average ComEd home uses.</p>
+<p>What I found:</p>
+<ul><li><strong>About 50,500 people live within 500 m (about a third of a mile) of a data center building.</strong> About two-thirds of them are in Chicago, around downtown buildings that were converted into data centers.</li><li><strong>In Chicago, the neighbors are better off than the city as a whole.</strong> Typical household income near data centers is about $114,000, compared with $88,000 citywide.</li><li><strong>In the suburbs, it's the other way around.</strong> Near suburban data centers, residents are more likely to be Hispanic, to rent, and to be poor than in the suburbs overall.</li><li><strong>The power requests are enormous.</strong> Exelon, ComEd's parent company, counts about 23 gigawatts of data center load lined up at ComEd. That's 2.3 times as much power as all of ComEd's customers use today, averaged over the year. Data centers in northern Illinois use about 0.8 gigawatts now.</li></ul>
+<h2 id="where-they-are">Where they are</h2>
+<figure class=""><a href="../data-centers/01-region-map.webp" title="Open full size"><img src="../data-centers/01-region-map.webp" width="1350" height="1560" loading="lazy" alt="Map of nine Chicagoland counties with a blue dot for every data center campus, sized by building footprint, clustered in Elk Grove Village, Northlake, Aurora, downtown Chicago and DeKalb. Two close-ups at the same 7 km scale: in Elk Grove Village, large data center buildings sit in a business park with few residents inside the 500 meter zones; in downtown Chicago, small data center sites are surrounded by dense blocks of residents, many of them inside the 500 meter zones."></a><figcaption>Every data center campus I found in OpenStreetMap and the EPA's facility registry. In the close-ups, each dot is a census block with residents; orange blocks are within 500 m of a data center building. Click to open full size.</figcaption></figure>
+<p>I found data centers in two places. OpenStreetMap has 63 buildings tagged as data centers in the nine counties. The EPA's facility registry added 22 more sites that the map was missing, many of them new.</p>
+<p>Most data centers keep diesel generators on site, and the big ones need an Illinois EPA air permit for them, so the EPA's registry is a good place to find them. Some permits allow far more than backup. Edged's campus in Aurora has a 2024 state permit for 64 diesel generators, about 44 megawatts in all, that are each allowed to run up to 3,900 hours a year: almost half the year. At full use, that would be as much electricity as about 23,000 ComEd homes use in a year. The permit caps the campus at under 100 tons of nitrogen oxides a year.</p>
+<p>Together, that's 85 sites grouped into 58 campuses.</p>
+<div class="scroll"><table><thead><tr><th>Town</th><th class="num">Campuses</th><th class="num">Buildings</th><th class="num">Floor footprint (million sq ft)</th></tr></thead><tbody><tr><td>Elk Grove Village</td><td class="num">11</td><td class="num">24</td><td class="num">4.5</td></tr><tr><td>Chicago</td><td class="num">11</td><td class="num">14</td><td class="num">0.6</td></tr><tr><td>Aurora</td><td class="num">4</td><td class="num">7</td><td class="num">1.7</td></tr><tr><td>DeKalb</td><td class="num">3</td><td class="num">3</td><td class="num">1.5</td></tr><tr><td>Northlake</td><td class="num">3</td><td class="num">4</td><td class="num">0.7</td></tr><tr><td>Itasca</td><td class="num">2</td><td class="num">5</td><td class="num">0.4</td></tr></tbody></table></div>
+<p>Footprint is the building outline from OpenStreetMap, so it undercounts. Sites found only in the EPA registry don't have one.</p>
+<p>Elk Grove Village is the center of it. The business park west of O'Hare has about 44% of all the data center floor space I could measure in the region. It also has 14 of the 34 projects in the state's data center tax break program, more than any other town.</p>
+<p>The state's program has approved about $10.7 billion of investment since 2020, in exchange for about $667 million in tax breaks. The projects promised 731 permanent jobs in total, which works out to about $912,000 in tax breaks per job. I'll save the tax breaks for another post. This one is about the neighbors and the power.</p>
+<h2 id="who-lives-next-door">Who lives next door</h2>
+<div class="scroll"><table><thead><tr><th>Distance from a data center building</th><th class="num">People</th><th class="num">Homes</th></tr></thead><tbody><tr><td>Within 250 m</td><td class="num">14,588</td><td class="num">8,065</td></tr><tr><td>Within 500 m</td><td class="num">50,490</td><td class="num">26,186</td></tr><tr><td>Within 1 km</td><td class="num">188,184</td><td class="num">93,274</td></tr></tbody></table></div>
+<p>Data centers in Chicago and data centers in the suburbs are very different kinds of neighbors.</p>
+<p><strong>In Chicago,</strong> most data centers are inside older buildings downtown and in the South Loop, such as the former printing plant at 350 E. Cermak. They're surrounded by apartments. About 33,000 of the 50,500 people within 500 m live in Chicago.</p>
+<p><strong>In the suburbs,</strong> data centers are big new warehouse-style campuses in business parks, often next to rail yards and highways. Fewer people live close by: about 17,500 within 500 m. Of the 58 campuses, 11 have no one living within 500 m at all.</p>
+<figure class=""><a href="../data-centers/02-neighbors.webp" title="Open full size"><img src="../data-centers/02-neighbors.webp" width="1350" height="930" loading="lazy" alt="Dot chart comparing residents within 500 meters of a data center with the whole area, for Chicago and for the suburbs. Chicago, near versus all: Hispanic 10 versus 30 percent, Asian 27 versus 7, Black 19 versus 28, white 39 versus 32, renters 56 versus 51, families in poverty 5 versus 13; typical income 114,000 versus 88,000 dollars. Suburbs, near versus all: Hispanic 33 versus 22 percent, Asian 11 versus 8, Black 4 versus 10, white 49 versus 56, renters 35 versus 24, families in poverty 10 versus 6; typical income 101,000 versus 113,000 dollars."></a><figcaption>Race and ethnicity, renting, poverty and income from the American Community Survey 2020-2024 by block group, weighted by the people in each census block within 500 m. Click to open full size.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th></th><th class="num">Near data centers, Chicago</th><th class="num">All of Chicago</th><th class="num">Near data centers, suburbs</th><th class="num">All suburbs</th></tr></thead><tbody><tr><td>Hispanic or Latino</td><td class="num">10%</td><td class="num">30%</td><td class="num">33%</td><td class="num">22%</td></tr><tr><td>Asian</td><td class="num">27%</td><td class="num">7%</td><td class="num">11%</td><td class="num">8%</td></tr><tr><td>Black</td><td class="num">19%</td><td class="num">28%</td><td class="num">4%</td><td class="num">10%</td></tr><tr><td>White</td><td class="num">39%</td><td class="num">32%</td><td class="num">49%</td><td class="num">56%</td></tr><tr><td>Households that rent</td><td class="num">56%</td><td class="num">51%</td><td class="num">35%</td><td class="num">24%</td></tr><tr><td>Families in poverty</td><td class="num">5%</td><td class="num">13%</td><td class="num">10%</td><td class="num">6%</td></tr><tr><td>Typical household income</td><td class="num">$114,000</td><td class="num">$88,000</td><td class="num">$101,000</td><td class="num">$113,000</td></tr></tbody></table></div>
+<p>"Near" means within 500 m of a data center building. "Suburbs" means everywhere in the nine counties outside Chicago.</p>
+<p>In Chicago, the neighbors are wealthier than the city overall, and many more of them are Asian, because several of the biggest downtown data centers are next to Chinatown and the South Loop.</p>
+<p>In the suburbs, the pattern flips. The neighborhoods next to data centers in places like Franklin Park, Northlake, Elk Grove Village and Aurora are about one-third Hispanic, compared with about one-fifth of the suburbs overall. Their residents are more likely to rent, and families there are more likely to be poor.</p>
+<p>If you add Chicago and the suburbs together, these two patterns mostly cancel out. That's why I looked at them separately.</p>
+<h3 id="schools">Schools</h3>
+<p>Six schools are within 500 m of a data center building, and 43 are within 1 km. Together the 43 schools have about 19,600 students. Most are in Chicago. The closest suburban schools are Hester Junior High in Franklin Park (about 590 m) and Metea Valley High School in Aurora (about 610 m).</p>
+<h2 id="how-much-power">How much power</h2>
+<figure class=""><a href="../data-centers/03-power.webp" title="Open full size"><img src="../data-centers/03-power.webp" width="1350" height="840" loading="lazy" alt="Left: bar chart of the residential price per kilowatt-hour for customers who buy electricity from ComEd, 12.2 cents in 2016, rising slowly to 16.5 cents in 2022, then 14.8, 15.2 and 17.7 cents in 2025. Right: horizontal bars in gigawatts. All ComEd customers today average 9.9 gigawatts; data centers in use in northern Illinois now, about 0.8; Exelon&#x27;s high-probability data center load at ComEd 9; high-probability plus future pipeline 23."></a><figcaption>Prices from ComEd's yearly federal sales reports (EIA-861), not adjusted for inflation. Data center figures from Exelon's December 2026 investor presentation; the 2026 load in use is read from a chart. Click to open full size.</figcaption></figure>
+<p>ComEd reports its sales to the federal government every year. Over the last ten years, its average home has used about the same amount of electricity: about 7,500 kWh a year. Spread evenly over every hour, that's 0.85 kilowatts, a little less than one microwave running all the time.</p>
+<p>The price has risen too, though less than it looks at first. For customers who buy their electricity from ComEd, the residential price went from 12.2 cents per kWh in 2016 to 17.7 cents in 2025. About three-quarters of that is inflation: 12.2 cents in 2016 is worth about 16.4 cents now. But the price jumped 16% in 2025 alone, far faster than inflation.</p>
+<p>The 2025 jump came from the price of reserve power, called "capacity," which is set in an auction run by PJM Interconnection, the grid operator for northern Illinois. ComEd's price for power rose 45% in June 2025, and ComEd estimated the increase would add 10 to 15%, about $10.60 a month, to the average bill over the next year, according to the Citizens Utility Board. CUB blames the spike largely on policy problems at PJM.</p>
+<p>Now compare that with the data centers lined up at ComEd. Exelon, ComEd's parent company, reported these figures to investors in December 2026:</p>
+<div class="scroll"><table><thead><tr><th></th><th>Gigawatts</th><th>Compared with all ComEd sales today</th></tr></thead><tbody><tr><td>Data centers in use in northern Illinois now (2026)</td><td>about 0.8</td><td>8%</td></tr><tr><td>Data center load Exelon calls "high-probability" at ComEd</td><td>9</td><td>91%</td></tr><tr><td>High-probability load plus ComEd's future pipeline</td><td>23</td><td>2.3 times</td></tr></tbody></table></div>
+<p>Exelon describes the 9 gigawatts as projects in advanced design or backed by signed transmission agreements, and the other 14 as projects still being studied. The 0.8 gigawatts in use now comes from a chart in the same presentation, so it's approximate.</p>
+<p>All of ComEd's customers together (homes, businesses and factories) use an average of about 9.9 gigawatts. The 9 "high-probability" gigawatts alone would almost double that, and they're more than ten times what the area's data centers use now.</p>
+<p>In homes: 1 gigawatt running around the clock uses about as much electricity as 1.2 million average ComEd homes. ComEd has 3.75 million residential customers. The 9 "high-probability" gigawatts would use as much power as about 10.6 million homes.</p>
+<p>These comparisons are upper limits. They assume every requested gigawatt runs flat out all year, which data centers don't quite do, and most requests in a pipeline never get built.</p>
+<h2 id="what-this-doesn-t-count">What this doesn't count</h2>
+<ul><li><strong>Not every data center.</strong> This includes only buildings tagged in OpenStreetMap and sites in the EPA registry. Small server rooms inside office buildings aren't here, and some new campuses may not be in either source yet.</li><li><strong>Distance, not effects.</strong> Living within 500 m of a data center doesn't mean noise, generator exhaust or higher bills. This measures who is close, not what they experience.</li><li><strong>Census numbers are estimates.</strong> Population and homes come from the 2020 Census by block. Income, race, renting and poverty come from the 2024 American Community Survey by block group, which can have large margins of error in small areas.</li><li><strong>Downtown is different.</strong> A data center on a few floors of a downtown tower is a different neighbor than a 1-million-square-foot campus with rows of generators.</li><li><strong>Power requests aren't power plants.</strong> The gigawatt figures are requests and forecasts, not electricity anyone is using yet.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul><li>Data center buildings: OpenStreetMap contributors, via the Overpass API (December 2026).</li><li>Data center facilities and air permits: U.S. EPA Facility Registry Service, Illinois file.</li><li>Generator permit: Illinois EPA construction permit for Edged Chicago LLC, Aurora (application 24010010, issued June 18, 2024), via the Illinois EPA Document Explorer.</li><li>Tax break projects: Illinois Department of Commerce and Economic Opportunity, Data Center Investment Program annual report, 2025.</li><li>Population and homes: U.S. Census Bureau, 2020 Census blocks.</li><li>Income, race and ethnicity, renting, poverty: U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, by block group.</li><li>Schools: Illinois State Board of Education directory, as mapped in my measles post.</li><li>Electricity prices in 2025: Citizens Utility Board, "Amid 45% Increase in ComEd's Power Price, CUB Calls on Utility to Work With Customers to Keep Them Safe, Cool, Connected This Summer," June 4, 2025.</li><li>Data center load at ComEd: Exelon, Fall 2026 Investor Presentation (December 2026), slide 27.</li><li>ComEd sales, customers and prices: U.S. Energy Information Administration, Form EIA-861, 2016 to 2025.</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/data-centers">github.com/dulcetberg/data-centers</a></p>
+
+    <div class="evidence-panel">
+      <p>The notebook and the figure script are in the repo, from finding the data centers in OpenStreetMap and
+      EPA records to counting their neighbors and reading ComEd's federal sales reports.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/data-centers" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
