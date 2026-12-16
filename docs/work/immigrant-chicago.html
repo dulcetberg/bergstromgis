@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Century of Immigrant Chicago &mdash; Brian Bergstrom</title>
+<meta name="description" content="In 1920, 30% of Chicagoans were white immigrants, mostly from Poland, Germany and the Russian Empire. The share fell to 11% by 1970 and is back to 21% today, two in five of them born in Mexico. A century of census counts, neighborhood by neighborhood.">
+<link rel="canonical" href="https://bergstromgis.com/work/immigrant-chicago.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="A Century of Immigrant Chicago &mdash; Brian Bergstrom">
+<meta property="og:description" content="In 1920, 30% of Chicagoans were white immigrants, mostly from Poland, Germany and the Russian Empire. The share fell to 11% by 1970 and is back to 21% today, two in five of them born in Mexico. A century of census counts, neighborhood by neighborhood.">
+<meta property="og:image" content="https://bergstromgis.com/images/immigrant-chicago.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two dark maps of Chicago&#x27;s community areas side by side. In 1920, every area with a clear largest immigrant group is blue, for Europe. In 2020-24, most areas are orange, for Mexico and Latin America, with aqua areas for Asia along the North Side lakefront and around Chinatown, hatched aqua areas for Africa on the South Side and in Uptown, and blue left on the Northwest Side.">
+<meta property="og:url" content="https://bergstromgis.com/work/immigrant-chicago.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Century of Immigrant Chicago &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="In 1920, 30% of Chicagoans were white immigrants, mostly from Poland, Germany and the Russian Empire. The share fell to 11% by 1970 and is back to 21% today, two in five of them born in Mexico. A century of census counts, neighborhood by neighborhood.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/immigrant-chicago.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>A Century of Immigrant Chicago</h1>
+      <p class="subtitle">In 1920, nearly a third of Chicagoans had been born in Europe, mostly in Poland, Germany and the Russian Empire. Today one in five Chicagoans was born abroad, and two in five of them were born in Mexico. I mapped a hundred years of census counts, neighborhood by neighborhood, to see who came, where they settled and who came after them.</p>
+      <div class="meta-row">
+        <span class="stat">30% of Chicagoans born abroad in 1920</span><span class="stat">11% at the low point in 1970</span><span class="stat">21% today</span><span class="stat">Mexico: 0.1% of the city&#x27;s immigrants in 1920, 40% today</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../immigrant-chicago/00-hero.webp" width="1200" height="630" alt="Two dark maps of Chicago&#x27;s community areas side by side. In 1920, every area with a clear largest immigrant group is blue, for Europe. In 2020-24, most areas are orange, for Mexico and Latin America, with aqua areas for Asia along the North Side lakefront and around Chinatown, hatched aqua areas for Africa on the South Side and in Uptown, and blue left on the Northwest Side.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>30%</b><span>Chicagoans who were white immigrants, 1920</span></div><div><b>11%</b><span>Chicagoans born abroad at the low point, 1970</span></div><div><b>21%</b><span>Chicagoans born abroad, 2020-24</span></div><div><b>40%</b><span>Of today's immigrants born in Mexico, up from 0.1% in 1920</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Since 1920, the census has counted Chicago's foreign-born residents by country, census tract by census tract. Tract lines move every ten years, so I moved each census onto the city's 77 community areas and compared them across the century.</p>
+<p>What I found:</p>
+<ul><li><strong>The immigrant share fell by almost two thirds, then came back.</strong> In 1920, 30% of Chicagoans were white and foreign-born (the only immigrants the 1920 tables count by country). By 1970 the share of all foreign-born residents was down to 11%. Since 2000 it has held at about 21%.</li><li><strong>The countries changed almost completely.</strong> In 1920 the largest groups were from Poland, Germany and the Russian Empire. Today the largest by far is Mexico, followed by South America and the Caribbean, China, Africa, Poland and India.</li><li><strong>Almost no neighborhood kept its largest group.</strong> Of the 77 community areas, only Jefferson Park and Norwood Park, both on the Northwest Side and both Polish, had the same largest immigrant group in every census where they had a clear one.</li><li><strong>The handovers are easy to see in some places.</strong> Chinatown went from Italian to Chinese. Pilsen and Little Village went from Czech and Polish to Mexican. Albany Park went from Swedish and German, to Russian-born and largely Jewish, to Korean and Filipino, to a mix led by Mexico.</li></ul>
+<h2 id="neighborhood-by-neighborhood">Neighborhood by neighborhood</h2>
+<figure class=""><a href="../immigrant-chicago/01-handover-map.webp" title="Open full size"><img src="../immigrant-chicago/01-handover-map.webp" width="1350" height="1395" loading="lazy" alt="Seven small maps of Chicago&#x27;s 77 community areas, one per census: 1920, 1930, 1950, 1970, 1990, 2000 and 2020-24. Each area is colored by where its largest immigrant group was born. From 1920 to 1950 almost every area with a clear leader is blue, for Europe and Canada. In 1970 orange areas for Mexico and Latin America appear on the Near West and Southwest Sides, in South Chicago, Woodlawn, Uptown and Edgewater, and aqua areas for Asia in Chinatown, Douglas and Lincoln Park. By 1990 and 2000 orange covers most of the West and Southwest Sides, and by 2020-24 most of the city, with aqua for Asia on the North Side and near downtown, hatched aqua for Africa in Uptown and parts of the South Side, and blue remaining on the Northwest Side. Dark brown areas have no clear leader or fewer than 500 immigrants."></a><figcaption>Largest group in each community area, colored by region of birth. 1920 to 1950 count white immigrants only, and 1930 leaves out Mexican-born residents. Puerto Ricans are US citizens by birth and aren't counted as immigrants. Click to open full size.</figcaption></figure>
+<p>Each map shows where the largest immigrant group in each community area was born, by world region, for one census. In the dark brown areas, there were too few immigrants to call (fewer than 500) or the top two groups were too close to call (within 20% of each other). In 1920, the outlined areas on the edges of the city weren't covered by census tracts yet.</p>
+<p>In 1920 the map is entirely European, and underneath the blue is a patchwork. Germans lead in 10 community areas, from Lincoln Park and North Center out to Portage Park, and in Beverly and Chicago Lawn on the Southwest Side. Poles lead in 13, in a band from West Town and Logan Square on the Northwest Side to Bridgeport, Brighton Park and Back of the Yards (New City) on the Southwest Side, with more around the Pullman steel and rail works on the far South Side. Swedes lead in six, among them Edgewater, Lincoln Square and North Park on the North Side and Austin on the West Side. Italians lead in Armour Square and on the Near North Side.</p>
+<p>By 1990 most of the map has turned over. Mexican-born residents are the largest group in 29 community areas, and by 2020-24 in 39. Poland still leads in Jefferson Park, Norwood Park and Dunning on the Northwest Side. China leads in Chinatown and nearby Bridgeport, and also in the Loop, the Near North Side and Hyde Park. India leads in North Park and in three areas around downtown.</p>
+<p>The newest change is on the South Side and in Uptown. In 2020-24, people born in Africa are the largest immigrant group in seven community areas, including Uptown, South Shore, Grand Boulevard and Kenwood. In Uptown the lead is clear: about 2,600 African-born residents, compared with 1,400 from South America and the Caribbean. On the South Side the numbers are smaller, often a few hundred people, and in two areas (Kenwood and Morgan Park) the lead over the runner-up is narrow.</p>
+<h2 id="the-rise-the-fall-and-the-return">The rise, the fall and the return</h2>
+<figure class=""><a href="../immigrant-chicago/02-curve.webp" title="Open full size"><img src="../immigrant-chicago/02-curve.webp" width="1350" height="840" loading="lazy" alt="Bar chart of the share of Chicagoans born abroad by census: 30 percent in 1920, 25 in 1930, 15 in 1950, 11 in 1970, 17 in 1990, 22 in 2000 and 21 in 2020-24. The 1920 to 1950 bars are hatched because they count white immigrants only. Notes mark 1924, when Congress sharply limited immigration, and 1965, when country quotas ended."></a><figcaption>1920 to 1950 count white immigrants only, so the true share was somewhat higher. Click to open full size.</figcaption></figure>
+<p>In 1920 about 801,000 white Chicagoans had been born abroad, 30% of the city. That share fell for fifty years. Congress sharply limited immigration in 1924, the Depression and the war slowed it further, and the people who had come before 1924 grew old. By 1970, 374,000 Chicagoans were foreign-born, 11% of the city.</p>
+<p>Then it turned. The 1965 immigration law ended the old country quotas, and new arrivals came from Mexico, Asia, Latin America and later Africa. By 2000, 624,000 Chicagoans were foreign-born, 22% of the city. In 2020-24 it was about 552,000, 21% of a smaller city.</p>
+<h2 id="who-came">Who came</h2>
+<figure class=""><a href="../immigrant-chicago/03-who-came.webp" title="Open full size"><img src="../immigrant-chicago/03-who-came.webp" width="1350" height="1290" loading="lazy" alt="Eight small bar charts on the same scale, showing thousands of Chicagoans born in each place by census. Poland peaks at 150,000 in 1930 and is 26,000 today. Germany peaks at 112,000 in 1920 and is 4,000 today. The Russian Empire and former USSR peak at 102,000 in 1920 and are 16,000 today. Italy peaks at 74,000 in 1930 and is 3,000 today. Mexico rises from almost none to 292,000 in 2000 and is 222,000 today. The Caribbean and South America reach 52,000 today, China 39,000 and Africa 28,000."></a><figcaption>Same scale in every panel. An x marks a year when the group wasn't counted. Click to open full size.</figcaption></figure>
+<p>The 1920 list reads like a map of Central and Eastern Europe:</p>
+<div class="scroll"><table><thead><tr><th>Born in</th><th>1920</th><th class="num">2020-24</th></tr></thead><tbody><tr><td>Poland</td><td>135,000</td><td class="num">26,000</td></tr><tr><td>Germany</td><td>112,000</td><td class="num">4,000</td></tr><tr><td>Russian Empire / former USSR</td><td>102,000</td><td class="num">16,000</td></tr><tr><td>Italy</td><td>59,000</td><td class="num">3,000</td></tr><tr><td>Sweden</td><td>58,000</td><td class="num">500</td></tr><tr><td>Ireland</td><td>57,000</td><td class="num">2,000</td></tr><tr><td>Mexico</td><td>1,000</td><td class="num">222,000</td></tr><tr><td>China</td><td>not counted</td><td class="num">39,000</td></tr><tr><td>India</td><td>not counted</td><td class="num">26,000</td></tr><tr><td>Africa</td><td>not counted</td><td class="num">28,000</td></tr></tbody></table></div>
+<p>Counts are rounded. 1920 counts white immigrants only, so Chinese and other Asian immigrants aren't in that year's tables.</p>
+<p>Poland is the thread through the whole century. Polish-born Chicagoans were the largest or second-largest group in every census from 1920 to 2000, and there are still about 26,000 today.</p>
+<p>Mexican immigration to Chicago is older than the 1990s, but it grew slowly at first: about 1,000 Mexican-born residents in 1920, 9,000 in 1950 and 39,000 in 1970. By 2000 there were 292,000, almost half of all the city's immigrants.</p>
+<h2 id="three-neighborhoods-a-century-each">Three neighborhoods, a century each</h2>
+<figure class=""><a href="../immigrant-chicago/04-closeups.webp" title="Open full size"><img src="../immigrant-chicago/04-closeups.webp" width="1350" height="885" loading="lazy" alt="Three line charts of the share of all residents born in each country. Chinatown (Armour Square): Italian-born about 13 percent in 1920 falling to near zero, Chinese-born rising from 12 percent in 1970 to 45 percent in 2020-24. Pilsen and Little Village: Czech-born 16 percent and Polish-born 11 percent in 1920, both near zero by 1990; Mexican-born rising from 13 percent in 1970 to 47 percent in 2000 and 30 percent in 2020-24. Albany Park: Russian Empire-born about 10 percent in 1930 and 1950, Korean-born 6 percent in 1990, Mexican-born 19 percent in 2000 and 13 percent in 2020-24."></a><figcaption>Asian-born residents weren't counted before 1970, and Mexican-born residents weren't counted in 1930. Click to open full size.</figcaption></figure>
+<p><strong>Chinatown (Armour Square).</strong> In 1920, the largest immigrant group in Armour Square was Italian: about 3,100 people, 13% of the neighborhood. Italians were still the largest group in 1950. By 1970, Chinese-born residents had taken their place, and today about 6,200 people in Armour Square were born in China, 45% of everyone who lives there. It's the cleanest handover in the city and one of the strongest enclaves.</p>
+<p><strong>Pilsen and Little Village (Lower West Side and South Lawndale).</strong> Pilsen is named after a city in Bohemia, and in 1920 Czech immigrants were one of its two largest groups. The other was Polish, slightly larger: about 11,600 Polish-born to 10,400 Czech-born. Next door in Little Village, the Czech-born were clearly the largest group, about 15,100 people, one in five residents. By 1970 Mexican-born residents led in both. In 2000 they were 47% of everyone living in each neighborhood. Since then the number has fallen: about 8,900 in Pilsen and 21,900 in Little Village in 2020-24.</p>
+<p><strong>Albany Park.</strong> In 1920 Albany Park was still filling in, and its few thousand immigrants were mostly German and Swedish. By 1930 its largest group was born in the Russian Empire, about 5,500 people. Albany Park was then a center of Jewish Chicago, and the census counted country of birth, not religion, so many of them were probably Jewish. By 1990, Mexican, Korean and Filipino immigrants were the largest groups. Today Mexico leads, followed by people from the Philippines, India, Guatemala and Ecuador.</p>
+<h2 id="what-the-census-can-t-see">What the census can't see</h2>
+<ul><li><strong>The early tables count white immigrants only.</strong> In 1920, 1930 and 1950, the tract tables count only white foreign-born residents. Black immigrants and most Asian immigrants are missing from those years.</li><li><strong>1930 leaves out Mexican immigrants entirely.</strong> That year the census counted "Mexican" as a race, not a white nationality, so Mexican-born Chicagoans aren't in the 1930 country table, even though they're in 1920 and 1950.</li><li><strong>Missing years.</strong> 1910 and 1940 have no tract counts by country for Chicago, and 1960 and 1980 count in ways that don't compare (1960 mixes immigrants with their US-born children). The maps skip those years.</li><li><strong>Puerto Ricans aren't immigrants.</strong> Puerto Ricans are US citizens by birth, so the census doesn't count them as foreign-born. Humboldt Park's Puerto Rican community, one of the city's defining ones, doesn't appear on these maps. Neither do the hundreds of thousands of Black Chicagoans who came from the South in the Great Migration. This is a map of immigrants, not of every community that arrived.</li><li><strong>Borders moved.</strong> 1920's "Russia" and 1950's "USSR" include people from today's Russia, Ukraine, Belarus and the Baltics, many of them Jewish or Polish. "Czechoslovakia" and "Yugoslavia" later split. I grouped countries into about 30 groups that hold together across the century. Some groups are broad: "Other Asia" includes Pakistan, Burma, Thailand and others, so where it leads, no single country does.</li><li><strong>Neighborhood numbers are estimates.</strong> Each tract's counts were split across community areas by land area, which assumes people were spread evenly within a tract. 1970 to 2000 come from the census long form, a sample, and 2020-24 from the American Community Survey, which has margins of error in small areas. That's why the maps don't name a leader in close races or where there are few immigrants.</li></ul>
+<h2 id="data-and-code">Data and code</h2>
+<ul><li>Census tract tables and historical tract boundaries, 1920 to 2020-24: IPUMS NHGIS, University of Minnesota (Steven Manson et al., IPUMS National Historical Geographic Information System).</li><li>2000 and 2020 tract boundaries: U.S. Census Bureau, TIGER/Line.</li><li>Community areas: City of Chicago Data Portal.</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/immigrant-chicago">github.com/dulcetberg/immigrant-chicago</a></p>
+
+    <div class="evidence-panel">
+      <p>The notebooks and the figure script are in the repo, from requesting a century of census tract tables
+      from NHGIS to moving each census onto today's community areas and checking it against the published totals.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/immigrant-chicago" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
