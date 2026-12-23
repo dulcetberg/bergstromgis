@@ -33,6 +33,11 @@
   .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg-deep); }
   .chip[aria-pressed="true"] span { color: var(--bg-deep); }
   .chip.tag { font-size: 0.76rem; padding: 3px 9px; }
+  .join { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin: 4px 0 6px;
+          border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; background: var(--bg-raised); font-size: 0.86rem; line-height: 1.5; color: var(--text-muted); }
+  .join > div { flex: 1 1 420px; }
+  .join b { color: var(--text); }
+  .join .btn { font: inherit; font-size: 0.86rem; font-weight: 600; background: var(--accent); color: var(--bg-deep); border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer; white-space: nowrap; }
   .status { margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; min-height: 1.4em; }
   .status b { color: var(--text); }
   button.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
@@ -90,7 +95,13 @@
 </header>
 
 <section class="controls" aria-label="Filters">
-  <div class="label">Who's reading? <button class="linkish" id="tasteLink" hidden>Add or update your tastes</button></div>
+  <div class="join" id="join" hidden>
+    <div><b>Not on the list yet, or your tastes have changed?</b>
+      Fill in the club form with your name and what you like or avoid. You'll get your own button below within about 5 minutes.
+      Already listed? Pick your name first and the form opens with your current answers filled in.</div>
+    <button class="btn" id="tasteLink" type="button">Add your name</button>
+  </div>
+  <div class="label">Who's reading?</div>
   <div class="chips" id="readers"></div>
   <div class="label">Tags <span style="text-transform:none;letter-spacing:0">(pick any; books need at least one)</span></div>
   <div class="chips" id="tags"><button class="chip tag" data-tag="vampires">vampires <span>23</span></button><button class="chip tag" data-tag="supernatural">supernatural <span>19</span></button><button class="chip tag" data-tag="romance">romance <span>19</span></button><button class="chip tag" data-tag="historical">historical <span>19</span></button><button class="chip tag" data-tag="mystery">mystery <span>19</span></button><button class="chip tag" data-tag="ghosts">ghosts <span>18</span></button><button class="chip tag" data-tag="thriller">thriller <span>17</span></button><button class="chip tag" data-tag="young adult">young adult <span>16</span></button><button class="chip tag" data-tag="gothic">gothic <span>16</span></button><button class="chip tag" data-tag="psychological">psychological <span>14</span></button><button class="chip tag" data-tag="found family">found family <span>6</span></button><button class="chip tag" data-tag="body horror">body horror <span>6</span></button><button class="chip tag" data-tag="romance-forward">romance-forward <span>5</span></button><button class="chip tag" data-tag="monsters">monsters <span>5</span></button><button class="chip tag" data-tag="dark romance">dark romance <span>4</span></button><button class="chip tag" data-tag="eco-horror">eco-horror <span>4</span></button><button class="chip tag" data-tag="dystopia">dystopia <span>4</span></button><button class="chip tag" data-tag="dark fantasy">dark fantasy <span>3</span></button><button class="chip tag" data-tag="friends to lovers">friends to lovers <span>3</span></button><button class="chip tag" data-tag="spicy">spicy <span>3</span></button><button class="chip tag" data-tag="time loops">time loops <span>3</span></button><button class="chip tag" data-tag="climate">climate <span>3</span></button><button class="chip tag" data-tag="enemies to lovers">enemies to lovers <span>2</span></button><button class="chip tag" data-tag="zombies">zombies <span>2</span></button><button class="chip tag" data-tag="polyamory">polyamory <span>2</span></button><button class="chip tag" data-tag="witches">witches <span>2</span></button><button class="chip tag" data-tag="sci-fi">sci-fi <span>2</span></button><button class="chip tag" data-tag="folk horror">folk horror <span>2</span></button><button class="chip tag" data-tag="short stories">short stories <span>2</span></button><button class="chip tag" data-tag="demons">demons <span>2</span></button><button class="chip tag" data-tag="mythology">mythology <span>2</span></button></div>
@@ -429,8 +440,8 @@ function render() {
   if (GROUP.size) leg += `<label><input type="checkbox" id="groupOnly"${groupOnly ? " checked" : ""}> Only books someone in the group has read (${GROUP.size})</label>`;
   $("legend").innerHTML = leg;
 
-  $("tasteLink").hidden = !formOn;
-  $("tasteLink").textContent = reader ? `Update ${reader}'s tastes` : "Add or update your tastes";
+  $("join").hidden = !formOn;
+  $("tasteLink").textContent = reader ? `Update ${reader}'s tastes` : "Add your name";
 }
 
 /* ---------- events ---------- */
