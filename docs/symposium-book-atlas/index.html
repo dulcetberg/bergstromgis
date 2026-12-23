@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Symposium Book Atlas</title>
+<meta name="description" content="Sapphic horror, gothic and vampire books pinned where they're set, with a filter for each reader in our book group.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  @font-face { font-family: "Shippori Mincho"; src: url("../fonts/ShipporiMincho-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans"; src: url("../fonts/NotoSans-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --bg: #120D0B; --bg-raised: #1D1512; --bg-deep: #090605; --text: #F1E7D6; --text-muted: #B4A28C;
+    --accent: #FF6A52; --rule: #35271F;
+    --font-heading: "Shippori Mincho", Georgia, serif; --font-body: "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+  a { color: var(--accent); }
+  header.top { padding: 28px 16px 8px; max-width: 1280px; margin: 0 auto; }
+  h1 { font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 6px; color: var(--accent); letter-spacing: 0.01em; }
+  .sub { color: var(--text-muted); margin: 0; max-width: 760px; line-height: 1.5; }
+  .controls { max-width: 1280px; margin: 0 auto; padding: 12px 16px 4px; }
+  .label { font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin: 12px 0 6px; }
+  .label a, .label button.linkish { text-transform: none; letter-spacing: 0; font-size: 0.8rem; margin-left: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; font-size: 0.82rem; border: 1px solid var(--rule); background: var(--bg-raised); color: var(--text);
+          padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+  .chip span { color: var(--text-muted); font-size: 0.72rem; margin-left: 2px; }
+  .chip:hover { border-color: var(--text-muted); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg-deep); }
+  .chip[aria-pressed="true"] span { color: var(--bg-deep); }
+  .chip.tag { font-size: 0.76rem; padding: 3px 9px; }
+  .status { margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; min-height: 1.4em; }
+  .status b { color: var(--text); }
+  button.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  .mine { margin: 14px 0 0; border: 1px dashed var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--bg-raised); font-size: 0.86rem; line-height: 1.5; }
+  .mine.drag { border-color: var(--accent); }
+  .mine summary { cursor: pointer; font-weight: 600; }
+  .mine p { margin: 6px 0; color: var(--text-muted); }
+  .mine p b { color: var(--text); }
+  .mine .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 8px; }
+  .mine input[type=text] { font: inherit; background: var(--bg-deep); color: var(--text); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; width: 10em; }
+  .mine .btn { font: inherit; font-size: 0.82rem; background: var(--accent); color: var(--bg-deep); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .mine .btn.quiet { background: transparent; color: var(--text-muted); border: 1px solid var(--rule); }
+  .mine .err { color: var(--accent); }
+  main { max-width: 1280px; margin: 0 auto; padding: 8px 16px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; }
+  #map { height: 72vh; min-height: 420px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg-deep); }
+  #list { height: 72vh; min-height: 420px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg-raised); }
+  .book { padding: 11px 14px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+  .book:hover, .book.active { background: #2A201B; }
+  .book h3 { margin: 0; font-size: 0.95rem; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; transform: translateY(-1px); }
+  .book .meta { color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
+  .book .why { color: var(--accent); font-size: 0.76rem; margin-top: 3px; }
+  .book .you, .pop-you { color: var(--text); font-size: 0.76rem; margin-top: 3px; }
+  .book .grp, .pop-grp { color: var(--text-muted); font-size: 0.76rem; margin-top: 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; align-items: center; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .legend i.ring { background: transparent; border: 2.5px solid var(--text); width: 12px; height: 12px; }
+  .legend i.dash { background: transparent; border: 2px dashed var(--accent); width: 12px; height: 12px; }
+  .legend label { cursor: pointer; }
+  footer { max-width: 1280px; margin: 0 auto; padding: 8px 16px 40px; color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg-raised); color: var(--text); border: 1px solid var(--rule); }
+  .leaflet-popup-content { margin: 12px 14px; font-family: var(--font-body); font-size: 0.85rem; line-height: 1.45; width: 270px; }
+  .leaflet-popup-content h3 { font-family: var(--font-heading); font-size: 1.1rem; margin: 0 0 2px; color: var(--text); }
+  .pop-meta { color: var(--text-muted); font-size: 0.78rem; }
+  .pop-hook { margin: 8px 0; }
+  .pop-why { color: var(--accent); font-size: 0.78rem; margin-bottom: 6px; }
+  .pop-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  .pop-tags span { font-size: 0.7rem; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 7px; color: var(--text-muted); }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--text-muted); }
+  .leaflet-control-attribution { background: rgba(9,6,5,0.75) !important; color: var(--text-muted) !important; }
+  .leaflet-control-attribution a { color: var(--text-muted) !important; }
+  .leaflet-bar a { background: var(--bg-raised); color: var(--text); border-color: var(--rule); }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
+    #map { height: 58vh; min-height: 340px; }
+    #list { height: auto; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Symposium Book Atlas</h1>
+  <p class="sub">67 sapphic horror, gothic and vampire books, pinned where they're set. Pick your name to see the ones that fit your taste (and hide the ones that don't), or browse by tag. Made by Dulcet for the book club.</p>
+</header>
+
+<section class="controls" aria-label="Filters">
+  <div class="label">Who's reading? <button class="linkish" id="tasteLink" hidden>Add or update your tastes</button></div>
+  <div class="chips" id="readers"></div>
+  <div class="label">Tags <span style="text-transform:none;letter-spacing:0">(pick any; books need at least one)</span></div>
+  <div class="chips" id="tags"><button class="chip tag" data-tag="vampires">vampires <span>23</span></button><button class="chip tag" data-tag="supernatural">supernatural <span>19</span></button><button class="chip tag" data-tag="romance">romance <span>19</span></button><button class="chip tag" data-tag="historical">historical <span>19</span></button><button class="chip tag" data-tag="mystery">mystery <span>19</span></button><button class="chip tag" data-tag="ghosts">ghosts <span>18</span></button><button class="chip tag" data-tag="thriller">thriller <span>17</span></button><button class="chip tag" data-tag="young adult">young adult <span>16</span></button><button class="chip tag" data-tag="gothic">gothic <span>16</span></button><button class="chip tag" data-tag="psychological">psychological <span>14</span></button><button class="chip tag" data-tag="found family">found family <span>6</span></button><button class="chip tag" data-tag="body horror">body horror <span>6</span></button><button class="chip tag" data-tag="romance-forward">romance-forward <span>5</span></button><button class="chip tag" data-tag="monsters">monsters <span>5</span></button><button class="chip tag" data-tag="dark romance">dark romance <span>4</span></button><button class="chip tag" data-tag="eco-horror">eco-horror <span>4</span></button><button class="chip tag" data-tag="dystopia">dystopia <span>4</span></button><button class="chip tag" data-tag="dark fantasy">dark fantasy <span>3</span></button><button class="chip tag" data-tag="friends to lovers">friends to lovers <span>3</span></button><button class="chip tag" data-tag="spicy">spicy <span>3</span></button><button class="chip tag" data-tag="time loops">time loops <span>3</span></button><button class="chip tag" data-tag="climate">climate <span>3</span></button><button class="chip tag" data-tag="enemies to lovers">enemies to lovers <span>2</span></button><button class="chip tag" data-tag="zombies">zombies <span>2</span></button><button class="chip tag" data-tag="polyamory">polyamory <span>2</span></button><button class="chip tag" data-tag="witches">witches <span>2</span></button><button class="chip tag" data-tag="sci-fi">sci-fi <span>2</span></button><button class="chip tag" data-tag="folk horror">folk horror <span>2</span></button><button class="chip tag" data-tag="short stories">short stories <span>2</span></button><button class="chip tag" data-tag="demons">demons <span>2</span></button><button class="chip tag" data-tag="mythology">mythology <span>2</span></button></div>
+
+  <details class="mine" id="mine">
+    <summary>Bring your reading history (Goodreads or StoryGraph)</summary>
+    <div id="mineEmpty">
+      <p>Drop your library export here, or <label><button class="linkish" id="pick" type="button">choose the file</button></label>.
+        It's read on your own device and never uploaded. The atlas then marks the books you've read or shelved, and uses the ones you rated 4 or 5 stars to sharpen your matches.</p>
+      <p>Where to get it: <b>Goodreads</b>: My Books, then Import and export, then Export Library.
+        <b>StoryGraph</b>: Manage Account, then Export StoryGraph Library. Both give you a .csv file.</p>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <p class="err" id="mineErr" hidden></p>
+    </div>
+    <div id="mineFull" hidden>
+      <p id="mineSummary"></p>
+      <div class="row">
+        <label>Your name on the atlas: <input type="text" id="meName" list="names" autocomplete="off"></label>
+        <datalist id="names"></datalist>
+        <label><input type="checkbox" id="hideRead"> Hide books I've read</label>
+      </div>
+      <div class="row">
+        <button class="btn" id="share" type="button" hidden>Share these with the group</button>
+        <button class="btn quiet" id="forget" type="button">Forget my file</button>
+      </div>
+      <p id="shareNote" hidden>Sharing opens the club's form with only your atlas books and your star ratings filled in (nothing else from your library). Once it's sent, anyone with this page's link can see them. Send it again with "No" to take them back down.</p>
+    </div>
+  </details>
+
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="legend" id="legend"></div>
+</section>
+
+<main>
+  <div id="map" role="region" aria-label="Map of book settings"></div>
+  <div id="list" role="list" aria-label="Books"></div>
+</main>
+
+<footer>
+  Books come from Open Library and the Library of Congress catalog: titles they tag as lesbian or sapphic and as horror, vampire, gothic, ghost or supernatural fiction.
+  Settings come from those records or the book descriptions, and pins are approximate (some only mark a state or country). The one-line hooks were written for this page.
+  Tastes and shared reads come from the club's form; reading histories you drop on the page stay in your browser.
+  Not every book here has been read by anyone in the group, so check reviews and content warnings before you dive in.
+  Basemap &copy; Esri. Place lookups &copy; OpenStreetMap contributors.
+  <a href="../index.html">bergstromgis.com</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const DATA = {"books":[{"id":"1140-rue-royale-badger","surname":"Badger","title":"1140 Rue Royale","author":"Karen D. Badger","year":"2016","setting":"French Quarter, New Orleans, Louisiana","lat":29.9595,"lon":-90.0655,"coarse":false,"hook":"A longtime couple buy a bargain French Quarter mansion and learn exactly why it was so cheap.","tags":["horror","ghosts","supernatural","romance"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL27297843W"},{"id":"afterworlds-westerfeld","surname":"Westerfeld","title":"Afterworlds","author":"Scott Westerfeld","year":"2014","setting":"New York (N.Y.)","lat":40.7127,"lon":-73.82130093871771,"coarse":false,"hook":"A teen novelist in New York, and the heroine of her book, who survives an attack by slipping into the afterworld.","tags":["supernatural","romance","young adult","ghosts"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL17062741W"},{"id":"an-education-in-malice-gibson","surname":"Gibson","title":"An Education in Malice","author":"S T Gibson","year":"2023","setting":"Massachusetts","lat":42.3789,"lon":-71.89702770947099,"coarse":true,"hook":"A Carmilla retelling at an isolated Massachusetts college, where a poetry rivalry turns into hunger.","tags":["horror","gothic","vampires","rivals to lovers","dark romance"],"vibe":"vampires","link":"https://openlibrary.org/works/OL29329274W"},{"id":"balance-of-forces-toujours-ici-vali","surname":"Vali","title":"Balance of Forces: Toujours Ici","author":"Ali Vali","year":"2011","setting":"New Orleans","lat":30.051545640366797,"lon":-90.21244531298112,"coarse":false,"hook":"An immortal slayer born under Egypt's female pharaoh comes home to New Orleans for a final battle with her brother.","tags":["vampires","supernatural","romance","romance-forward","historical"],"vibe":"vampires","link":""},{"id":"the-book-eaters-dean","surname":"Dean","title":"The Book Eaters","author":"Sunyi Dean","year":"2022","setting":"Yorkshire, England","lat":53.9825,"lon":-1.3853,"coarse":false,"hook":"On the Yorkshire Moors, a secret family eats books, and one daughter runs to save her son.","tags":["dark fantasy","gothic","found family","monsters","thriller"],"vibe":"witchy","link":"https://openlibrary.org/works/OL25958054W"},{"id":"burn-down-rise-up-tirado","surname":"Tirado","title":"Burn down, Rise Up","author":"Vincent Tirado","year":"2022","setting":"The Bronx, New York, United States","lat":40.8467,"lon":-73.8786,"coarse":false,"hook":"","tags":[],"vibe":"other","link":"https://openlibrary.org/works/OL25348397W"},{"id":"bury-our-bones-in-the-midnight-soil-schwab","surname":"Schwab","title":"Bury Our Bones in the Midnight Soil","author":"V. E. Schwab","year":"2025","setting":"Santo Domingo de la Calzada (Spain)","lat":42.4407,"lon":-2.9536,"coarse":false,"hook":"Three women across five centuries, from 1532 Spain to modern Boston, bound by one vampire's hunger.","tags":["horror","gothic","vampires","historical","dark romance"],"vibe":"vampires","link":"https://openlibrary.org/works/OL42419161W"},{"id":"carmilla-fanu","surname":"Fanu","title":"Carmilla","author":"Sheridan Le Fanu","year":"1871","setting":"Styria (Austria)","lat":47.25,"lon":15.1667,"coarse":true,"hook":"The original sapphic vampire: a lonely girl in a Styrian castle and the beautiful guest who visits her at night.","tags":["horror","gothic","vampires","historical","psychological"],"vibe":"vampires","link":"https://openlibrary.org/works/OL2895536W"},{"id":"carmilla-chu","surname":"Chu","title":"Carmilla","author":"Amy Chu","year":"2023","setting":"Chinatown, Manhattan, New York","lat":40.7165,"lon":-73.9963,"coarse":false,"hook":"A graphic novel: a social worker in 1990s Chinatown investigates murders of homeless queer women.","tags":["horror","vampires","mystery","thriller"],"vibe":"vampires","link":"https://openlibrary.org/works/OL34730896W"},{"id":"cold-blood-mccluer","surname":"McCluer","title":"Cold Blood","author":"Genevieve McCluer","year":"2022","setting":"Toronto","lat":43.6535,"lon":-79.3839,"coarse":false,"hook":"A newly turned vampire hunting the one who killed her family teams up with an information broker in Toronto.","tags":["vampires","thriller","enemies to lovers","romance"],"vibe":"vampires","link":"https://openlibrary.org/works/OL27245514W"},{"id":"crema-christmas","surname":"Christmas","title":"Crema","author":"Johnnie Christmas","year":"2022","setting":"New York City and Brazil","lat":40.7127,"lon":-74.19069906128229,"coarse":false,"hook":"A graphic novel: a barista who sees ghosts when she drinks too much coffee, and a ghost's letter bound for Brazil.","tags":["ghosts","romance","supernatural"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL25466687W"},{"id":"crimson-vengeance-wohl","surname":"Wohl","title":"Crimson vengeance","author":"Sheri Lewis Wohl","year":"2011","setting":"Spokane (Wash.)","lat":47.6572,"lon":-117.27503619157594,"coarse":false,"hook":"","tags":["horror","vampires"],"vibe":"vampires","link":"https://openlibrary.org/works/OL16615645W"},{"id":"the-dead-and-the-dark-gould","surname":"Gould","title":"The Dead and the Dark","author":"Courtney Gould","year":"2021","setting":"Oregon","lat":43.9793,"lon":-120.57053853911381,"coarse":true,"hook":"Teens are vanishing in a small Oregon town just as TV's favorite ghost hunters come home.","tags":["horror","ghosts","mystery","young adult","supernatural"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL24320946W"},{"id":"dead-flip-farizan","surname":"Farizan","title":"Dead Flip","author":"Sara Farizan","year":"2022","setting":"Massachusetts","lat":42.3789,"lon":-72.167772290529,"coarse":true,"hook":"Two estranged best friends reunite when the friend who vanished five years ago comes back, not a day older.","tags":["horror","mystery","young adult","friends to lovers"],"vibe":"other","link":"https://openlibrary.org/works/OL27207343W"},{"id":"dead-lez-walking-benson","surname":"Benson","title":"Dead Lez Walking","author":"G Benson","year":"2021","setting":"Australia","lat":-24.7761,"lon":134.755,"coarse":true,"hook":"A nurse and the surgeon who ghosted her are trapped in a hospital during a zombie outbreak.","tags":["horror","romance","found family","thriller","zombies"],"vibe":"eco","link":"https://openlibrary.org/works/OL25354280W"},{"id":"dead-woman-s-revenge-ire","surname":"Ire","title":"Dead Woman's Revenge","author":"Elle E. Ire","year":"2022","setting":"Florida","lat":27.7568,"lon":-81.464,"coarse":true,"hook":"A psychic construction worker just wants her old life back, but a government registry wants her powers.","tags":["supernatural","thriller","mystery","romance"],"vibe":"other","link":"https://openlibrary.org/works/OL27590394W"},{"id":"desires-after-dark-williamz","surname":"Williamz","title":"Desires After Dark","author":"MJ Williamz","year":"2021","setting":"New Orleans","lat":30.109669042607223,"lon":-90.00574519931934,"coarse":false,"hook":"A pleasure-seeking vampire and her human driver, whose nights in New Orleans turn into something more.","tags":["vampires","romance","romance-forward","spicy"],"vibe":"vampires","link":"https://openlibrary.org/works/OL25292805W"},{"id":"a-dowry-of-blood-gibson","surname":"Gibson","title":"A Dowry of Blood","author":"S T Gibson","year":"2021","setting":"Romania (Transylvania)","lat":46.5972,"lon":24.374,"coarse":false,"hook":"Dracula's first bride tells her story, and how she and his other consorts plan to escape him.","tags":["horror","gothic","vampires","historical","dark romance","polyamory"],"vibe":"vampires","link":"https://openlibrary.org/works/OL24150052W"},{"id":"embers-on-the-wind-rosenberg","surname":"Rosenberg","title":"Embers on the Wind","author":"Lisa Williamson Rosenberg","year":"2022","setting":"the Berkshires, Massachusetts","lat":42.4,"lon":-73.2323,"coarse":false,"hook":"A Berkshires vacation rental that was once an Underground Railroad stop, and the two women who still haunt it.","tags":["ghosts","historical","supernatural","psychological"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL28181873W"},{"id":"every-dark-desire-zedde","surname":"Zedde","title":"Every Dark Desire","author":"Fiona Zedde","year":"2007","setting":"Jamaica","lat":18.1851,"lon":-77.3948,"coarse":true,"hook":"","tags":["spicy","vampires"],"vibe":"vampires","link":"https://openlibrary.org/works/OL8488646W"},{"id":"the-final-days-of-magic-horn","surname":"Horn","title":"The Final Days of Magic","author":"J. D Horn","year":"2019","setting":"New Orleans","lat":29.805330957392776,"lon":-90.00591990950244,"coarse":false,"hook":"As magic dies out, a New Orleans witch and the psychic she's falling for face her family's horrifying history.","tags":["dark fantasy","witches","ghosts","supernatural"],"vibe":"ghosts","link":""},{"id":"fluids-leitz","surname":"Leitz","title":"Fluids","author":"May Leitz","year":"2022","setting":"Oklahoma (USA)","lat":34.9551,"lon":-97.2684,"coarse":true,"hook":"Two women, one of them trans, and how far they'll go to keep each other, even if the world dies.","tags":["horror","body horror","psychological"],"vibe":"eco","link":"https://openlibrary.org/works/OL31742603W"},{"id":"force-of-fire-toujours-vous-vali","surname":"Vali","title":"Force of Fire: Toujours à Vous","author":"Ali Vali","year":"2018","setting":"New Orleans","lat":29.863454359633202,"lon":-90.21216262740298,"coarse":false,"hook":"The immortals of New Orleans celebrate a new baby, just as an ancient evil wakes in the jungles of Costa Rica.","tags":["vampires","supernatural","romance","romance-forward"],"vibe":"vampires","link":""},{"id":"forget-this-ever-happened-clarke","surname":"Clarke","title":"Forget This Ever Happened","author":"Cassandra Rose Clarke","year":"2020","setting":"Indianola, Texas","lat":28.5119,"lon":-96.4875,"coarse":false,"hook":"Texas, 1993: a teenager in a town where a rip in time and space means nothing is what it seems.","tags":["supernatural","sci-fi","time loops","young adult","historical"],"vibe":"other","link":"https://openlibrary.org/works/OL21888433W"},{"id":"the-fox-and-the-devil-white","surname":"White","title":"The Fox and the Devil","author":"Kiersten White","year":"2026","setting":"Europe","lat":51.0,"lon":10.0,"coarse":true,"hook":"Van Helsing's daughter hunts the beautiful woman she found standing over her murdered father.","tags":["vampires","gothic","historical","mystery","thriller"],"vibe":"vampires","link":"https://openlibrary.org/works/OL45343164W"},{"id":"the-gilda-stories-gomez","surname":"Gomez","title":"The Gilda Stories","author":"Jewelle Gomez","year":"1991","setting":"New Orleans, Louisiana","lat":29.9575,"lon":-89.87822695079166,"coarse":false,"hook":"A young Black woman escapes slavery, becomes a vampire, and lives across two centuries of American history.","tags":["horror","vampires","historical","found family","supernatural"],"vibe":"vampires","link":"https://openlibrary.org/works/OL1865447W"},{"id":"the-girl-who-bit-me-hunter","surname":"Hunter","title":"The Girl Who Bit Me","author":"Valerie Hunter","year":"2026","setting":"New York City","lat":40.8527,"lon":-74.006,"coarse":false,"hook":"Two broke 600-year-old vampire best friends in New York City, until one bite turns out to mean soulmates.","tags":["vampires","romance","friends to lovers","cozy"],"vibe":"vampires","link":"https://openlibrary.org/works/OL45977350W"},{"id":"a-guide-to-the-dark-metoui","surname":"Metoui","title":"A Guide to the Dark","author":"Meriam Metoui","year":"2023","setting":"Indiana","lat":40.327,"lon":-86.1747,"coarse":true,"hook":"Two best friends stranded at a rural Indiana motel, in a room that is watching them.","tags":["horror","ghosts","psychological","young adult","friends to lovers"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL28421228W"},{"id":"her-wicked-roots-pell","surname":"Pell","title":"Her Wicked Roots","author":"Tanya Pell","year":"2025","setting":"England","lat":52.37883095739277,"lon":-1.1839044995200243,"coarse":true,"hook":"A queer 'Rappaccini's Daughter': a runaway searching for her brother finds a botanist's beautiful, poisonous estate.","tags":["gothic","horror","historical","mystery","psychological"],"vibe":"other","link":""},{"id":"the-hills-of-estrella-roja-franklin","surname":"Franklin","title":"The Hills of Estrella Roja","author":"Ashley Robin Franklin","year":"2023","setting":"Texas","lat":31.2639,"lon":-98.5456,"coarse":true,"hook":"A graphic novel: a paranormal podcaster and a girl at her abuela's funeral, in a Texas town with red lights over the hills.","tags":["horror","ghosts","witches","mystery","supernatural"],"vibe":"ghosts","link":""},{"id":"hollow-grothe","surname":"Grothe","title":"Hollow","author":"Taylor Grothe","year":"2025","setting":"Adirondacks, New York","lat":43.9581,"lon":-74.3208,"coarse":false,"hook":"An autistic teen wakes alone on a backpacking trip in the Adirondacks, with her friends gone and a storm coming.","tags":["horror","psychological","thriller","young adult"],"vibe":"other","link":"https://openlibrary.org/works/OL42552275W"},{"id":"horror-griffith","surname":"Griffith","title":"Horror","author":"Nicola Griffith","year":"2003","setting":"United States","lat":39.7837,"lon":-100.4459,"coarse":true,"hook":"","tags":["horror"],"vibe":"other","link":"https://openlibrary.org/works/OL23990426W"},{"id":"hungerstone-dunn","surname":"Dunn","title":"Hungerstone","author":"Kat Dunn","year":"2025","setting":"England, United Kingdom","lat":52.62504564036679,"lon":-1.4781399299347269,"coarse":true,"hook":"A Carmilla retelling: a new bride, a decaying country estate, and the mysterious woman they rescue.","tags":["horror","gothic","vampires","historical","psychological"],"vibe":"vampires","link":"https://openlibrary.org/works/OL42424370W"},{"id":"insexts-bennett","surname":"Bennett","title":"Insexts","author":"Marguerite Bennett","year":"2015","setting":"Victorian England","lat":51.5074,"lon":-0.28846488161666917,"coarse":false,"hook":"A graphic novel: two Victorian women discover a power that turns them into something insect-like and new.","tags":["horror","body horror","monsters","historical","gothic"],"vibe":"eco","link":"https://openlibrary.org/works/OL19763197W"},{"id":"jamis-bachman-ghost-hunter-jensen","surname":"Jensen","title":"Jamis Bachman, Ghost Hunter","author":"Jen Jensen","year":"2020","setting":"Utah","lat":39.4225,"lon":-111.7144,"coarse":true,"hook":"A retired TV ghost hunter takes a poltergeist case in a small Utah town tied to an unsolved murder.","tags":["ghosts","supernatural","mystery","romance","horror"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL24390421W"},{"id":"just-kill-me-selzer","surname":"Selzer","title":"Just Kill Me","author":"Adam Selzer","year":"2016","setting":"Chicago","lat":41.8756,"lon":-87.75870103818778,"coarse":false,"hook":"A summer job at a Chicago ghost-tour company, where the boss wants to make the stops more haunted. By murder.","tags":["horror","ghosts","mystery","young adult","thriller"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL20037200W"},{"id":"longing-for-you-frame","surname":"Frame","title":"Longing for You","author":"Jenny Frame","year":"2020","setting":"England","lat":52.531,"lon":-1.0018857657405325,"coarse":true,"hook":"A moody vampire and the cheerful housekeeper she insists she can't stand.","tags":["vampires","romance","romance-forward","grumpy sunshine"],"vibe":"vampires","link":"https://openlibrary.org/works/OL24390764W"},{"id":"lucy-undying-white","surname":"White","title":"Lucy Undying","author":"Kiersten White","year":"2024","setting":"London, England","lat":51.5074,"lon":0.032864881616669145,"coarse":false,"hook":"Dracula's Lucy Westenra rose from the grave, and in modern London she finally meets someone worth living for.","tags":["horror","gothic","vampires","historical","romance"],"vibe":"vampires","link":"https://openlibrary.org/works/OL37574445W"},{"id":"mistress-of-geese-meznaric","surname":"Meznaric","title":"Mistress of Geese","author":"Antonija Meznaric","year":"2021","setting":"Croatia","lat":45.3658,"lon":15.515167036524709,"coarse":true,"hook":"Folk horror stories from Croatia's remote countryside: isolation, nature and things in the dark.","tags":["horror","folk horror","eco-horror","short stories","monsters"],"vibe":"eco","link":"https://openlibrary.org/works/OL28169942W"},{"id":"night-owls-vishny","surname":"Vishny","title":"Night Owls","author":"A. R Vishny","year":"2024","setting":"New York City","lat":40.5727,"lon":-74.006,"coarse":false,"hook":"Two undead sisters run a historic New York movie theater by day and turn into owls by night.","tags":["vampires","young adult","mystery","romance","found family"],"vibe":"vampires","link":"https://openlibrary.org/works/OL37620946W"},{"id":"ordinary-mayhem-brownworth","surname":"Brownworth","title":"Ordinary Mayhem","author":"Victoria A Brownworth","year":"2015","setting":"Afghanistan and the Congo","lat":-2.9814,"lon":23.8223,"coarse":true,"hook":"A photojournalist known for 'blood-and-guts' work follows her assignments somewhere darker than she planned.","tags":["horror","psychological","thriller"],"vibe":"other","link":"https://openlibrary.org/works/OL21547986W"},{"id":"origins-jensen","surname":"Jensen","title":"Origins","author":"Jen Jensen","year":"2021","setting":"Jerome, Arizona","lat":34.7489,"lon":-112.1138,"coarse":false,"hook":"The ghost hunter returns: a desert house, a spirit that whispers 'she knows,' and a vision from Jerome, Arizona.","tags":["ghosts","supernatural","mystery","demons","horror"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL24390388W"},{"id":"our-wives-under-the-sea-armfield","surname":"Armfield","title":"Our Wives Under the Sea","author":"Julia Armfield","year":"2022","setting":"England, United Kingdom","lat":52.683169042607226,"lon":-1.1833412391668257,"coarse":true,"hook":"A deep-sea scientist comes home from a disastrous dive, and her wife slowly realizes she came back wrong.","tags":["horror","body horror","eco-horror","psychological"],"vibe":"eco","link":"https://openlibrary.org/works/OL25323647W"},{"id":"plain-bad-heroines-danforth","surname":"Danforth","title":"Plain Bad Heroines","author":"Emily M. Danforth","year":"2020","setting":"Rhode Island, United States","lat":41.7962,"lon":-71.5992,"coarse":true,"hook":"A cursed girls' school in 1902, and the modern film crew trying to tell its story.","tags":["horror","gothic","historical","ghosts","mystery"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL21177398W"},{"id":"quiet-village-darry","surname":"Darry","title":"Quiet Village","author":"Eden Darry","year":"2021","setting":"Suffolk, England","lat":52.241,"lon":1.2099075731328828,"coarse":false,"hook":"A woman and her niece move to a Suffolk village where the locals are hostile and the shop sells only meat.","tags":["horror","folk horror","mystery","romance","thriller"],"vibe":"witchy","link":"https://openlibrary.org/works/OL25008606W"},{"id":"rain-booher","surname":"Booher","title":"Rain","author":"David Booher","year":"2022","setting":"Boulder, Colorado","lat":40.015,"lon":-105.2705,"coarse":false,"hook":"A graphic novel: on moving day in Boulder, the sky starts raining crystal nails, and then it doesn't stop.","tags":["horror","dystopia","supernatural"],"vibe":"eco","link":"https://openlibrary.org/works/OL27639345W"},{"id":"raising-the-horseman-valentino","surname":"Valentino","title":"Raising the Horseman","author":"Serena Valentino","year":"2022","setting":"Sleepy Hollow, New York","lat":41.0857,"lon":-73.8585,"coarse":false,"hook":"Sleepy Hollow's 200th Headless Horseman anniversary, a van Tassel heir, and the new girl who believes in ghosts.","tags":["ghosts","horror","young adult","gothic","mythology"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL27493300W"},{"id":"rottenheart-dunn","surname":"Dunn","title":"Rottenheart","author":"Kat Dunn","year":"2026","setting":"Suffolk, England","lat":52.241,"lon":0.8832924268671172,"coarse":false,"hook":"Two young women in love, a sudden death, a cold new stepmother, and a sinister presence in a Suffolk house.","tags":["horror","gothic","historical","ghosts"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL45153158W"},{"id":"the-society-for-soulless-girls-steven","surname":"Steven","title":"The Society for Soulless Girls","author":"Laura Steven","year":"2023","setting":"England","lat":52.436954359633205,"lon":-1.4772285656124398,"coarse":true,"hook":"An arts academy reopens a decade after the North Tower murders, and a soul-splitting ritual starts them again.","tags":["horror","gothic","mystery","thriller","young adult"],"vibe":"other","link":"https://openlibrary.org/works/OL27295116W"},{"id":"sometime-yesterday-heidt","surname":"Heidt","title":"Sometime Yesterday","author":"Yvonne Heidt","year":"2012","setting":"the Pacific Northwest coast","lat":47.2868,"lon":-120.2126,"coarse":true,"hook":"An artist buys a Victorian house on the Pacific coast and starts dreaming of two lovers from the past.","tags":["ghosts","horror","romance","historical"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL17432859W"},{"id":"squad-tokuda-hall","surname":"Tokuda-Hall","title":"Squad","author":"Maggie Tokuda-Hall","year":"2021","setting":"San Francisco Bay Area, California","lat":37.7885,"lon":-122.3558,"coarse":false,"hook":"The new girl joins the popular clique and learns they're werewolves who hunt predatory boys.","tags":["horror","werewolves","young adult","found family","thriller"],"vibe":"witchy","link":"https://openlibrary.org/works/OL24203918W"},{"id":"the-talebearer-wohl","surname":"Wohl","title":"The Talebearer","author":"Sheri Lewis Wohl","year":"2018","setting":"Spokane, Washington","lat":47.6572,"lon":-117.57196380842407,"coarse":false,"hook":"After surviving a courthouse shooting, a woman in Spokane starts seeing the faces of a killer's victims.","tags":["supernatural","thriller","mystery","romance","psychological"],"vibe":"other","link":"https://openlibrary.org/works/OL31440426W"},{"id":"a-taste-for-blood-lee","surname":"Lee","title":"A taste for blood","author":"Diana Lee","year":"2003","setting":"Scotland","lat":56.7861,"lon":-4.1141,"coarse":true,"hook":"","tags":["vampires"],"vibe":"vampires","link":"https://openlibrary.org/works/OL6026377W"},{"id":"terrible-praise-hayes","surname":"Hayes","title":"Terrible Praise","author":"Lara Hayes","year":"2018","setting":"Chicago (Ill.)","lat":41.8756,"lon":-87.49009896181221,"coarse":false,"hook":"A 500-year-old vampire living in the old freight tunnels under Chicago falls for a nurse.","tags":["vampires","romance","romance-forward","supernatural"],"vibe":"vampires","link":"https://openlibrary.org/works/OL19755226W"},{"id":"they-bloom-at-night-tran","surname":"Tran","title":"They Bloom at Night","author":"Trang Thanh Tran","year":"2025","setting":"Louisiana (USA)","lat":30.8704,"lon":-92.0071,"coarse":true,"hook":"After a hurricane, a red algae bloom takes over a Louisiana town, and something drowns people at night.","tags":["horror","eco-horror","monsters","body horror","young adult","climate"],"vibe":"eco","link":"https://openlibrary.org/works/OL38886387W"},{"id":"third-time-s-a-charm-silva","surname":"Silva","title":"Third Time's a Charm","author":"Linda Kay Silva","year":"2011","setting":"Egypt","lat":26.254,"lon":29.2675,"coarse":true,"hook":"A time-travel ghost mystery with haunted places and ancient women priests. (No description found; from catalog subjects.)","tags":["ghosts","mystery","time loops","historical"],"vibe":"ghosts","link":""},{"id":"this-delicious-death-cottingham","surname":"Cottingham","title":"This Delicious Death","author":"Kayla Cottingham","year":"2023","setting":"California","lat":36.7015,"lon":-118.756,"coarse":true,"hook":"Melting permafrost released a pathogen that makes people crave human flesh, and four friends head to a desert music festival.","tags":["horror","zombies","body horror","climate","dystopia","young adult","found family"],"vibe":"eco","link":"https://openlibrary.org/works/OL28692393W"},{"id":"this-ravenous-fate-dennings","surname":"Dennings","title":"This Ravenous Fate","author":"Hayley Dennings","year":"2024","setting":"Harlem (New York, N.Y.)","lat":40.8079,"lon":-73.9455,"coarse":false,"hook":"Harlem, 1926: the heir to a vampire-hunting empire and the young vampire who's supposed to be her enemy.","tags":["vampires","historical","young adult","enemies to lovers","thriller"],"vibe":"vampires","link":"https://openlibrary.org/works/OL37625477W"},{"id":"wayward-souls-morris","surname":"Morris","title":"Wayward Souls","author":"Susan J Morris","year":"2026","setting":"Ireland","lat":52.8652,"lon":-7.9795,"coarse":true,"hook":"In an alternate Victorian Europe, two agents with ties to Dracula and Sherlock Holmes investigate disappearances in Ireland.","tags":["ghosts","mystery","historical","supernatural","dark fantasy"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL45151179W"},{"id":"we-won-t-be-here-tomorrow-killjoy","surname":"Killjoy","title":"We Won't Be Here Tomorrow","author":"Margaret Killjoy","year":"2022","setting":"Oregon","lat":44.08322304845414,"lon":-120.8208270651593,"coarse":true,"hook":"Punk short stories: drones that troll CEOs, a death cult, an apocalypse tea farm and a climate-changed Earth.","tags":["sci-fi","dystopia","climate","demons","short stories","polyamory","space"],"vibe":"eco","link":"https://openlibrary.org/works/OL27849219W"},{"id":"what-do-nightmares-dream-of-meznaric","surname":"Meznaric","title":"What do Nightmares Dream of","author":"Antonija Meznaric","year":"2020","setting":"Croatia","lat":45.3658,"lon":15.799832963475293,"coarse":true,"hook":"A broke schoolteacher discovers something lives in her new flat, and it feeds on her sleep.","tags":["horror","supernatural","psychological"],"vibe":"other","link":"https://openlibrary.org/works/OL28169948W"},{"id":"where-echoes-die-gould","surname":"Gould","title":"Where Echoes Die","author":"Courtney Gould","year":"2022","setting":"Arizona (United States)","lat":34.3953,"lon":-111.7633,"coarse":true,"hook":"Two sisters follow their late mother's letter to an Arizona town with no cars, no churches and no cemetery.","tags":["horror","mystery","thriller","young adult","psychological"],"vibe":"other","link":"https://openlibrary.org/works/OL27172763W"},{"id":"whispers-bruyer","surname":"Bruyer","title":"Whispers","author":"Kris Bruyer","year":"1995","setting":"Oregon","lat":43.87537695154587,"lon":-120.82053518092432,"coarse":true,"hook":"A nun falls to her death in a storm, and a century later a woman starts hearing her whispers.","tags":["horror","ghosts","gothic","mystery","time loops"],"vibe":"ghosts","link":"https://openlibrary.org/works/OL2960999W"},{"id":"the-wicked-and-the-willing-tan","surname":"Tan","title":"The Wicked and the Willing","author":"Lianyu Tan","year":"2022","setting":"Singapore","lat":1.3571,"lon":103.8195,"coarse":true,"hook":"Colonial Singapore, 1927: a maidservant caught between her vampire mistress and the woman trying to save her.","tags":["vampires","gothic","historical","dark romance","spicy","psychological"],"vibe":"vampires","link":"https://openlibrary.org/works/OL27963029W"},{"id":"wilder-girls-power","surname":"Power","title":"Wilder Girls","author":"Rory Power","year":"2019","setting":"Maine, United States","lat":45.7091,"lon":-68.859,"coarse":true,"hook":"A girls' school quarantined on an island, where a disease called the Tox is changing their bodies and the woods.","tags":["horror","body horror","eco-horror","thriller","young adult","dystopia"],"vibe":"eco","link":"https://openlibrary.org/works/OL20091317W"},{"id":"windigo-thrall-culpepper","surname":"Culpepper","title":"Windigo Thrall","author":"Cate Culpepper","year":"2014","setting":"Mount Rainier, Washington","lat":46.8522,"lon":-121.7575,"coarse":false,"hook":"Six women snowed into a cabin on Mount Rainier, and something out of Algonquin legend outside.","tags":["horror","monsters","mythology","forced proximity","thriller"],"vibe":"witchy","link":"https://openlibrary.org/works/OL22645964W"},{"id":"-cheon","surname":"Cheon","title":"밤에 찾아오는 구원자","author":"Seon-Ran Cheon","year":"2025","setting":"South Korea","lat":36.6384,"lon":127.6961,"coarse":true,"hook":"A Korean vampire romance: three lonely women, and the beautiful vampire who finds them by their blood.","tags":["vampires","romance","psychological"],"vibe":"vampires","link":"https://openlibrary.org/works/OL42539610W"}],"readers":{"Snow":{"likes":["gothic","eco-horror","vampires","forced proximity","found family","spicy"],"avoid":["het romance","contemporary romance","sports"]},"Bun":{"likes":["vampires","eco-horror","supernatural","thriller","found family","enemies to lovers"],"avoid":["het romance","dark romance"]},"Kieran":{"likes":["horror","dark romance","sci-fi","mystery","enemies to lovers"],"avoid":[]},"Harley":{"likes":["horror","psychological","found family","monsters","time loops","mythology","rivals to lovers","friends to lovers"],"avoid":["miscommunication"]},"Persione":{"likes":["horror","thriller","dark fantasy","body horror","fungus"],"avoid":["romance-forward"]},"Kirby":{"likes":["romance","fantasy","grumpy sunshine","high stakes"],"avoid":["het romance"]},"Mia":{"likes":["dark romance","dark fantasy","vampires","fae","werewolves","angels and demons"],"avoid":["polyamory","third person"]},"Emily":{"likes":["fantasy","romance","found family","monster romance","cozy"],"avoid":["dark romance","very spicy"]},"Nico":{"likes":["thriller","horror","mystery","fantasy","mythology","greek mythology"],"avoid":["damsel in distress"]},"Dulcet":{"likes":["sci-fi","dystopia","cyberpunk","eco-horror","climate"],"avoid":["vampires","aliens","space","utopia","military"]}},"broad":["fantasy","historical","horror","mystery","romance","supernatural","thriller","young adult"],"synonyms":{"angels and demons":["demons"],"greek mythology":["mythology"],"fantasy":["dark fantasy","witches","fae"],"monster romance":["monsters"],"supernatural":["ghosts","witches"],"very spicy":["spicy"],"rivals to lovers":["enemies to lovers"],"enemies to lovers":["rivals to lovers"]},"live":{"formUrl":"https://docs.google.com/forms/d/e/1FAIpQLSdh0pwWkaeAwMe1IbXga4Ie9nGPANmAFTZE1Xvgf4I9zNBKsA/viewform","entries":{"name":"entry.1785666074","likes":"entry.2137444350","avoid":"entry.1840004810","share":"entry.1060647253","reads":"entry.1168516172"},"sheetCsv":"https://docs.google.com/spreadsheets/d/e/2PACX-1vQDS2MlYeTBd304MilAfeZagDP62n6vKPJL1C8Vpc228scyuFjyvdh5hFdqUVGQLtn4aI2gjL7gnoCC/pub?gid=220624604&single=true&output=csv","formNames":["Snow","Bun","Kieran","Harley","Persione","Kirby","Mia","Emily","Nico","Dulcet"],"formOptions":["horror","vampires","supernatural","romance","historical","mystery","ghosts","thriller","young adult","gothic","psychological","found family","body horror","romance-forward","monsters","dark romance","eco-horror","dystopia","dark fantasy","friends to lovers","spicy","time loops","climate","enemies to lovers","zombies","polyamory","witches","sci-fi","folk horror","short stories","demons","mythology","rivals to lovers","cozy","grumpy sunshine","werewolves","space","forced proximity","aliens","angels and demons","contemporary romance","cyberpunk","damsel in distress","fae","fantasy","fungus","greek mythology","het romance","high stakes","military","miscommunication","monster romance","sports","third person","utopia","very spicy"]},"vibes":[{"key":"vampires","label":"Vampires","color":"#E2553F"},{"key":"eco","label":"Eco & body horror","color":"#4CB866"},{"key":"ghosts","label":"Ghosts & hauntings","color":"#8FB8E8"},{"key":"witchy","label":"Witches, monsters & myth","color":"#B48CE0"},{"key":"other","label":"Other horror & mystery","color":"#E8AE1A"}]};
+const LIVE = DATA.live;
+const BROAD = new Set(DATA.broad);
+const VIBE = Object.fromEntries(DATA.vibes.map(v => [v.key, v]));
+const BOOK = new Map(DATA.books.map(b => [b.id, b]));
+const TAGSET = new Set(DATA.books.flatMap(b => b.tags));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const formOn = !!(LIVE.formUrl && LIVE.entries && LIVE.entries.name);
+
+/* ---------- readers: baked profiles, replaced by the latest form answer per name ---------- */
+const RAW = new Map(Object.entries(DATA.readers));   // name -> {likes, avoid} as written
+const READ = new Map();                               // name -> {likes:Set, avoid:Set} with synonyms
+const GROUP = new Map();                              // book id -> [{name, rating}] (opt-in shared reads)
+function expand(list) {
+  const out = new Set();
+  for (const t of list) { out.add(t); (DATA.synonyms[t] || []).forEach(s => out.add(s)); }
+  return out;
+}
+function rebuildReaders() {
+  READ.clear();
+  for (const [n, p] of RAW) READ.set(n, { likes: expand(p.likes), avoid: expand(p.avoid) });
+  const box = $("readers");
+  box.textContent = "";
+  for (const n of ["", ...RAW.keys()]) {
+    const b = document.createElement("button");
+    b.className = "chip reader"; b.dataset.reader = n; b.textContent = n || "Everyone";
+    b.setAttribute("aria-pressed", n === reader ? "true" : "false");
+    box.appendChild(b);
+  }
+  $("names").textContent = "";
+  for (const n of RAW.keys()) { const o = document.createElement("option"); o.value = n; $("names").appendChild(o); }
+}
+
+/* ---------- CSV ---------- */
+function parseCSV(text) {
+  text = text.replace(/^﻿/, "");
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  if (!rows.length) return [];
+  const head = rows[0].map(h => h.trim());
+  return rows.slice(1).filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+}
+const splitList = s => String(s || "").split(/\s*[,;]\s*/).map(x => x.trim().toLowerCase()).filter(Boolean);
+
+/* ---------- live sheet: tastes + opt-in reads ---------- */
+async function loadSheet() {
+  if (!LIVE.sheetCsv) return;
+  try {
+    const res = await fetch(LIVE.sheetCsv, { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const rows = parseCSV(await res.text());
+    const latest = new Map();
+    for (const r of rows) {
+      const name = (r.name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+      if (/^#/.test(name) || /^#(N\/A|VALUE!|REF!|ERROR!|NAME\?|DIV\/0!)/.test(r.likes || "")) continue;  // a Sheets error, not a person
+      if (name && !/^(__proto__|constructor|prototype)$/.test(name)) latest.set(name, r);  // later rows win
+    }
+    for (const [name, r] of latest) {
+      const key = [...RAW.keys()].find(k => k.toLowerCase() === name.toLowerCase()) || name;
+      const likes = splitList(r.likes).slice(0, 60), avoid = splitList(r.avoid).slice(0, 60);
+      RAW.set(key, { likes, avoid });
+      for (const part of splitList(r.reads)) {
+        const m = part.match(/^([a-z0-9-]+):([0-5](?:\.\d+)?)$/);
+        if (!m || !BOOK.has(m[1])) continue;
+        if (!GROUP.has(m[1])) GROUP.set(m[1], []);
+        GROUP.get(m[1]).push({ name: key, rating: +m[2] });
+      }
+    }
+    rebuildReaders(); fromHash(); render();
+  } catch (e) { console.warn("Couldn't load the club sheet; showing the built-in tastes.", e); }
+}
+
+/* ---------- your export (stays in this browser) ---------- */
+const norm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/\([^)]*\)/g, " ").split(":")[0].replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "");
+const normA = s => " " + String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+const BY_TITLE = new Map();
+for (const b of DATA.books) { const k = norm(b.title); if (!BY_TITLE.has(k)) BY_TITLE.set(k, []); BY_TITLE.get(k).push(b); }
+
+function shelfTag(s) {
+  const t = s.toLowerCase().replace(/[-_]+/g, " ").trim();
+  for (const c of [t, t + "s", t.replace(/s$/, ""), t.replace(/ /g, "-")]) if (TAGSET.has(c)) return c;
+  return null;
+}
+
+function readExport(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) throw new Error("That file looks empty.");
+  const gr = "Exclusive Shelf" in rows[0], sg = "Read Status" in rows[0];
+  if (!gr && !sg) throw new Error("That doesn't look like a Goodreads or StoryGraph export. Look for a file named like goodreads_library_export.csv.");
+  const me = { source: gr ? "Goodreads" : "StoryGraph", total: rows.length, read: {}, tbr: [], shelf: [] };
+  const shelfCount = new Map();
+  for (const r of rows) {
+    const title = r.Title, authors = gr ? `${r.Author} ${r["Additional Authors"]}` : r.Authors;
+    const status = (gr ? r["Exclusive Shelf"] : r["Read Status"]).toLowerCase();
+    const rating = parseFloat(gr ? r["My Rating"] : r["Star Rating"]) || 0;
+    if (status === "read" && rating >= 4) {
+      for (const s of splitList(gr ? r.Bookshelves : r.Tags)) {
+        const t = shelfTag(s); if (t) shelfCount.set(t, (shelfCount.get(t) || 0) + 1);
+      }
+    }
+    const hits = (BY_TITLE.get(norm(title)) || []).filter(b => normA(authors).includes(normA(b.surname)));
+    for (const b of hits) {
+      if (status === "read") me.read[b.id] = Math.max(me.read[b.id] || 0, Math.round(rating * 10) / 10);
+      else if (status === "to-read" || status === "currently-reading") me.tbr.push(b.id);
+    }
+  }
+  me.shelf = [...shelfCount].filter(([, n]) => n >= 2).map(([t]) => t);  // a shelf you used on 2+ favorites
+  return me;
+}
+
+let ME = null;
+try { ME = JSON.parse(localStorage.getItem("symposium-me") || "null"); } catch (e) { ME = null; }
+const save = () => { try { ME ? localStorage.setItem("symposium-me", JSON.stringify(ME)) : localStorage.removeItem("symposium-me"); } catch (e) {} };
+
+function boostTags() {          // what your 4 and 5 star books say you like
+  if (!ME) return new Set();
+  const out = new Set(ME.shelf);
+  for (const [id, r] of Object.entries(ME.read)) if (r >= 4 && BOOK.has(id)) BOOK.get(id).tags.forEach(t => out.add(t));
+  BROAD.forEach(t => out.delete(t));   // "horror" etc. would make nearly everything a strong match
+  return out;
+}
+
+function showMine() {
+  const has = !!ME;
+  $("mineEmpty").hidden = has; $("mineFull").hidden = !has;
+  if (!has) return;
+  const nRead = Object.keys(ME.read).length, nTbr = ME.tbr.length;
+  const boost = [...boostTags()];
+  $("mineSummary").innerHTML = `From your ${esc(ME.source)} export (${ME.total.toLocaleString()} books): you've read <b>${nRead}</b> atlas book${nRead === 1 ? "" : "s"}` +
+    ` and have <b>${nTbr}</b> on your to-read or currently-reading shelf.` +
+    (boost.length ? ` Your favorites point to: ${boost.slice(0, 12).map(esc).join(", ")}. Pick your name above and those count toward your matches.` : "");
+  $("meName").value = ME.name || reader || "";
+  $("hideRead").checked = !!ME.hideRead;
+  $("share").hidden = !formOn || !nRead; $("shareNote").hidden = !formOn || !nRead;
+}
+
+async function takeFile(file) {
+  $("mineErr").hidden = true;
+  try {
+    if (file.size > 20e6) throw new Error("That file is bigger than a library export should be.");
+    const me = readExport(await file.text());
+    me.name = reader || (ME && ME.name) || ""; me.hideRead = false;
+    ME = me; save(); showMine(); render();
+  } catch (e) { $("mineErr").textContent = e.message; $("mineErr").hidden = false; }
+}
+
+/* ---------- the club form, pre-filled ---------- */
+function formLink({ name, likes = [], avoid = [], share = "", reads = "" }) {
+  const E = LIVE.entries, p = new URLSearchParams({ usp: "pp_url" });
+  if (name) {
+    if (LIVE.formNames.includes(name)) p.append(E.name, name);
+    else { p.append(E.name, "__other_option__"); p.append(E.name + ".other_option_response", name); }
+  }
+  const ok = new Set(LIVE.formOptions);
+  likes.filter(t => ok.has(t)).forEach(t => p.append(E.likes, t));
+  avoid.filter(t => ok.has(t)).forEach(t => p.append(E.avoid, t));
+  if (share && E.share) p.append(E.share, share);
+  if (reads && E.reads) p.append(E.reads, reads);
+  return LIVE.formUrl + "?" + p.toString();
+}
+
+/* ---------- map ---------- */
+const map = L.map("map", { worldCopyJump: true, minZoom: 2 }).setView([35, -40], 2);
+L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 16, attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }).addTo(map);
+L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 16, opacity: 0.7 }).addTo(map);
+
+let reader = "";
+let groupOnly = false;
+const tags = new Set();
+
+function score(b) {
+  if (!reader || !READ.has(reader)) return { show: true, points: 0, hits: [] };
+  const r = READ.get(reader);
+  const bad = b.tags.filter(t => r.avoid.has(t));
+  if (bad.length) return { show: false, points: 0, hits: [], bad };
+  const likes = new Set(r.likes);
+  if (ME && ME.name && ME.name.toLowerCase() === reader.toLowerCase()) boostTags().forEach(t => likes.add(t));
+  const hits = b.tags.filter(t => likes.has(t));
+  const points = hits.reduce((s, t) => s + (BROAD.has(t) ? 1 : 2), 0);
+  return { show: hits.length > 0, points, hits };
+}
+const stars = r => r ? ` (${r}★)` : "";
+function youLine(b) {
+  if (!ME) return "";
+  if (b.id in ME.read) return `You've read this${stars(ME.read[b.id])}`;
+  if (ME.tbr.includes(b.id)) return "On your to-read shelf";
+  return "";
+}
+function groupLine(b) {
+  const g = GROUP.get(b.id);
+  return g && g.length ? "Read in the group: " + g.map(x => esc(x.name) + stars(x.rating)).join(", ") : "";
+}
+
+function popupHtml(b, s) {
+  const why = reader && s.hits.length ? `<div class="pop-why">For ${esc(reader)}: ${s.hits.map(esc).join(", ")}</div>` : "";
+  const where = esc(b.setting) + (b.coarse ? " <span title='The record only names a state, country or region'>(approximate)</span>" : "");
+  const link = b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener">Open Library &rarr;</a>` : "";
+  const you = youLine(b), grp = groupLine(b);
+  return `<h3>${esc(b.title)}</h3><div class="pop-meta">${esc(b.author)}${b.year ? " &middot; " + esc(b.year) : ""}<br>Set in ${where}</div>
+    <div class="pop-hook">${esc(b.hook || "No description was available for this one.")}</div>${why}
+    ${you ? `<div class="pop-you">${you}</div>` : ""}${grp ? `<div class="pop-grp">${grp}</div>` : ""}
+    <div class="pop-tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>${link}`;
+}
+
+const markers = DATA.books.map(b => {
+  const m = L.circleMarker([b.lat, b.lon], { radius: 7, weight: 1.5, color: "#120D0B", fillOpacity: 0.95 });
+  m.bindPopup("", { maxWidth: 300 });
+  m.on("popupopen", () => m.setPopupContent(popupHtml(b, score(b))));
+  m.on("click", () => highlight(b));
+  return { b, m };
+});
+
+function highlight(b) {
+  document.querySelectorAll(".book").forEach(el => el.classList.toggle("active", el.dataset.id === b.id));
+  const el = document.querySelector(`.book[data-id="${CSS.escape(b.id)}"]`);
+  if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function render() {
+  const shown = [];
+  for (const { b, m } of markers) {
+    const s = score(b);
+    const tagOk = !tags.size || b.tags.some(t => tags.has(t));
+    const readByMe = ME && b.id in ME.read, tbr = ME && ME.tbr.includes(b.id);
+    const hideMine = ME && ME.hideRead && readByMe;
+    const grpOk = !groupOnly || GROUP.has(b.id);
+    if (s.show && tagOk && !hideMine && grpOk) {
+      const strong = reader && s.points >= 3;
+      const ring = readByMe ? { color: "#F1E7D6", weight: 3, dashArray: null }
+                 : tbr ? { color: "#FF6A52", weight: 2.5, dashArray: "3 3" }
+                 : { color: "#120D0B", weight: 1.5, dashArray: null };
+      m.setStyle({ fillColor: reader ? (strong ? "#FF6A52" : "#B4A28C") : VIBE[b.vibe].color, radius: strong ? 9 : 7, ...ring });
+      if (!map.hasLayer(m)) m.addTo(map);
+      if (strong) m.bringToFront();
+      shown.push({ b, s, strong });
+    } else if (map.hasLayer(m)) {
+      m.remove();
+    }
+  }
+  shown.sort((x, y) => (y.s.points - x.s.points) || 0);
+
+  const list = $("list");
+  list.innerHTML = shown.map(({ b, s, strong }) => {
+    const color = reader ? (strong ? "#FF6A52" : "#B4A28C") : VIBE[b.vibe].color;
+    const why = reader ? `<div class="why">${s.hits.map(esc).join(", ")}</div>` : "";
+    const you = youLine(b), g = GROUP.get(b.id);
+    return `<div class="book" role="listitem" tabindex="0" data-id="${esc(b.id)}">
+      <h3><span class="dot" style="background:${color}"></span>${esc(b.title)}</h3>
+      <div class="meta">${esc(b.author)}${b.year ? " &middot; " + esc(b.year) : ""} &middot; ${esc(b.setting)}</div>${why}
+      ${you ? `<div class="you">${you}</div>` : ""}${g ? `<div class="grp">Read by ${g.length} in the group</div>` : ""}</div>`;
+  }).join("") || `<div class="book"><div class="meta">No books match. Try fewer tags.</div></div>`;
+
+  list.querySelectorAll(".book[data-id]").forEach(el => {
+    const open = () => {
+      const hit = markers.find(x => x.b.id === el.dataset.id);
+      map.flyTo(hit.m.getLatLng(), Math.max(map.getZoom(), 6), { duration: 0.8 });
+      setTimeout(() => hit.m.openPopup(), 850);
+      highlight(hit.b);
+    };
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+
+  const strongN = shown.filter(x => x.strong).length;
+  const hidden = reader ? markers.filter(({ b }) => score(b).bad).length : 0;
+  $("status").innerHTML = reader
+    ? `<b>${shown.length}</b> books for ${esc(reader)}, <b>${strongN}</b> strong matches (bright pins)` +
+      (hidden ? `, ${hidden} hidden because of things ${esc(reader)} avoids` : "") + "."
+    : `Showing <b>${shown.length}</b> of ${DATA.books.length} books.`;
+
+  let leg = reader
+    ? `<span><i style="background:#FF6A52"></i>Strong match</span><span><i style="background:#B4A28C"></i>Some overlap</span>`
+    : DATA.vibes.map(v => `<span><i style="background:${v.color}"></i>${esc(v.label)}</span>`).join("");
+  if (ME) leg += `<span><i class="ring"></i>You've read it</span><span><i class="dash"></i>On your to-read shelf</span>`;
+  if (GROUP.size) leg += `<label><input type="checkbox" id="groupOnly"${groupOnly ? " checked" : ""}> Only books someone in the group has read (${GROUP.size})</label>`;
+  $("legend").innerHTML = leg;
+
+  $("tasteLink").hidden = !formOn;
+  $("tasteLink").textContent = reader ? `Update ${reader}'s tastes` : "Add or update your tastes";
+}
+
+/* ---------- events ---------- */
+$("readers").addEventListener("click", e => {
+  const btn = e.target.closest(".reader"); if (!btn) return;
+  reader = btn.dataset.reader;
+  history.replaceState(null, "", reader ? "#" + encodeURIComponent(reader) : location.pathname);
+  document.querySelectorAll(".reader").forEach(x => x.setAttribute("aria-pressed", x === btn ? "true" : "false"));
+  if (ME && !ME.name && reader) { ME.name = reader; save(); showMine(); }
+  map.closePopup(); render();
+});
+$("tags").addEventListener("click", e => {
+  const btn = e.target.closest(".tag"); if (!btn) return;
+  const t = btn.dataset.tag;
+  tags.has(t) ? tags.delete(t) : tags.add(t);
+  btn.setAttribute("aria-pressed", tags.has(t) ? "true" : "false");
+  map.closePopup(); render();
+});
+document.querySelectorAll(".tag").forEach(b => b.setAttribute("aria-pressed", "false"));
+$("legend").addEventListener("change", e => { if (e.target.id === "groupOnly") { groupOnly = e.target.checked; map.closePopup(); render(); } });
+
+$("tasteLink").addEventListener("click", () => {
+  const p = RAW.get(reader) || {};
+  window.open(formLink({ name: reader, likes: p.likes || [], avoid: p.avoid || [] }), "_blank", "noopener");
+});
+$("share").addEventListener("click", () => {
+  const name = $("meName").value.trim();
+  if (!name) { $("meName").focus(); return; }
+  const p = RAW.get(name) || {};
+  const reads = Object.entries(ME.read).map(([id, r]) => `${id}:${r}`).join("; ");
+  window.open(formLink({ name, likes: p.likes || [], avoid: p.avoid || [], share: "Yes", reads }), "_blank", "noopener");
+});
+$("pick").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", e => { if (e.target.files[0]) takeFile(e.target.files[0]); e.target.value = ""; });
+const box = $("mine");
+["dragenter", "dragover"].forEach(t => box.addEventListener(t, e => { e.preventDefault(); box.open = true; box.classList.add("drag"); }));
+["dragleave", "drop"].forEach(t => box.addEventListener(t, e => { e.preventDefault(); box.classList.remove("drag"); }));
+box.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) takeFile(f); });
+$("meName").addEventListener("change", () => { ME.name = $("meName").value.trim().slice(0, 40); save(); render(); });
+$("hideRead").addEventListener("change", () => { ME.hideRead = $("hideRead").checked; save(); render(); });
+$("forget").addEventListener("click", () => { ME = null; save(); showMine(); render(); });
+
+// A link ending in #Name (e.g. #Snow) opens with that reader selected; clicking a name updates the link
+function fromHash() {
+  const name = decodeURIComponent(location.hash.slice(1));
+  const btn = [...document.querySelectorAll(".reader")].find(x => x.dataset.reader === name) || document.querySelector('.reader[data-reader=""]');
+  reader = btn.dataset.reader;
+  document.querySelectorAll(".reader").forEach(x => x.setAttribute("aria-pressed", x === btn ? "true" : "false"));
+}
+window.addEventListener("hashchange", () => { fromHash(); map.closePopup(); render(); });
+rebuildReaders();
+fromHash();
+if (ME) $("mine").open = false;
+showMine();
+render();
+loadSheet();
+</script>
+</body>
+</html>
