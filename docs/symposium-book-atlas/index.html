@@ -89,6 +89,9 @@
   .mine .btn { font: inherit; font-size: 0.82rem; background: var(--accent); color: var(--bg-deep); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
   .mine .btn.quiet { background: transparent; color: var(--text-muted); border: 1px solid var(--rule); }
   .mine .err { color: var(--accent); }
+  .mine ul.how { margin: 4px 0; padding-left: 18px; color: var(--text-muted); }
+  .mine ul.how li { margin: 2px 0; }
+  .mine ul.how b { color: var(--text); }
   main { max-width: 1280px; margin: 0 auto; padding: 8px 16px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; }
   #map { height: 72vh; min-height: 420px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg-deep); }
   #list { height: 72vh; min-height: 420px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg-raised); }
@@ -166,7 +169,7 @@
     <p>New here, or your tastes changed? Your own button shows up in about 5 minutes.</p>
     <button class="btn" id="tasteLink" type="button">Add your name</button></div>
   <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><h2>Bring your reads</h2>
-    <p>Drop your Goodreads or StoryGraph export to mark what you've read. It stays on your device.</p>
+    <p>Drop your Goodreads, StoryGraph or Pagebound export to mark what you've read. It stays on your device.</p>
     <button class="btn quiet" type="button" data-go="mine">Add your file</button></div>
   <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/></svg><h2>Suggest a book</h2><p>Know one that belongs on the map? Dulcet adds it, with your name on the pin.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeTW9pu6BOr81UKFnU1GmtNEXcAcLFSSd9bNbYtQFoufXIfwQ/viewform" target="_blank" rel="noopener">Suggest a book</a></div>
 </section>
@@ -178,12 +181,17 @@
   <div class="chips" id="tags"><button class="chip tag" data-tag="vampires">vampires <span>23</span></button><button class="chip tag" data-tag="young adult">young adult <span>20</span></button><button class="chip tag" data-tag="supernatural">supernatural <span>19</span></button><button class="chip tag" data-tag="romance">romance <span>19</span></button><button class="chip tag" data-tag="historical">historical <span>19</span></button><button class="chip tag" data-tag="mystery">mystery <span>19</span></button><button class="chip tag" data-tag="ghosts">ghosts <span>18</span></button><button class="chip tag" data-tag="thriller">thriller <span>17</span></button><button class="chip tag" data-tag="gothic">gothic <span>16</span></button><button class="chip tag" data-tag="psychological">psychological <span>14</span></button><button class="chip tag" data-tag="found family">found family <span>6</span></button><button class="chip tag" data-tag="body horror">body horror <span>6</span></button><button class="chip tag" data-tag="romance-forward">romance-forward <span>5</span></button><button class="chip tag" data-tag="monsters">monsters <span>5</span></button><button class="chip tag" data-tag="dark romance">dark romance <span>4</span></button><button class="chip tag" data-tag="fantasy">fantasy <span>4</span></button><button class="chip tag" data-tag="witches">witches <span>4</span></button><button class="chip tag" data-tag="eco-horror">eco-horror <span>4</span></button><button class="chip tag" data-tag="dystopia">dystopia <span>4</span></button><button class="chip tag" data-tag="dark fantasy">dark fantasy <span>3</span></button><button class="chip tag" data-tag="friends to lovers">friends to lovers <span>3</span></button><button class="chip tag" data-tag="spicy">spicy <span>3</span></button><button class="chip tag" data-tag="time loops">time loops <span>3</span></button><button class="chip tag" data-tag="climate">climate <span>3</span></button><button class="chip tag" data-tag="enemies to lovers">enemies to lovers <span>2</span></button><button class="chip tag" data-tag="zombies">zombies <span>2</span></button><button class="chip tag" data-tag="polyamory">polyamory <span>2</span></button><button class="chip tag" data-tag="sci-fi">sci-fi <span>2</span></button><button class="chip tag" data-tag="folk horror">folk horror <span>2</span></button><button class="chip tag" data-tag="short stories">short stories <span>2</span></button><button class="chip tag" data-tag="demons">demons <span>2</span></button><button class="chip tag" data-tag="mythology">mythology <span>2</span></button></div>
 
   <details class="mine" id="mine">
-    <summary>Bring your reading history (Goodreads or StoryGraph)</summary>
+    <summary>Bring your reading history (Goodreads, StoryGraph or Pagebound)</summary>
     <div id="mineEmpty">
       <p>Drop your library export here, or <label><button class="linkish" id="pick" type="button">choose the file</button></label>.
         It's read on your own device and never uploaded. The atlas then marks the books you've read or shelved, and uses the ones you rated 4 or 5 stars to sharpen your matches.</p>
-      <p>Where to get it: <b>Goodreads</b>: My Books, then Import and export, then Export Library.
-        <b>StoryGraph</b>: Manage Account, then Export StoryGraph Library. Both give you a .csv file.</p>
+      <p>Where to get it:</p>
+      <ul class="how">
+        <li><b>Goodreads</b>: My Books, then Import and export, then Export Library.</li>
+        <li><b>StoryGraph</b>: Manage Account, then Export StoryGraph Library.</li>
+        <li><b>Pagebound</b>: tap the gear icon on your Profile (Account &amp; Settings), then Export Library Data. You can make a new export once a day.</li>
+      </ul>
+      <p>Each one gives you a .csv file.</p>
       <input type="file" id="file" accept=".csv,text/csv" hidden>
       <p class="err" id="mineErr" hidden></p>
     </div>
@@ -329,26 +337,44 @@ function shelfTag(s) {
   return null;
 }
 
-function readExport(text) {
+// Goodreads and StoryGraph have known layouts. Anything else (Pagebound, other apps) is read by its
+// column headings: a title, an author, and if present a status/shelf and a personal rating.
+const READ_WORDS = new Set(["read", "finished", "completed", "complete", "done"]);
+const TBR_WORDS = new Set(["to-read", "tbr", "want-to-read", "interested", "up-next", "currently-reading", "reading", "paused", "on-hold"]);
+function readExport(text, fileName = "") {
   const rows = parseCSV(text);
   if (!rows.length) throw new Error("That file looks empty.");
+  const heads = Object.keys(rows[0]);
+  const find = (re, not = /$^/) => heads.find(h => re.test(h) && !not.test(h));
   const gr = "Exclusive Shelf" in rows[0], sg = "Read Status" in rows[0];
-  if (!gr && !sg) throw new Error("That doesn't look like a Goodreads or StoryGraph export. Look for a file named like goodreads_library_export.csv.");
-  const me = { source: gr ? "Goodreads" : "StoryGraph", total: rows.length, read: {}, tbr: [], shelf: [] };
+  const col = gr ? { title: "Title", author: "Author", author2: "Additional Authors", status: "Exclusive Shelf", rating: "My Rating", tags: "Bookshelves" }
+            : sg ? { title: "Title", author: "Authors", status: "Read Status", rating: "Star Rating", tags: "Tags" }
+            : { title: find(/^\s*(book\s*)?title\s*$/i) || find(/title/i, /sub|series/i), author: find(/author/i, /sort|l-f|id/i),
+                status: find(/status/i) || find(/shelf|shelves|state/i), rating: find(/rating|stars?/i, /average|avg|community|count/i),
+                tags: find(/tags|genres|shelves/i) };
+  if (!col.title || !col.author) throw new Error("That doesn't look like a library export (no title and author columns). Try the export from Goodreads, StoryGraph or Pagebound.");
+  if (col.tags === col.status) col.tags = null;
+  const source = gr ? "Goodreads" : sg ? "StoryGraph" : /pagebound/i.test(fileName) ? "Pagebound" : "library";
+  const rawRating = r => parseFloat(String(r[col.rating] || "").replace(",", ".")) || 0;
+  const top = col.rating ? Math.max(0, ...rows.map(rawRating)) : 0;
+  const scale = top > 10 ? 20 : top > 5 ? 2 : 1;   // some apps rate out of 10 or 100
+  const me = { source, total: rows.length, read: {}, tbr: [], shelf: [] };
   const shelfCount = new Map();
   for (const r of rows) {
-    const title = r.Title, authors = gr ? `${r.Author} ${r["Additional Authors"]}` : r.Authors;
-    const status = (gr ? r["Exclusive Shelf"] : r["Read Status"]).toLowerCase();
-    const rating = parseFloat(gr ? r["My Rating"] : r["Star Rating"]) || 0;
-    if (status === "read" && rating >= 4) {
-      for (const s of splitList(gr ? r.Bookshelves : r.Tags)) {
+    const title = r[col.title], authors = `${r[col.author] || ""} ${col.author2 ? r[col.author2] || "" : ""}`;
+    const states = splitList(col.status ? r[col.status] : "").map(x => x.replace(/[\s_]+/g, "-"));
+    const rating = rawRating(r) / scale;
+    const isRead = states.some(x => READ_WORDS.has(x)) || (!col.status && rating > 0);
+    const isTbr = !isRead && states.some(x => TBR_WORDS.has(x));
+    if (isRead && rating >= 4 && col.tags) {
+      for (const s of splitList(r[col.tags])) {
         const t = shelfTag(s); if (t) shelfCount.set(t, (shelfCount.get(t) || 0) + 1);
       }
     }
     const hits = (BY_TITLE.get(norm(title)) || []).filter(b => normA(authors).includes(normA(b.surname)));
     for (const b of hits) {
-      if (status === "read") me.read[b.id] = Math.max(me.read[b.id] || 0, Math.round(rating * 10) / 10);
-      else if (status === "to-read" || status === "currently-reading") me.tbr.push(b.id);
+      if (isRead) me.read[b.id] = Math.max(me.read[b.id] || 0, Math.round(rating * 10) / 10);
+      else if (isTbr && !me.tbr.includes(b.id)) me.tbr.push(b.id);
     }
   }
   me.shelf = [...shelfCount].filter(([, n]) => n >= 2).map(([t]) => t);  // a shelf you used on 2+ favorites
@@ -385,7 +411,7 @@ async function takeFile(file) {
   $("mineErr").hidden = true;
   try {
     if (file.size > 20e6) throw new Error("That file is bigger than a library export should be.");
-    const me = readExport(await file.text());
+    const me = readExport(await file.text(), file.name);
     me.name = reader || (ME && ME.name) || ""; me.hideRead = false;
     ME = me; save(); showMine(); render();
   } catch (e) { $("mineErr").textContent = e.message; $("mineErr").hidden = false; }
