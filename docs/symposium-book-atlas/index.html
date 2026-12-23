@@ -70,6 +70,11 @@
   .legend i.ring { background: transparent; border: 2.5px solid var(--text); width: 12px; height: 12px; }
   .legend i.dash { background: transparent; border: 2px dashed var(--accent); width: 12px; height: 12px; }
   .legend label { cursor: pointer; }
+  .legend button.vibe { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 999px; padding: 2px 8px 2px 6px; cursor: pointer; }
+  .legend button.vibe:hover { border-color: var(--rule); color: var(--text); }
+  .legend button.vibe[aria-pressed="true"] { border-color: var(--text-muted); color: var(--text); background: var(--bg-raised); }
+  .legend.picking button.vibe[aria-pressed="false"] { opacity: 0.45; }
+  .legend .hint { font-size: 0.74rem; }
   footer { max-width: 1280px; margin: 0 auto; padding: 8px 16px 40px; color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg-raised); color: var(--text); border: 1px solid var(--rule); }
   .leaflet-popup-content { margin: 12px 14px; font-family: var(--font-body); font-size: 0.85rem; line-height: 1.45; width: 270px; }
@@ -336,6 +341,7 @@ L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World
 
 let reader = "";
 let groupOnly = false;
+const vibes = new Set();   // genre colours picked in the legend (Everyone view only)
 const tags = new Set();
 
 function score(b) {
@@ -395,7 +401,8 @@ function render() {
     const readByMe = ME && b.id in ME.read, tbr = ME && ME.tbr.includes(b.id);
     const hideMine = ME && ME.hideRead && readByMe;
     const grpOk = !groupOnly || GROUP.has(b.id);
-    if (s.show && tagOk && !hideMine && grpOk) {
+    const vibeOk = reader || !vibes.size || vibes.has(b.vibe);
+    if (s.show && tagOk && !hideMine && grpOk && vibeOk) {
       const strong = reader && s.points >= 3;
       const ring = readByMe ? { color: "#F1E7D6", weight: 3, dashArray: null }
                  : tbr ? { color: "#FF6A52", weight: 2.5, dashArray: "3 3" }
@@ -437,14 +444,17 @@ function render() {
   $("status").innerHTML = reader
     ? `<b>${shown.length}</b> books for ${esc(reader)}, <b>${strongN}</b> strong matches (bright pins)` +
       (hidden ? `, ${hidden} hidden because of things ${esc(reader)} avoids` : "") + "."
-    : `Showing <b>${shown.length}</b> of ${DATA.books.length} books.`;
+    : `Showing <b>${shown.length}</b> of ${DATA.books.length} books` +
+      (vibes.size ? `: ${DATA.vibes.filter(v => vibes.has(v.key)).map(v => esc(v.label)).join(", ")}.` : ".");
 
   let leg = reader
     ? `<span><i style="background:#FF6A52"></i>Strong match</span><span><i style="background:#B4A28C"></i>Some overlap</span>`
-    : DATA.vibes.map(v => `<span><i style="background:${v.color}"></i>${esc(v.label)}</span>`).join("");
+    : DATA.vibes.map(v => `<button type="button" class="vibe" data-vibe="${v.key}" aria-pressed="${vibes.has(v.key)}"><i style="background:${v.color}"></i>${esc(v.label)}</button>`).join("") +
+      (vibes.size ? `<button type="button" class="linkish" id="vibeAll">show all</button>` : `<span class="hint">(tap a color to show only those)</span>`);
   if (ME) leg += `<span><i class="ring"></i>You've read it</span><span><i class="dash"></i>On your to-read shelf</span>`;
   if (GROUP.size) leg += `<label><input type="checkbox" id="groupOnly"${groupOnly ? " checked" : ""}> Only books someone in the group has read (${GROUP.size})</label>`;
   $("legend").innerHTML = leg;
+  $("legend").classList.toggle("picking", !reader && vibes.size > 0);
 
   $("join").hidden = !formOn;
   $("tasteLink").textContent = reader ? `Update ${reader}'s tastes` : "Add your name";
@@ -467,6 +477,13 @@ $("tags").addEventListener("click", e => {
   map.closePopup(); render();
 });
 document.querySelectorAll(".tag").forEach(b => b.setAttribute("aria-pressed", "false"));
+$("legend").addEventListener("click", e => {
+  if (e.target.closest("#vibeAll")) { vibes.clear(); map.closePopup(); render(); return; }
+  const btn = e.target.closest("button.vibe"); if (!btn) return;
+  const k = btn.dataset.vibe;
+  vibes.has(k) ? vibes.delete(k) : vibes.add(k);
+  map.closePopup(); render();
+});
 $("legend").addEventListener("change", e => { if (e.target.id === "groupOnly") { groupOnly = e.target.checked; map.closePopup(); render(); } });
 
 $("tasteLink").addEventListener("click", () => {
