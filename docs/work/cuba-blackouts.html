@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuba's Blackouts, Seen From Space &mdash; Brian Bergstrom</title>
+<meta name="description" content="A NASA satellite photographs Cuba every night. Since early 2024 the island has lost about half of its night light, the center and east most of all, and the darkest nights line up with grid collapses and the power company&#x27;s own shortfall figures.">
+<link rel="canonical" href="https://bergstromgis.com/work/cuba-blackouts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Cuba's Blackouts, Seen From Space &mdash; Brian Bergstrom">
+<meta property="og:description" content="A NASA satellite photographs Cuba every night. Since early 2024 the island has lost about half of its night light, the center and east most of all, and the darkest nights line up with grid collapses and the power company&#x27;s own shortfall figures.">
+<meta property="og:image" content="https://bergstromgis.com/images/cuba-blackouts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two satellite pictures of Cuba at night. Top: a typical night in early 2024, with Havana and dozens of towns glowing orange across the island. Bottom: July 29, 2026, at 25 percent of that light, with only a few scattered points lit and patches of grey cloud.">
+<meta property="og:url" content="https://bergstromgis.com/work/cuba-blackouts.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cuba's Blackouts, Seen From Space &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="A NASA satellite photographs Cuba every night. Since early 2024 the island has lost about half of its night light, the center and east most of all, and the darkest nights line up with grid collapses and the power company&#x27;s own shortfall figures.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/cuba-blackouts.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Cuba's Blackouts, Seen From Space</h1>
+      <p class="subtitle">A NASA satellite photographs Cuba every night. Three years of those pictures show how much of the island's light has gone out, where it's darkest, and what happens on the nights the grid collapses.</p>
+      <div class="meta-row">
+        <span class="stat">About half of Cuba&#x27;s night light gone in 2026</span><span class="stat">Darkest night: March 15, 2025</span><span class="stat">15 grid collapses checked</span><span class="stat">Matches the power company&#x27;s own shortfall figures</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../cuba-blackouts/00-hero.webp" width="1200" height="630" alt="Two satellite pictures of Cuba at night. Top: a typical night in early 2024, with Havana and dozens of towns glowing orange across the island. Bottom: July 29, 2026, at 25 percent of that light, with only a few scattered points lit and patches of grey cloud.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>49%</b><span>Cuba's night light from June to October 2026, compared with early 2024</span></div><div><b>17%</b><span>The darkest night: March 15, 2025, after the national grid collapsed</span></div><div><b>33%</b><span>Ciego de Ávila and Santiago de Cuba, the darkest provinces</span></div><div><b>15</b><span>Grid collapses checked night by night against the satellite</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Cuba has been going through the worst power crisis in its modern history. Rolling blackouts lasting many hours a day are common, and since October 2024 the whole national grid has collapsed about a dozen times.</p>
+<p>You can see this from space. A NASA satellite passes over Cuba every night at about 1:30 am and measures the light coming from the ground. I went through every one of those nights from January 2024 to November 2026 (983 nights) and compared each one with a normal night from early 2024.</p>
+<p>What I found:</p>
+<ul><li><strong>Cuba has lost about half of its night light.</strong> From June to October 2026, a typical night was <strong>49%</strong> as bright as a typical night in early 2024.</li><li><strong>The darkest night was March 15, 2025</strong>, a few hours after the grid collapsed: <strong>17%</strong> of normal.</li><li><strong>The center and east of the island are darkest.</strong> Ciego de Ávila and Santiago de Cuba are down to about a third of their 2024 light.</li><li><strong>Havana held on through 2025, then fell too.</strong> In 2025 Havana was as bright as ever while the rest of the island lost 15 to 27% of its light. Since June 2026 Havana is down to about half.</li><li><strong>The satellite agrees with the power company.</strong> On evenings when Cuba's power company reported its biggest shortfalls, the island was darkest that night.</li></ul>
+<h2 id="how-you-can-see-a-blackout-from-space">How you can see a blackout from space</h2>
+<p>The satellite is called Suomi NPP, and its night camera is sensitive enough to pick up a small town's streetlights. NASA turns its pictures into a product called <strong>Black Marble</strong>: one image of the whole planet every night, with each pixel covering about 500 by 500 meters, corrected for moonlight and the angle of view.</p>
+<p>For every night, I added up the light from the parts of Cuba that are normally lit and compared it with what those same places gave off on a typical night from January to September 2024. <strong>100%</strong> means a normal early-2024 night. <strong>50%</strong> means half the light is gone.</p>
+<p>Three things to keep in mind:</p>
+<ul><li><strong>It's one picture a night, at about 1:30 am.</strong> A blackout that starts in the morning and is fixed by midnight is invisible.</li><li><strong>Clouds block the view.</strong> Cuba is cloudy, especially in summer. I only counted nights when most of the island was clear.</li><li><strong>Early 2024 wasn't "normal" for Cuba.</strong> There were already rolling blackouts then. So every number here is compared with an already-struggling grid, not a healthy one.</li></ul>
+<h2 id="cuba-is-losing-its-lights">Cuba is losing its lights</h2>
+<figure class=""><a href="../cuba-blackouts/01-trend.webp" title="Open full size"><img src="../cuba-blackouts/01-trend.webp" width="1650" height="780" loading="lazy" alt="Bar chart of Cuba&#x27;s night light by month, January 2024 to October 2026, where 100 percent is a typical night in early 2024. Bars stay between about 75 and 110 percent through 2024 and 2025, start at 94 percent in January 2024, drop to 60 percent in March 2026, 43 percent in July 2026, and end at 53 percent in October 2026."></a><figcaption>Each bar is the median of that month's clear nights: the total light from places that are normally lit, compared with a typical night from January to September 2024. Click to open full size.</figcaption></figure>
+<p>Through 2024 and most of 2025, Cuba's nights bounced around 80 to 100% of early-2024 light. Then in 2026 they fell off: <strong>60%</strong> in March, <strong>43%</strong> in July, about <strong>half</strong> from June through October.</p>
+<p>Cuba's grid runs mostly on old oil-burning power plants. Breakdowns and fuel shortages have been getting worse since 2024, and in January 2026 the United States threatened tariffs on any country that supplies Cuba with oil, which cut fuel deliveries further. The Cuban government blames US sanctions. Washington blames the government's handling of the economy. The satellite can't say who's right. It can only show how much light is gone.</p>
+<h2 id="where-it-s-darkest">Where it's darkest</h2>
+<figure class="wide"><a href="../cuba-blackouts/02-provinces.webp" title="Open full size"><img src="../cuba-blackouts/02-provinces.webp" width="1800" height="840" loading="lazy" alt="Map of Cuba&#x27;s 16 provinces shaded by how much of their early-2024 night light they had from June to October 2026. Darkest: Ciego de Avila and Santiago de Cuba at 33 percent, Isle of Youth 35, Sancti Spiritus 36, Villa Clara and Granma 39, Camaguey 40. Brightest: Mayabeque and Guantanamo 59, Artemisa 57, Havana 53."></a><figcaption>Each province is compared with its own early-2024 light, so the map shows how much each one lost. Click to open full size.</figcaption></figure>
+<p>Every province has lost light, but not equally. Since June 2026:</p>
+<div class="scroll"><table><thead><tr><th>Region</th><th class="num">2025</th><th class="num">June to October 2026</th></tr></thead><tbody><tr><td>Havana</td><td class="num">110%</td><td class="num">53%</td></tr><tr><td>West (Pinar del Río, Artemisa, Mayabeque, Isle of Youth)</td><td class="num">85%</td><td class="num">58%</td></tr><tr><td>Center (Matanzas to Camagüey)</td><td class="num">73%</td><td class="num">40%</td></tr><tr><td>East (Las Tunas to Guantánamo)</td><td class="num">77%</td><td class="num">41%</td></tr></tbody></table></div>
+<p>Each region is compared with its own early-2024 light, so this shows how much each one <strong>lost</strong>, not which is brighter.</p>
+<p>The most striking part is Havana. Through 2025 the capital's nights stayed as bright as before, while the center and east were already down by about a quarter. In 2026 that changed, and Havana lost about half its light too.</p>
+<h2 id="the-worst-nights">The worst nights</h2>
+<figure class="wide"><a href="../cuba-blackouts/03-collapse.webp" title="Open full size"><img src="../cuba-blackouts/03-collapse.webp" width="1800" height="1140" loading="lazy" alt="Two satellite pictures of Cuba at 1:30 am. Top: a typical night in early 2024, with lights across the island. Bottom: March 15, 2025, five and a half hours after the national grid collapsed, almost completely dark except a few bright gas flares on the north coast, with grey cloud over the east."></a><figcaption>Grey is cloud, where the satellite can't see the ground. The few bright dots on the north coast are gas flares at oil fields, which keep burning when the grid is down. Click to open full size.</figcaption></figure>
+<p>When the whole grid fails, almost every light in Cuba goes out at once. On March 14, 2025, a substation near Havana failed at about 8:15 pm and took the national grid down with it. When the satellite passed five and a half hours later, the island was giving off <strong>17%</strong> of its normal light, the darkest night in almost three years.</p>
+<p>I checked every grid collapse I could find in the news against the satellite:</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>What happened</th><th>What the satellite saw</th></tr></thead><tbody><tr><td>Oct 18, 2024</td><td>Nationwide collapse</td><td>Dark (29%), mostly under clouds</td></tr><tr><td>Nov 6, 2024</td><td>Hurricane Rafael</td><td>Clouds the first night, 38% the next</td></tr><tr><td>Dec 4, 2024</td><td>Nationwide, 2:08 am, fixed by 11:34 pm</td><td>Missed: it happened between two passes</td></tr><tr><td>Mar 14, 2025</td><td>Nationwide, 8:15 pm</td><td><strong>Darkest night: 17%</strong></td></tr><tr><td>Sep 10, 2025</td><td>Nationwide, 9:14 am</td><td>Dark (48%)</td></tr><tr><td>Mar 4, 2026</td><td>Western half</td><td>Dark (31%)</td></tr><tr><td>Mar 16, 2026</td><td>Nationwide</td><td>Too cloudy to see</td></tr><tr><td>Mar 21, 2026</td><td>Nationwide, 6:32 pm</td><td>Dark (27%)</td></tr><tr><td>May 14, 2026</td><td>Eastern provinces only</td><td>Only a small dip</td></tr><tr><td>Jul 6, 2026</td><td>Nationwide</td><td>Dark (28%)</td></tr><tr><td>Jul 10, 2026</td><td>Nationwide, 4:30 pm</td><td>No satellite data that night</td></tr><tr><td>Jul 14, 2026</td><td>Nationwide</td><td>No satellite data that night</td></tr><tr><td>Aug 1, 2026</td><td>Western provinces, 6:07 pm</td><td>Dark (37%), partly cloudy</td></tr><tr><td>Aug 2, 2026</td><td>Nationwide, 10:43 pm</td><td>No satellite data that night</td></tr><tr><td>Sep 18, 2026</td><td>Nationwide</td><td>38%, when an ordinary night that month was about 50%</td></tr></tbody></table></div>
+<p>The percentages are the first night after each collapse, compared with a normal early-2024 night.</p>
+<p>The last row shows a problem that grows as the crisis deepens. By late 2026 an <strong>ordinary</strong> night was so dark that a full collapse barely stood out.</p>
+<p>One surprise: on the worst collapse nights, the gas flares at Cuba's north-coast oil fields burned <strong>8 to 15 times brighter</strong> than on a typical night, bright enough to hide a blacked-out island if you simply added up the light. I had to take those flares out before March 15, 2025 showed up at all. My guess is that when the grid trips, gas that would have fed the power plants gets burned off instead, but that's a guess, not something I can prove from space.</p>
+<h2 id="checking-against-the-power-company">Checking against the power company</h2>
+<p>Every day, Cuba's state power company, the Unión Eléctrica, publishes how many megawatts it couldn't supply at the evening peak. When that shortfall is big, more neighborhoods are switched off in rolling blackouts.</p>
+<p>If the satellite is measuring something real, bigger shortfalls should mean darker nights. They do:</p>
+<figure class=""><a href="../cuba-blackouts/04-shortfall.webp" title="Open full size"><img src="../cuba-blackouts/04-shortfall.webp" width="1650" height="780" loading="lazy" alt="Bar chart of the light at 1:30 am against the power company&#x27;s shortfall the evening before. Under 1,000 megawatts: 100 percent. 1,000 to 1,500: 90. 1,500 to 1,750: 86. 1,750 to 2,000: 72. 2,000 to 2,250: 55. Over 2,250: 45 percent."></a><figcaption>655 evenings from January 2024 to October 2026 with both a shortfall figure and a clear night after it. Nights right after grid collapses are left out, so this is about rolling blackouts. Click to open full size.</figcaption></figure>
+<p>Up to about 1,750 megawatts of shortfall, the island's lights at 1:30 am stayed within about 15% of normal. Above that, they dropped fast: <strong>72%</strong> after evenings short 1,750 to 2,000 megawatts, <strong>55%</strong> at 2,000 to 2,250, and <strong>45%</strong> above 2,250. My best explanation: smaller shortfalls are handled with evening cuts that end before the satellite passes, and past a certain point the cuts run all night.</p>
+<p>This also explained some of the darkest nights that weren't collapses at all. July 29, 2026 was one of the darkest nights of the year with no collapse in the news. That day the power company expected to leave <strong>74%</strong> of the country without power at the same time at peak, the most since it started publishing these figures.</p>
+<h2 id="what-this-can-t-tell-you">What this can't tell you</h2>
+<ul><li><strong>Light isn't the same as electricity.</strong> Generators, solar panels and car headlights make light during a blackout. Streetlights that are switched off to save fuel make a place look darker even when homes have power.</li><li><strong>One snapshot a night.</strong> Daytime blackouts and anything fixed before 1:30 am are invisible.</li><li><strong>Clouds and missing data.</strong> Some of the biggest collapses of 2026 fell on nights with no satellite image at all.</li><li><strong>"Normal" is early 2024</strong>, which already had outages.</li></ul>
+<h2 id="how-i-did-it">How I did it</h2>
+<ul><li><strong>Satellite:</strong> NASA Black Marble, VIIRS daily nighttime lights (VNP46A2), January 2024 to November 2026. I used the plain nightly reading, not the version that fills cloudy nights in with older clear values, because that version would hide blackouts under clouds.</li><li><strong>Normal night:</strong> for each pixel, its median brightness on clear nights from January to September 2024. Only pixels with steady light count. 41 pixels at oil fields and a refinery are left out as gas flares.</li><li><strong>Each night:</strong> the light from the clear, normally lit pixels, compared with their normal, with each pixel capped at twice its normal so a fire or flare can't make a night look brighter than it was.</li><li><strong>Province boundaries:</strong> geoBoundaries.</li><li><strong>Power company shortfall:</strong> the Unión Eléctrica's daily notes as republished by Cubadebate, collected and checked by the public Cuba_FSI project on GitHub (gauthiervasseur).</li><li><strong>Collapse dates and times:</strong> AP, Reuters, NPR, Al Jazeera, PBS, CiberCuba and other news reports, checked by hand.</li></ul>
+<p>Code: <a href="https://github.com/dulcetberg/cuba-blackouts">github.com/dulcetberg/cuba-blackouts</a></p>
+
+    <div class="evidence-panel">
+      <p>The four notebooks and the figure script are in the repo, from downloading three years of satellite
+      pictures to checking them against the news and the power company's figures.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/cuba-blackouts" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
