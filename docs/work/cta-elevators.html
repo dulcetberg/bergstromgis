@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the CTA Elevator Working? &mdash; Brian Bergstrom</title>
+<meta name="description" content="Live elevator status for every accessible CTA &#x27;L&#x27; station, checked every 5 minutes, and how often each station&#x27;s elevator has broken down since December 15, 2026.">
+<link rel="canonical" href="https://bergstromgis.com/work/cta-elevators.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Is the CTA Elevator Working? &mdash; Brian Bergstrom">
+<meta property="og:description" content="Live elevator status for every accessible CTA &#x27;L&#x27; station, checked every 5 minutes, and how often each station&#x27;s elevator has broken down since December 15, 2026.">
+<meta property="og:url" content="https://bergstromgis.com/work/cta-elevators.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Is the CTA Elevator Working? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="Live elevator status for every accessible CTA &#x27;L&#x27; station, checked every 5 minutes, and how often each station&#x27;s elevator has broken down since December 15, 2026.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <style>
+  /* Page-local only. Colours are brand.css tokens, plus one status green for "working". */
+  .live { max-width: 980px; margin: 0 auto; padding: 1rem 0 4rem; }
+  .live h1 { font-family: var(--font-heading); color: var(--accent); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15; margin: 1.2rem 0 0.6rem; }
+  .live .dek { color: var(--text-muted); font-size: 1.08rem; max-width: 720px; line-height: 1.6; margin: 0 0 1.4rem; }
+  .live h2 { font-family: var(--font-heading); color: var(--accent); font-weight: 400; font-size: 1.5rem; margin: 2.6rem 0 0.8rem; }
+  .live p { line-height: 1.65; max-width: 720px; }
+  .updated { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-size: 0.92rem; color: var(--text-muted);
+    border: 1px solid var(--rule); background: var(--bg-raised); padding: 0.75rem 1rem; }
+  .updated .pulse { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #5cb85c; flex: none; }
+  .updated.stale { border-color: var(--primary); color: var(--text); }
+  .updated.stale .pulse { background: var(--primary); }
+  .updated a { color: var(--accent); }
+  .counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 1.2rem 0 0; }
+  .counts div { background: var(--bg-raised); padding: 1rem 1.1rem; }
+  .counts b { display: block; font-family: var(--font-heading); font-size: 2rem; font-weight: 400; color: var(--text); }
+  .counts span { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .lookup label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+  .lookup input { width: min(100%, 460px); font: inherit; font-size: 1.05rem; padding: 0.7rem 0.9rem; background: var(--bg-deep);
+    color: var(--text); border: 1px solid var(--text-muted); border-radius: 4px; }
+  .lookup input:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .matches { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .matches button { font: inherit; font-size: 0.9rem; background: var(--bg-raised); color: var(--text); border: 1px solid var(--rule);
+    border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer; }
+  .matches button:hover, .matches button:focus-visible { border-color: var(--accent); outline: none; }
+  .card { border: 1px solid var(--rule); background: var(--bg-raised); padding: 1.1rem 1.2rem; margin: 0.8rem 0; }
+  .card h3 { margin: 0 0 0.3rem; font-size: 1.15rem; color: var(--text); }
+  .card .lines { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 0.6rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: 0.85rem; padding: 0.2rem 0.65rem;
+    border-radius: 999px; }
+  .badge.out { background: var(--primary); color: #fff; }
+  .badge.ok { background: #1f3a22; color: #c9eccb; }
+  .card p { margin: 0.5rem 0 0; font-size: 0.95rem; }
+  .card .muted { color: var(--text-muted); font-size: 0.85rem; }
+  .card details { margin-top: 0.7rem; font-size: 0.88rem; }
+  .card summary { cursor: pointer; color: var(--accent); }
+  .card ul { margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--text-muted); }
+  .outlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem; }
+  .outlist .card { margin: 0; border-left: 4px solid var(--primary); }
+  #map { height: 520px; border: 1px solid var(--rule); background: var(--bg-deep); margin-top: 0.8rem; }
+  .legend { display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: -1px; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg-raised); color: var(--text); }
+  .leaflet-popup-content { font-family: var(--font-body); font-size: 0.88rem; line-height: 1.5; }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--text-muted); }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 0.8rem 0; }
+  .live table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  .live th { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-align: left;
+    padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  .live td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .live th.num, .live td.num { text-align: right; }
+  .live .note { font-size: 0.85rem; color: var(--text-muted); }
+  .live ul.plain { line-height: 1.65; max-width: 720px; padding-left: 1.2rem; }
+  .breadcrumb { display: inline-block; margin-top: 1.5rem; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+</style>
+
+<div class="live container">
+  <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+  <h1>Is the CTA Elevator Working?</h1>
+  <p class="dek">Live elevator status for every accessible CTA 'L' station, checked every 5 minutes, plus something CTA
+    doesn't show: how often each station's elevator has broken down since December 15, 2026.</p>
+
+  <div class="updated" id="updated" role="status" aria-live="polite"><span class="pulse" aria-hidden="true"></span>
+    <span id="updatedText">Loading the latest status&hellip;</span></div>
+
+  <div class="counts" id="counts" aria-label="Summary"></div>
+
+  <h2>Look up a station</h2>
+  <div class="lookup">
+    <label for="q">Station name</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Try Washington, Clark/Lake, Howard&hellip;"
+      aria-describedby="qhelp">
+    <p id="qhelp" class="note">Type part of a name, then pick a station.</p>
+    <ul class="matches" id="matches" aria-label="Matching stations"></ul>
+    <div id="pick" aria-live="polite"></div>
+  </div>
+
+  <h2>Out of service right now</h2>
+  <div class="outlist" id="outlist"></div>
+
+  <h2>Map</h2>
+  <div id="map" role="img" aria-label="Map of CTA 'L' stations with elevators. The list above has the same information."></div>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--primary)"></i>Elevator out now</span>
+    <span><i style="background:#5cb85c"></i>Working</span>
+    <span>Bigger circle = more outages since Dec 15</span>
+  </div>
+
+  <h2>Which stations break down most</h2>
+  <p>Since December 15, 2026. "Hours out" counts the time at least one of the station's elevators was out of service.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Station</th><th scope="col">Lines</th><th scope="col" class="num">Outages</th>
+      <th scope="col" class="num">Hours out</th><th scope="col" class="num">Longest</th></tr></thead>
+    <tbody id="worst"></tbody>
+  </table></div>
+
+  <h2>How this works</h2>
+  <ul class="plain">
+    <li>Every 5 minutes, a small program asks CTA's public alerts feed which elevators are out and saves the answer.
+      CTA shows only what's broken right now, so the history on this page exists only because we've been keeping it,
+      starting December 15, 2026.</li>
+    <li>An outage starts at the time CTA gives for it and ends when CTA takes the alert down. Outages that start and
+      end between two checks can be missed.</li>
+    <li>Many stations have more than one elevator, and CTA's alerts don't always say which one is out. If any of a
+      station's elevators is out, the station is shown as out. Check the details, which sometimes name the entrance.</li>
+    <li>The page itself can be up to about 10 minutes behind. Before a trip that depends on an elevator, also check
+      <a href="https://www.transitchicago.com/travel-information/accessibility-status/">CTA's own accessibility status</a>
+      or call CTA at 1-888-YOUR-CTA.</li>
+    <li>This isn't a CTA site. It's an independent project by Brian Bergstrom, and it will keep running through at
+      least March 15, 2027.</li>
+  </ul>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  const DEFAULT_SRC = "https://raw.githubusercontent.com/dulcetberg/cta-elevator-status/main/status.json";
+  const p = new URLSearchParams(location.search).get("status");
+  const SRC = p && /^http:\/\/localhost[:/]/.test(p) ? p : DEFAULT_SRC;
+  const STALE_MIN = 20, OK = "#5cb85c", OUT = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#C0392B";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const fmtTime = d => d.toLocaleString("en-US", {timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+  function dur(h) {
+    if (h < 1) return Math.max(1, Math.round(h * 60)) + " min";
+    if (h < 48) return Math.round(h) + (Math.round(h) === 1 ? " hour" : " hours");
+    const d = Math.floor(h / 24), r = Math.round(h - d * 24);
+    return d + " days" + (r ? ", " + r + (r === 1 ? " hour" : " hours") : "");
+  }
+  const ago = m => m < 1 ? "just now" : m < 60 ? Math.round(m) + " min ago" : dur(m / 60) + " ago";
+
+  let S = null, map = null, layer = null;
+
+  function stationCard(id, compact) {
+    const s = S.stations[id], out = S.out.filter(o => o.station === id), now = Date.now();
+    let h = `<div class="card"><h3>${esc(s.name)}</h3><p class="lines">${esc(s.lines.join(", "))} Line${s.lines.length > 1 ? "s" : ""}</p>`;
+    if (out.length) {
+      for (const o of out) {
+        const since = new Date(o.since), hrs = (now - since) / 36e5;
+        h += `<span class="badge out">Elevator out of service</span>
+          <p>${o.where ? esc(o.where) + ": " : ""}out since ${esc(fmtTime(since))} (${esc(dur(hrs))}).</p>` +
+          (o.back ? `<p class="muted">CTA's estimate for its return: ${esc(o.back)}.</p>` : "") +
+          (/^https?:\/\//.test(o.url || "") ? `<p class="muted"><a href="${esc(o.url)}">CTA's alert</a></p>` : "");
+      }
+    } else {
+      h += `<span class="badge ok">Working</span><p class="muted">No elevator alert at the last check.</p>`;
+    }
+    if (!compact) {
+      h += s.n
+        ? `<p>Since Dec 15: out <b>${s.n} time${s.n > 1 ? "s" : ""}</b>, ${esc(dur(s.hours))} in total, longest ${esc(dur(s.longest))}.</p>`
+        : `<p>No outages since Dec 15.</p>`;
+      if (s.log.length) {
+        h += `<details><summary>Recent outages</summary><ul>` + s.log.map(r =>
+          `<li>${esc(fmtTime(new Date(r.start)))} to ${r.end ? esc(fmtTime(new Date(r.end))) : "now"}` +
+          `${r.where ? " (" + esc(r.where) + ")" : ""}</li>`).join("") + `</ul></details>`;
+      }
+    }
+    return h + "</div>";
+  }
+
+  function search() {
+    const q = document.getElementById("q").value.trim().toLowerCase(), ul = document.getElementById("matches");
+    ul.innerHTML = "";
+    if (q.length < 2) return;
+    const hits = Object.entries(S.stations).filter(([, s]) => s.name.toLowerCase().includes(q))
+      .sort((a, b) => a[1].name.localeCompare(b[1].name)).slice(0, 12);
+    if (!hits.length) { ul.innerHTML = `<li class="note">No accessible station by that name.</li>`; return; }
+    for (const [id, s] of hits) {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.textContent = s.name; b.onclick = () => pick(id);
+      li.appendChild(b); ul.appendChild(li);
+    }
+    if (hits.length === 1) pick(hits[0][0]);
+  }
+  function pick(id) { document.getElementById("pick").innerHTML = stationCard(id, false); }
+
+  function render() {
+    const upd = new Date(S.updated), mins = (Date.now() - upd) / 6e4, box = document.getElementById("updated");
+    const stale = mins > STALE_MIN;
+    box.classList.toggle("stale", stale);
+    document.getElementById("updatedText").innerHTML = stale
+      ? `Last update ${esc(ago(mins))} (${esc(fmtTime(upd))}). This page may be out of date; check
+         <a href="https://www.transitchicago.com/travel-information/accessibility-status/">CTA's accessibility status</a>.`
+      : `Updated ${esc(ago(mins))} (${esc(fmtTime(upd))}). Checks every 5 minutes.`;
+
+    const ids = Object.keys(S.stations), outIds = new Set(S.out.map(o => o.station));
+    const total = ids.reduce((a, k) => a + S.stations[k].n, 0);
+    document.getElementById("counts").innerHTML =
+      `<div><b>${outIds.size}</b><span>Stations with an elevator out now</span></div>
+       <div><b>${ids.length}</b><span>Accessible stations watched</span></div>
+       <div><b>${total}</b><span>Outages since Dec 15</span></div>
+       <div><b>${ids.filter(k => S.stations[k].n === 0).length}</b><span>Stations with none</span></div>`;
+
+    const order = [...outIds].sort((a, b) => S.stations[a].name.localeCompare(S.stations[b].name));
+    document.getElementById("outlist").innerHTML = order.length
+      ? order.map(id => stationCard(id, true)).join("")
+      : `<p>No elevators are reported out at the moment.</p>`;
+
+    document.getElementById("worst").innerHTML = ids.filter(k => S.stations[k].n)
+      .sort((a, b) => S.stations[b].n - S.stations[a].n || S.stations[b].hours - S.stations[a].hours).slice(0, 15)
+      .map(k => { const s = S.stations[k];
+        return `<tr><td>${esc(s.name)}${outIds.has(k) ? ' <span class="badge out" style="font-size:0.7rem">out now</span>' : ""}</td>
+          <td>${esc(s.lines.join(", "))}</td><td class="num">${s.n}</td><td class="num">${Math.round(s.hours)}</td>
+          <td class="num">${esc(dur(s.longest))}</td></tr>`; }).join("");
+
+    if (!map) {
+      map = L.map("map", {scrollWheelZoom: false}).setView([41.88, -87.68], 11);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        {maxZoom: 16, attribution: "Basemap &copy; Esri"}).addTo(map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+        {maxZoom: 16}).addTo(map);
+    }
+    if (!layer) map.fitBounds(Object.values(S.stations).map(s => [s.lat, s.lon]), {padding: [20, 20]});
+    if (layer) layer.remove();
+    layer = L.layerGroup().addTo(map);
+    for (const k of ids.sort((a, b) => outIds.has(a) - outIds.has(b))) {
+      const s = S.stations[k], out = outIds.has(k);
+      L.circleMarker([s.lat, s.lon], {radius: 4 + Math.sqrt(s.n) * 2.6, color: "#120D0B", weight: 1.5,
+        fillColor: out ? OUT : OK, fillOpacity: out ? 1 : 0.75})
+        .bindPopup(() => stationCard(k, false)).addTo(layer);
+    }
+    const q = document.getElementById("q");
+    if (q.value.trim().length >= 2) search();
+  }
+
+  async function load() {
+    try {
+      const r = await fetch(SRC + (SRC.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 6e4), {cache: "no-store"});
+      if (!r.ok) throw new Error(r.status);
+      S = await r.json();
+      render();
+    } catch (e) {
+      if (!S) document.getElementById("updatedText").innerHTML =
+        `Couldn't load the status right now. Check <a href="https://www.transitchicago.com/travel-information/accessibility-status/">CTA's accessibility status</a>.`;
+    }
+  }
+  document.getElementById("q").addEventListener("input", () => S && search());
+  load();
+  setInterval(load, 2 * 60 * 1000);
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+</body>
+</html>
