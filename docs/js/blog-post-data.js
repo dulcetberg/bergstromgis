@@ -4,6 +4,7 @@
 // whatever happens to be rendered on the current page. Update this
 // alongside blog.html (and rss.xml) whenever a new post goes up.
 window.BLOG_POST_DATES = [
+  "2026-12-29",
   "2026-12-28",
   "2026-12-15",
   "2026-12-15",
@@ -36,7 +37,6 @@ window.BLOG_POST_DATES = [
   "2026-08-27",
   "2026-07-22",
   "2026-07-21",
-  "2026-07-05",
   "2026-07-05",
   "2026-07-05",
   "2026-07-05",
