@@ -5,7 +5,14 @@
   <link>https://bergstromgis.com/blog.html</link>
   <description>Weekly and biweekly GIS projects and write-ups from Brian Bergstrom: civic data journalism, humanitarian mapping, and personal-interest builds.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 29 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Did Income Keep Up With Rent?</title>
+      <link>https://bergstromgis.com/work/chicago-income-rent.html</link>
+      <guid isPermaLink="true">https://bergstromgis.com/work/chicago-income-rent.html</guid>
+      <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+      <description>An interactive look at Chicago's 77 community areas from 2005-09 to 2020-24, after inflation: where income and rent both rose, where rent outran income, and where incomes fell.</description>
+    </item>
     <item>
       <title>ICE Detention Facility Map</title>
       <link>https://bergstromgis.com/work/ice-detention-map.html</link>
