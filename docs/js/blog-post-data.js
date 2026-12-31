@@ -4,6 +4,7 @@
 // whatever happens to be rendered on the current page. Update this
 // alongside blog.html (and rss.xml) whenever a new post goes up.
 window.BLOG_POST_DATES = [
+  "2026-12-31",
   "2026-12-30",
   "2026-12-30",
   "2026-12-30",
@@ -51,12 +52,20 @@ window.BLOG_POST_DATES = [
 // Generated from blog.html by tools/more_stories.py; don't edit by hand.
 window.MORE_STORIES = [
  {
+  "url": "work/loop-office-towers.html",
+  "title": "The Loop's Towers Went Quiet. That's Not Why the 'L' Lags.",
+  "img": "images/loop-office-towers.jpg",
+  "date": "2026-12-31",
+  "topic": "transit",
+  "rank": 0
+ },
+ {
   "url": "work/l-station-recovery.html",
   "title": "Which 'L' Stations Came Back?",
   "img": "images/l-station-recovery.jpg",
   "date": "2026-12-30",
   "topic": "transit",
-  "rank": 0
+  "rank": 1
  },
  {
   "url": "work/rideshare-after-dark.html",
@@ -64,7 +73,7 @@ window.MORE_STORIES = [
   "img": "images/rideshare-after-dark.jpg",
   "date": "2026-12-30",
   "topic": "transit",
-  "rank": 3
+  "rank": 4
  },
  {
   "url": "work/chicago-income-rent.html",
@@ -128,7 +137,7 @@ window.MORE_STORIES = [
   "img": "images/christmas-transit.jpg",
   "date": "2026-12-14",
   "topic": "transit",
-  "rank": 5
+  "rank": 6
  },
  {
   "url": "work/chicagoland-childcare-deserts.html",
@@ -144,7 +153,7 @@ window.MORE_STORIES = [
   "img": "images/chicago-speed-cameras.jpg",
   "date": "2026-12-14",
   "topic": "transit",
-  "rank": 4
+  "rank": 5
  },
  {
   "url": "work/holiday-plants.html",
@@ -160,7 +169,7 @@ window.MORE_STORIES = [
   "img": "images/chicagoland-parking.jpg",
   "date": "2026-10-04",
   "topic": "transit",
-  "rank": 6
+  "rank": 7
  },
  {
   "url": "work/pace-ghost-buses.html",
@@ -168,7 +177,7 @@ window.MORE_STORIES = [
   "img": "images/pace-ghost-buses.jpg",
   "date": "2026-10-02",
   "topic": "transit",
-  "rank": 2
+  "rank": 3
  },
  {
   "url": "work/map-projections.html",
@@ -184,7 +193,7 @@ window.MORE_STORIES = [
   "img": "images/ghost-bus-index.jpg",
   "date": "2026-09-16",
   "topic": "transit",
-  "rank": 1
+  "rank": 2
  },
  {
   "url": "work/hot-mapping-gap.html",
@@ -304,7 +313,7 @@ window.MORE_STORIES = [
   "img": "images/food-pantry-transit-map.jpg",
   "date": "2026-07-22",
   "topic": "transit",
-  "rank": 7
+  "rank": 8
  },
  {
   "url": "work/wildfire-smoke-dashboard.html",
@@ -352,7 +361,7 @@ window.MORE_STORIES = [
   "img": "images/transit-heat-vulnerability.jpg",
   "date": "2026-07-05",
   "topic": "transit",
-  "rank": 8
+  "rank": 9
  },
  {
   "url": "work/tree-cover-analyzer.html",

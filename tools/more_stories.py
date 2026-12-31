@@ -18,7 +18,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 # Best first within each topic: earlier entries are suggested more often.
 TOPICS = {
     "transit": [
-        "l-station-recovery", "ghost-bus-index", "pace-ghost-buses", "rideshare-after-dark",
+        "loop-office-towers", "l-station-recovery", "ghost-bus-index", "pace-ghost-buses", "rideshare-after-dark",
         "chicago-speed-cameras", "christmas-transit", "chicagoland-parking",
         "food-pantry-transit-map", "transit-heat-vulnerability",
     ],
