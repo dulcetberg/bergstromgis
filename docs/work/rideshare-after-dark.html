@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Takes an Uber at 4 A.M. in Chicago? &mdash; Brian Bergstrom</title>
+<meta name="description" content="Eight million Uber and Lyft trips in one month show two Chicagos after midnight: one going home from the bar, and one going to work at 3 and 4 am, on trips that would take four times as long by CTA.">
+<link rel="canonical" href="https://bergstromgis.com/work/rideshare-after-dark.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Who Takes an Uber at 4 A.M. in Chicago? &mdash; Brian Bergstrom">
+<meta property="og:description" content="Eight million Uber and Lyft trips in one month show two Chicagos after midnight: one going home from the bar, and one going to work at 3 and 4 am, on trips that would take four times as long by CTA.">
+<meta property="og:image" content="https://bergstromgis.com/images/rideshare-after-dark.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Chicago&#x27;s community areas shaded by the share of each one&#x27;s late-night rideshare rides that start between 3 and 5 am. Downtown and the North Side lakefront are darkest, under 20 percent. Much of the Southwest Side, including Clearing, Ashburn, Gage Park and Little Village, is palest, 40 percent or more.">
+<meta property="og:url" content="https://bergstromgis.com/work/rideshare-after-dark.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Takes an Uber at 4 A.M. in Chicago? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="Eight million Uber and Lyft trips in one month show two Chicagos after midnight: one going home from the bar, and one going to work at 3 and 4 am, on trips that would take four times as long by CTA.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/rideshare-after-dark.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="redmap" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" result="gray"/>
+    <feComponentTransfer in="gray" result="normalized">
+      <feFuncR type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncG type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncB type="linear" slope="11.087" intercept="-3.348"/>
+    </feComponentTransfer>
+    <feComponentTransfer in="normalized">
+      <feFuncR type="table" tableValues="0.02 0.18 0.45 0.75 1.0"/>
+      <feFuncG type="table" tableValues="0.00 0.015 0.04 0.10 0.30"/>
+      <feFuncB type="table" tableValues="0.00 0.015 0.03 0.07 0.22"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Who Takes an Uber at 4 A.M. in Chicago?</h1>
+      <p class="subtitle">Eight million rideshare trips in one month show two different cities after midnight: one going home from the bar, and one going to work before the buses can get it there.</p>
+      <div class="meta-row">
+        <span class="stat">7.97 million trips in October 2026</span><span class="stat">about 25,000 rides a night between midnight and 5 am</span><span class="stat">12 minutes by car, 51 by transit</span><span class="stat">about $20 a ride</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../rideshare-after-dark/00-hero.webp" width="1200" height="630" alt="Map of Chicago&#x27;s community areas shaded by the share of each one&#x27;s late-night rideshare rides that start between 3 and 5 am. Downtown and the North Side lakefront are darkest, under 20 percent. Much of the Southwest Side, including Clearing, Ashburn, Gage Park and Little Village, is palest, 40 percent or more.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>24,800</b><span>Rideshare rides a night between midnight and 5 am</span></div><div><b>47%</b><span>Of Little Village's late-night rides start at 3 to 5 am, against 13% in Lincoln Park</span></div><div><b>12 vs 51</b><span>Minutes for a typical 3 to 5 am trip, by rideshare and by transit</span></div><div><b>$475+</b><span>A month for a weekday ride to work from Morgan Park or Clearing</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Chicago knows about every Uber and Lyft trip that starts or ends in the city, because it charges a tax on each one. It publishes those trips, with the time, the neighborhood, the distance and the fare, on its open data portal. I took one month, October 2026, and looked at the rides people take in the middle of the night.</p>
+<p>What I found:</p>
+<ul><li><strong>There are two night economies.</strong> On the North Side and downtown, late-night rides are mostly people going home after a night out, between midnight and 2 am. In parts of the Southwest Side, <strong>41 to 47% of late-night rides happen between 3 and 5 am</strong>, when the bars are closed and early shifts are starting.</li><li><strong>The buses don't stop, but they are slow.</strong> For the rides people actually took at 3 and 4 am on weekdays, the car trip took <strong>12 minutes</strong> on average. The same trip by CTA at that hour would take <strong>51 minutes</strong>. At noon it would take 46, so this is mostly about buses versus cars at any hour, not about the middle of the night.</li><li><strong>People pay to get that time back.</strong> A typical early-morning ride costs about $20. From Morgan Park or Clearing, a ride to work five days a week comes to roughly <strong>$475 to $520 a month</strong>, against <strong>$75</strong> for a 30-day CTA/Pace pass.</li></ul>
+<h2 id="what-i-measured">What I measured</h2>
+<p>The data is the City of Chicago's Transportation Network Providers trip dataset, which covers every rideshare trip that starts or ends in the city. For October 2026 that's <strong>7.97 million trips</strong>, about 257,000 a day. For privacy, the city rounds start times to 15 minutes, rounds fares, and hides the census tract of a trip when too few trips share that place and time. The neighborhood (the city's 77 community areas) is always shown for the Chicago end of a trip.</p>
+<p>I called <strong>midnight to 4:59 am "late night"</strong> and split it in two: <strong>midnight to 2:59 am</strong> (bar hours) and <strong>3 to 4:59 am</strong> (early shift). I set airport trips aside, since O'Hare and Midway have their own rhythm: almost a third of 3 to 5 am rides go to or from an airport.</p>
+<p>To compare with transit, I used CTA, Pace and Metra's October 2026 schedules and the open-source routing engine r5py, which finds the fastest trip by transit and walking, including the walk to the stop and the wait for the bus.</p>
+<h2 id="when-chicago-takes-a-ride">When Chicago takes a ride</h2>
+<figure class=""><a href="../rideshare-after-dark/01-hours.webp" title="Open full size"><img src="../rideshare-after-dark/01-hours.webp" width="1500" height="690" loading="lazy" alt="Bar chart of average rideshare trips per day by the hour they started, October 2026. About 8,000 at midnight, falling to about 3,200 at 3 am and 3,700 at 4 am, then rising through the day to about 16,000 an hour between 6 and 8 pm, and 11,600 at 11 pm. The midnight to 5 am bars are highlighted: about 24,800 rides a night."></a><figcaption>Trips are counted by the hour they started. The city rounds start times to 15 minutes. Click to open full size.</figcaption></figure>
+<p>Rideshare in Chicago is an evening thing. The busiest hours are 6 to 8 pm, with about 16,000 trips an hour, and the morning rush is much smaller. After midnight the number falls steadily to a low around 3 am, then ticks up again at 4 am: the airport run and the first shifts of the day.</p>
+<p>About <strong>9.7% of all trips</strong> happen between midnight and 5 am, roughly <strong>25,000 rides a night</strong>.</p>
+<p>Late-night rides are not more expensive. The median late-night trip cost <strong>$19.61</strong>, against $22.38 the rest of the day, for the same distance. Per mile it was about 12% cheaper. The expensive hours are the evening rush, around <strong>$5.60 a mile at 6 pm</strong>, and the price rises and falls with traffic.</p>
+<h2 id="two-night-economies">Two night economies</h2>
+<figure class=""><a href="../rideshare-after-dark/02-per-resident.webp" title="Open full size"><img src="../rideshare-after-dark/02-per-resident.webp" width="1050" height="1350" loading="lazy" alt="Map of Chicago&#x27;s community areas shaded by late-night rideshare pickups per night per 1,000 residents. Highest, 12 or more: Near North Side, Near West Side, Lake View, the Loop, Lincoln Park and Hyde Park. Most of the Southwest and far South Sides have under 3. O&#x27;Hare is left out as an airport."></a><figcaption>Pickups between midnight and 5 am, airport trips left out, divided by each area's population. Click to open full size.</figcaption></figure>
+<p>Counted per resident, late-night rides are a downtown and North Side story. Near North Side has about <strong>37 late-night pickups a night for every 1,000 people who live there</strong>, followed by the Near West Side, Lake View, the Loop and Lincoln Park. That's River North, the West Loop, Wrigleyville and Lincoln Park on a Friday night.</p>
+<p>The more interesting pattern is <em>when</em> in the night people ride.</p>
+<figure class=""><a href="../rideshare-after-dark/03-two-economies.webp" title="Open full size"><img src="../rideshare-after-dark/03-two-economies.webp" width="1350" height="930" loading="lazy" alt="Scatter plot of community areas. Horizontal: share of households earning under 25,000 dollars a year, 2 to 42 percent. Vertical: share of late-night rides that start at 3 to 5 am. The Loop, Lake View and Near North sit low, 12 to 21 percent, with few low-income households. Clearing, Ashburn, Gage Park and Little Village are highest, 41 to 47 percent. Englewood, Austin and South Deering are around 36 to 38 percent with 25 to 33 percent low-income households."></a><figcaption>Community areas with at least 30 late-night pickups a night. The relationship is moderate (rank correlation 0.44): Clearing and Ashburn have few low-income households but a high early-morning share. Click to open full size.</figcaption></figure>
+<p>In the nightlife areas, only <strong>12 to 21%</strong> of late-night rides happen after 3 am. On the Southwest Side it's more than double:</p>
+<div class="scroll"><table><thead><tr><th>Community area</th><th class="num">Share of late-night rides at 3 to 5 am</th></tr></thead><tbody><tr><td>South Lawndale (Little Village)</td><td class="num">47%</td></tr><tr><td>Clearing</td><td class="num">46%</td></tr><tr><td>Gage Park</td><td class="num">44%</td></tr><tr><td>Ashburn</td><td class="num">41%</td></tr><tr><td>Lincoln Park</td><td class="num">13%</td></tr><tr><td>Loop</td><td class="num">13%</td></tr></tbody></table></div>
+<p>Across the city, the share of a neighborhood's late-night rides that come at 3 or 4 am goes up with the share of its households earning under $25,000 a year. The relationship is moderate, not strong (a rank correlation of 0.44), but it points the same way as everything else: these are people going to work.</p>
+<p>Where do they go? After the airports, the top destinations for 3 to 5 am rides are downtown: Near North, the Near West Side, the Loop. That's where hotels, hospitals and restaurant kitchens start their days.</p>
+<p>One neighborhood surprised me at first. <strong>Austin</strong> has the 13th most late-night pickups in the city, more than Edgewater or Rogers Park, which have trains all night. Per resident it's much lower, because Austin is the most populous neighborhood in Chicago. But its rides look nothing like a night out: a quarter of them stay inside Austin, and most of the rest go to neighboring West Side areas like North Lawndale, Humboldt Park and the Garfield Parks. Only 4% go to Near North.</p>
+<h2 id="the-same-trip-by-cta">The same trip by CTA</h2>
+<figure class=""><a href="../rideshare-after-dark/04-same-trip.webp" title="Open full size"><img src="../rideshare-after-dark/04-same-trip.webp" width="1350" height="1050" loading="lazy" alt="Dot chart of 14 community areas comparing the average early-morning ride by rideshare with the same trip by transit. Morgan Park: 15 minutes by rideshare, 78 by transit at 3 to 5 am. Clearing 18 and 74. Ashburn 18 and 72. Pullman 13 and 72. West Pullman 17 and 70. The Loop: 10 and 43. At noon, transit is only a few minutes faster than at night in every area."></a><figcaption>Weekday rides starting 3 to 5 am, airport trips left out. Transit times include walking and waiting, leaving any minute in the window on Wednesday, October 14, 2026. Click to open full size.</figcaption></figure>
+<p>For every weekday 3 to 5 am ride inside Chicago (40,462 of them in October, airports excluded), I asked how long the same trip would take by transit at that hour, leaving any minute between 3 and 5 am on a Wednesday.</p>
+<ul><li>The average ride took <strong>12 minutes</strong>. By transit it would take <strong>51</strong>.</li><li><strong>96% of the rides</strong> would take at least three times as long by transit.</li><li><strong>28%</strong> would take an hour or more.</li><li>None were impossible. CTA's Owl network reaches every neighborhood, just slowly.</li></ul>
+<p>The busiest early-morning trip in the city is a short one: <strong>Near North Side to the Loop</strong>, about 30 rides every weekday morning. It's 1.5 miles, 7 to 8 minutes by car and about $14. By transit at that hour it takes about 34 minutes.</p>
+<figure class=""><a href="../rideshare-after-dark/05-extra-minutes.webp" title="Open full size"><img src="../rideshare-after-dark/05-extra-minutes.webp" width="1050" height="1350" loading="lazy" alt="Map of Chicago&#x27;s community areas shaded by how many more minutes the same early-morning trip takes by transit than by rideshare. 50 minutes or more: Morgan Park, Clearing, Pullman, Ashburn, West Pullman, West Ridge and Norwood Park, all at the edges of the city. Under 35: a few areas along the lakefront and downtown."></a><figcaption>Areas with fewer than 100 weekday early-morning rides in October are left out. Click to open full size.</figcaption></figure>
+<p>The gap is worst at the city's edges:</p>
+<div class="scroll"><table><thead><tr><th>Pickup area</th><th>By rideshare</th><th>By transit at 3 to 5 am</th><th class="num">Typical fare</th></tr></thead><tbody><tr><td>Morgan Park</td><td>15 min</td><td>78 min</td><td class="num">$21.88</td></tr><tr><td>Clearing</td><td>18 min</td><td>74 min</td><td class="num">$23.80</td></tr><tr><td>Pullman</td><td>13 min</td><td>72 min</td><td class="num">$18.94</td></tr><tr><td>Ashburn</td><td>18 min</td><td>72 min</td><td class="num">$21.29</td></tr><tr><td>West Pullman</td><td>17 min</td><td>70 min</td><td class="num">$23.02</td></tr></tbody></table></div>
+<p>These are the bungalow belt and the far South Side, where buses are sparse at every hour. Lower-income areas lose somewhat more time (a rank correlation of 0.35), but the stronger pattern is distance from downtown and from the train lines.</p>
+<p>What surprised me most is how little of the gap is about the middle of the night. The same trips take <strong>46 minutes by transit at noon</strong>, only 5 minutes faster than at 3 am. The night network isn't the bottleneck. A 15-minute car trip across the far South Side is a 70-minute bus trip at any hour. At 4 am, when you can't be late for a shift and the alternative is $20, a lot of people pay.</p>
+<h2 id="the-suburbs-are-mostly-a-blank">The suburbs are mostly a blank</h2>
+<p>About <strong>1 ride in 10</strong> starts outside the city. The city shows a census tract for some of them, all in suburban Cook County. For the rest, about <strong>21,500 rides a day</strong>, it shows nothing: no tract, no town, no county. About a third of those go to O'Hare or Midway, and many of the others end in neighborhoods along the city line, like Austin, Rogers Park, West Ridge and Roseland, which suggests a lot of them start just across the border.</p>
+<p>That gap exists because of where the data comes from. Chicago collects this data to collect its tax. Trips that never touch the city, from Elmhurst to Oak Brook or Naperville to Aurora, aren't in it at all, and no suburb or state agency publishes anything like it.</p>
+<h2 id="what-this-can-t-tell-you">What this can't tell you</h2>
+<ul><li><strong>Why someone took a ride.</strong> "Going to work" is an inference from the time, the neighborhood and the destination. Some 4 am riders are going home from a night shift, catching a flight from a hidden tract, or just out late.</li><li><strong>Where riders live.</strong> I count rides where they start. A Lincoln Park pickup at 1 am may be a Logan Square resident going home.</li><li><strong>Exact addresses.</strong> Because tracts are hidden for most early-morning trips, the transit comparison uses the typical trip between two neighborhoods. For the 10% of trips where both tracts are known, the exact comparison gave 40 minutes by transit instead of 44, so the neighborhood version runs about 10% high. The conclusion doesn't change: 95% of those trips would still take at least twice as long.</li><li><strong>Waiting for the car.</strong> Transit times include walking and waiting for the bus. The rideshare times don't include waiting for the driver, usually a few minutes.</li><li><strong>Other months.</strong> This is one month. October is a typical month without holidays or extreme weather, but winter and summer could look different.</li></ul>
+<h2 id="data-and-methods">Data and methods</h2>
+<ul><li><strong>Trips:</strong> City of Chicago, Transportation Network Providers Trips (2025-), October 1 to 31, 2026.</li><li><strong>Population and income:</strong> American Community Survey 2023 five-year estimates by community area, from the city's data portal.</li><li><strong>Transit:</strong> CTA, Pace and Metra GTFS schedules for October 2026; streets from OpenStreetMap; routing with r5py, transit plus walking at 3.6 km/h, departures every minute from 3:00 to 4:59 am and 11 am to noon on Wednesday, October 14, 2026, median travel time.</li><li><strong>Airports:</strong> trips starting or ending in the O'Hare community area, the Midway census tract, or Garfield Ridge with the tract hidden (mostly Midway).</li><li><strong>Monthly cost:</strong> the median 3 to 5 am fare for the area, times 21.7 rides (five a week).</li></ul>
+<p>The code and notebooks are on GitHub: <a href="https://github.com/dulcetberg/rideshare-after-dark">github.com/dulcetberg/rideshare-after-dark</a></p>
+
+    <div class="evidence-panel">
+      <p>The three notebooks and the figure script are in the repo, from downloading a month of trips to
+      routing every early-morning trip by transit.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/rideshare-after-dark" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
