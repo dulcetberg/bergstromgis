@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is My Metra Train Usually Late? &mdash; Brian Bergstrom</title>
+<meta name="description" content="How often each Metra train reaches your station on time, train by train and station by station, plus where today&#x27;s trains are right now. An independent project, updated every 5 minutes.">
+<link rel="canonical" href="https://bergstromgis.com/work/metra-trains.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Is My Metra Train Usually Late? &mdash; Brian Bergstrom">
+<meta property="og:description" content="How often each Metra train reaches your station on time, train by train and station by station, plus where today&#x27;s trains are right now. An independent project, updated every 5 minutes.">
+<meta property="og:url" content="https://bergstromgis.com/work/metra-trains.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Is My Metra Train Usually Late? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="How often each Metra train reaches your station on time, train by train and station by station, plus where today&#x27;s trains are right now. An independent project, updated every 5 minutes.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="redmap" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" result="gray"/>
+    <feComponentTransfer in="gray" result="normalized">
+      <feFuncR type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncG type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncB type="linear" slope="11.087" intercept="-3.348"/>
+    </feComponentTransfer>
+    <feComponentTransfer in="normalized">
+      <feFuncR type="table" tableValues="0.02 0.18 0.45 0.75 1.0"/>
+      <feFuncG type="table" tableValues="0.00 0.015 0.04 0.10 0.30"/>
+      <feFuncB type="table" tableValues="0.00 0.015 0.03 0.07 0.22"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <style>
+  /* Page-local only. Colours are brand.css tokens, plus status green and amber, always paired with words. */
+  .live { max-width: 980px; margin: 0 auto; padding: 1rem 0 4rem; }
+  .live h1 { font-family: var(--font-heading); color: var(--accent); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15; margin: 1.2rem 0 0.6rem; }
+  .live .dek { color: var(--text-muted); font-size: 1.08rem; max-width: 720px; line-height: 1.6; margin: 0 0 1.2rem; }
+  .live h2 { font-family: var(--font-heading); color: var(--accent); font-weight: 400; font-size: 1.5rem; margin: 2.4rem 0 0.8rem; }
+  .live p { line-height: 1.65; max-width: 720px; }
+  .disclaimer { border-left: 4px solid var(--accent); background: var(--bg-raised); padding: 0.8rem 1rem; font-size: 0.92rem;
+    line-height: 1.55; max-width: 760px; margin: 0 0 0.8rem; }
+  .updated { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-size: 0.92rem; color: var(--text-muted);
+    border: 1px solid var(--rule); background: var(--bg-raised); padding: 0.75rem 1rem; }
+  .updated .pulse { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #5cb85c; flex: none; }
+  .updated.stale { border-color: var(--primary); color: var(--text); }
+  .updated.stale .pulse { background: var(--primary); }
+  .notice { font-size: 0.92rem; color: var(--text); border: 1px dashed var(--text-muted); padding: 0.7rem 1rem; margin: 0.8rem 0 0; max-width: 760px; }
+  .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem 1.2rem; margin: 0.4rem 0 0.4rem; }
+  .pickers label, .pickers legend { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .pickers select { width: 100%; font: inherit; font-size: 1rem; padding: 0.6rem 0.7rem; background: var(--bg-deep); color: var(--text);
+    border: 1px solid var(--text-muted); border-radius: 4px; }
+  .pickers select:focus, .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pickers fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .seg { display: flex; border: 1px solid var(--text-muted); border-radius: 4px; overflow: hidden; }
+  .seg label { flex: 1; margin: 0; font-weight: 400; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span { display: block; text-align: center; padding: 0.6rem 0.4rem; cursor: pointer; font-size: 0.92rem; background: var(--bg-deep); }
+  .seg input:checked + span { background: var(--accent); color: var(--bg-deep); font-weight: 700; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 0.9rem 0; }
+  .live table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  .live th { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-align: left;
+    padding: 0.75rem 0.8rem; border-bottom: 1px solid var(--rule); white-space: nowrap; vertical-align: bottom; }
+  .live td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; vertical-align: top; }
+  .live tr.next td { background: rgba(231, 102, 36, 0.10); }
+  .live tr.past td { color: var(--text-muted); }
+  .live td.time { font-weight: 700; white-space: nowrap; }
+  .live .sub { display: block; font-size: 0.78rem; color: var(--text-muted); font-weight: 400; }
+  .tag { display: inline-block; font-weight: 700; font-size: 0.78rem; padding: 0.12rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: #1f3a22; color: #c9eccb; }
+  .tag.warn { background: #4a3a12; color: #f6dc9a; }
+  .tag.bad { background: var(--primary); color: #fff; }
+  .tag.none { background: transparent; color: var(--text-muted); border: 1px solid var(--rule); font-weight: 400; }
+  .meter { display: inline-block; width: 64px; height: 8px; background: var(--rule); border-radius: 4px; vertical-align: middle;
+    margin-left: 0.4rem; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: #5cb85c; }
+  .live details summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; margin-top: 0.25rem; }
+  .live details ul { margin: 0.35rem 0 0; padding-left: 1.1rem; color: var(--text-muted); font-size: 0.84rem; }
+  .live .note { font-size: 0.85rem; color: var(--text-muted); }
+  .live ul.plain { line-height: 1.65; max-width: 720px; padding-left: 1.2rem; }
+  .breadcrumb { display: inline-block; margin-top: 1.5rem; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  @media (max-width: 640px) { .live .hide-sm { display: none; } }
+</style>
+
+<div class="live container">
+  <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+  <h1>Is My Metra Train Usually Late?</h1>
+  <p class="dek">Pick your line, station and direction to see how often each train actually reaches your station on time,
+    how late it runs when it's late, and where today's trains are right now. Metra's own on-time figures cover whole
+    lines; this goes train by train.</p>
+
+  <p class="disclaimer"><b>An independent project.</b> This site is not sponsored by, affiliated with, or operated by Metra.
+    The data comes from Metra's real-time feed and timetable and is redistributed through this site. The arrival times
+    here are estimates and may be wrong, incomplete or out of date.</p>
+
+  <div class="updated" id="updated" role="status" aria-live="polite"><span class="pulse" aria-hidden="true"></span>
+    <span id="updatedText">Loading the latest data&hellip;</span></div>
+  <p class="notice" id="notice" hidden></p>
+
+  <h2>Find your train</h2>
+  <form class="pickers" id="pickers" onsubmit="return false">
+    <div><label for="line">Line</label><select id="line"></select></div>
+    <div><label for="stop">Your station</label><select id="stop" disabled></select></div>
+    <fieldset><legend>Direction</legend><div class="seg">
+      <label><input type="radio" name="dir" value="1" checked><span>To Chicago</span></label>
+      <label><input type="radio" name="dir" value="0"><span>Away from Chicago</span></label></div></fieldset>
+    <fieldset><legend>Schedule</legend><div class="seg">
+      <label><input type="radio" name="day" value="weekday"><span>Weekday</span></label>
+      <label><input type="radio" name="day" value="saturday"><span>Sat</span></label>
+      <label><input type="radio" name="day" value="sunday"><span>Sun</span></label></div></fieldset>
+  </form>
+  <p class="note" id="sched"></p>
+  <div class="scroll" id="results" hidden><table>
+    <thead><tr><th scope="col">Due at your station</th><th scope="col">Train</th><th scope="col">On time</th>
+      <th scope="col">Usually</th><th scope="col" id="nowHead">Today</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="note">Your choices are saved in the page address, so you can bookmark your train.</p>
+
+  <h2>How this works</h2>
+  <ul class="plain">
+    <li>Metra's real-time feed predicts when each train will reach every station still ahead of it. A station drops off
+      the list once the train gets there, so the last prediction is about when the train arrived. A small program on my
+      computer records the feed every 30 seconds. Checked against the trains' GPS positions, these arrival times were
+      within 2 minutes 97% of the time.</li>
+    <li><b>On time</b> means arriving less than 6 minutes after the scheduled time, Metra's own standard. Metra measures
+      it only where a train ends its trip; here it's measured at your station. Arriving early counts as on time.</li>
+    <li><b>Usually</b> is the typical (median) arrival. When a train runs 6 or more minutes late at least 1 run in 10,
+      the table says so. "Recent runs" lists the last 10.</li>
+    <li>History starts on January 4, 2027, when Metra's regular schedule returned after the holidays. Each train's record
+      is tied to its scheduled time at your station, so when Metra changes a timetable the record starts over.</li>
+    <li>"Right now" times are Metra's own current predictions, passed along as they are. Trains Metra doesn't report on,
+      and runs missing from the feed, are left out, so a train that never ran won't show up as late. Cancellations are
+      not counted.</li>
+    <li>The page can be up to about 10 minutes behind, and it stops updating if my computer is off (the box at the top
+      turns red). Check Metra's own app or site before you travel. This page will keep running through at least May 31,
+      2027. By Brian Bergstrom.</li>
+  </ul>
+</div>
+
+<script data-goatcounter="https://bergstromgis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  const DEFAULT_SRC = "https://raw.githubusercontent.com/dulcetberg/metra-train-status/main/";
+  const p = new URLSearchParams(location.search).get("status");
+  const SRC = (p && /^http:\/\/localhost[:/]/.test(p) ? p : DEFAULT_SRC).replace(/\/?$/, "/");
+  const STALE_MIN = 20;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const fmtTime = d => d.toLocaleString("en-US", {timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+  const fmtDay = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
+  function clock(hm) {
+    let [h, m] = hm.split(":").map(Number); h = h % 24;
+    return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm");
+  }
+  function lateText(sec) {
+    const m = Math.round(sec / 60);
+    if (m <= -1) return `${-m} min early`;
+    if (m === 0) return "on time";
+    return `${m} min late`;
+  }
+  function tag(sec, words) {
+    const m = Math.round(sec / 60), cls = m <= 2 ? "ok" : m < 6 ? "warn" : "bad";
+    return `<span class="tag ${cls}">${esc(words || lateText(sec))}</span>`;
+  }
+  const chiNow = () => {
+    const parts = new Intl.DateTimeFormat("en-US", {timeZone: "America/Chicago", hour: "numeric", minute: "numeric", hourCycle: "h23"})
+      .formatToParts(new Date());
+    return +parts.find(x => x.type === "hour").value * 60 + +parts.find(x => x.type === "minute").value;
+  };
+
+  let META = null, LINE = null;
+  const cache = {};
+  const params = new URLSearchParams(location.hash.slice(1));
+
+  async function getJSON(path) {
+    const r = await fetch(SRC + path + "?t=" + Math.floor(Date.now() / 6e4), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+
+  function saveState() {
+    const h = new URLSearchParams({line: $("line").value, stop: $("stop").value,
+      dir: document.querySelector("input[name=dir]:checked").value, day: document.querySelector("input[name=day]:checked").value});
+    history.replaceState(null, "", "#" + h.toString());
+    try { localStorage.setItem("metraPick", h.toString()); } catch (e) {}
+  }
+
+  function renderUpdated() {
+    const box = $("updated");
+    if (!META.updated) { $("updatedText").textContent = "No data yet."; return; }
+    const upd = new Date(META.updated), mins = (Date.now() - upd) / 6e4, stale = mins > STALE_MIN;
+    box.classList.toggle("stale", stale);
+    $("updatedText").innerHTML = (stale ? "<b>This page may be out of date.</b> " : "") +
+      `Data last updated ${esc(fmtTime(upd))}` + (stale ? "." : ". Updates every 5 minutes.");
+    const n = $("notice");
+    if (META.history_days < 5) {
+      n.hidden = false;
+      n.innerHTML = META.history_days === 0
+        ? `Train history starts on <b>January 4, 2027</b>, when Metra's regular schedule returns after the holidays. Until then this page shows today's trains and Metra's live predictions, and the on-time columns stay empty.`
+        : `Train history started on January 4, 2027, so each train has only a few runs so far. Treat these numbers as early.`;
+    } else n.hidden = true;
+  }
+
+  function fillStops() {
+    const sel = $("stop"), want = sel.value || params.get("stop");
+    sel.innerHTML = LINE.stations.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+    sel.disabled = false;
+    if (want && LINE.stations.some(s => s.id === want)) sel.value = want;
+  }
+
+  function renderRows() {
+    if (!LINE) return;
+    const stop = $("stop").value, dir = +document.querySelector("input[name=dir]:checked").value,
+      day = document.querySelector("input[name=day]:checked").value, tt = LINE.timetable[day];
+    const isToday = tt.date === META.today;
+    $("sched").textContent = isToday ? `Today's timetable (${fmtDay(tt.date)}).`
+      : `Timetable for ${fmtDay(tt.date)}, the next ${day === "weekday" ? "weekday" : day === "saturday" ? "Saturday" : "Sunday"}.`;
+    const trains = tt.trains.filter(t => t.dir === dir && t.times[stop])
+      .sort((a, b) => a.times[stop].localeCompare(b.times[stop]));
+    $("results").hidden = false;
+    if (!trains.length) {
+      $("rows").innerHTML = `<tr><td colspan="5">No ${dir ? "Chicago-bound" : "outbound"} trains stop here on this schedule.</td></tr>`;
+      return;
+    }
+    const now = chiNow();
+    let nextMarked = false, html = "";
+    for (const t of trains) {
+      const hm = t.times[stop], [h, m] = hm.split(":").map(Number), mins = h * 60 + m;
+      const s = LINE.stats[`${t.no}|${stop}|${hm}`];
+      const liveSec = isToday && LINE.live[t.trip] ? LINE.live[t.trip][stop] : undefined;
+      const todaySec = isToday ? LINE.today[`${t.trip}|${stop}`] : undefined;
+      let cls = "";
+      if (isToday && todaySec !== undefined) cls = "past";
+      else if (isToday && !nextMarked && mins >= now - 5) { cls = "next"; nextMarked = true; }
+
+      let ontime = `<span class="tag none">no runs yet</span>`, usual = "";
+      if (s) {
+        const pct = Math.round(100 * s.on / s.n);
+        ontime = `${s.on} of ${s.n} run${s.n === 1 ? "" : "s"}<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`;
+        usual = tag(s.med) + (s.p90 != null && s.p90 >= 360 ? `<span class="sub">1 in 10 runs: ${Math.round(s.p90 / 60)}+ min late</span>` : "");
+        usual += `<details><summary>Recent runs</summary><ul>` +
+          s.recent.map(([d, x]) => `<li>${esc(fmtDay(d))}: ${esc(lateText(x))}</li>`).join("") +
+          `</ul><span class="sub">Worst: ${esc(lateText(s.worst))}</span></details>`;
+      }
+      let today = "";
+      if (todaySec !== undefined) today = tag(todaySec, "Arrived " + lateText(todaySec));
+      else if (liveSec !== undefined) today = tag(liveSec, lateText(liveSec)) + `<span class="sub">Metra's current prediction</span>`;
+      else if (isToday && mins < now - 30) today = `<span class="note">No report</span>`;
+      html += `<tr class="${cls}"><td class="time">${esc(clock(hm))}${cls === "next" ? '<span class="sub">next</span>' : ""}</td>
+        <td>Train ${esc(t.no)}<span class="sub">to ${esc(t.to)}</span></td><td>${ontime}</td><td>${usual}</td><td>${today}</td></tr>`;
+    }
+    $("rows").innerHTML = html;
+  }
+
+  async function loadLine(id, quiet) {
+    try {
+      cache[id] = await getJSON(`lines/${encodeURIComponent(id)}.json`);
+      if ($("line").value === id) { LINE = cache[id]; if (!quiet) fillStops(); renderRows(); }
+    } catch (e) {
+      if (!quiet) $("sched").textContent = "Couldn't load this line right now. Try again in a minute.";
+    }
+  }
+
+  function onChange() { saveState(); renderRows(); }
+
+  async function init() {
+    try { META = await getJSON("meta.json"); }
+    catch (e) { $("updatedText").textContent = "Couldn't load the data right now. Check Metra's own app or site."; return; }
+    if (!params.get("line")) {
+      try { new URLSearchParams(localStorage.getItem("metraPick") || "").forEach((v, k) => params.set(k, v)); } catch (e) {}
+    }
+    renderUpdated();
+    $("line").innerHTML = META.lines.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join("");
+    if (params.get("line") && META.lines.some(l => l.id === params.get("line"))) $("line").value = params.get("line");
+    const dow = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Chicago"})).getDay();
+    const day = params.get("day") || (dow === 6 ? "saturday" : dow === 0 ? "sunday" : "weekday");
+    document.querySelector(`input[name=day][value=${["weekday", "saturday", "sunday"].includes(day) ? day : "weekday"}]`).checked = true;
+    if (params.get("dir") === "0") document.querySelector("input[name=dir][value='0']").checked = true;
+    $("line").addEventListener("change", () => { LINE = null; $("stop").value = ""; params.delete("stop");
+      if (cache[$("line").value]) { LINE = cache[$("line").value]; fillStops(); onChange(); }
+      else loadLine($("line").value).then(saveState); });
+    $("stop").addEventListener("change", onChange);
+    document.querySelectorAll("#pickers input").forEach(i => i.addEventListener("change", onChange));
+    await loadLine($("line").value);
+    saveState();
+    setInterval(async () => {
+      try { META = await getJSON("meta.json"); renderUpdated(); } catch (e) {}
+      if ($("line").value) loadLine($("line").value, true);
+    }, 2 * 60 * 1000);
+  }
+  init();
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+</body>
+</html>
