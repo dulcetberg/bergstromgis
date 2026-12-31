@@ -76,7 +76,7 @@ window.MORE_STORIES = [
  },
  {
   "url": "work/ice-detention-map.html",
-  "title": "ICE Detention Facility Map",
+  "title": "ICE Detention Centers Map",
   "img": "images/ice-detention-map.jpg",
   "date": "2026-12-29",
   "topic": "world",
