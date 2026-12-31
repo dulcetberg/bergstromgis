@@ -234,3 +234,69 @@
   var last = panels[panels.length - 1];
   if (last) last.insertAdjacentElement('afterend', box); else main.appendChild(box);
 })();
+
+// "Share this story" row at the end of every post page, just above
+// "More stories". Plain share links (no third-party scripts or trackers);
+// each link carries ?ref=share-<site> so GoatCounter shows which shares
+// bring visitors back.
+(function () {
+  if (location.pathname.indexOf('/work/') === -1) return;
+  var main = document.querySelector('.blog-main');
+  if (!main || document.querySelector('.share-story')) return;
+
+  var canon = document.querySelector('link[rel="canonical"]');
+  var base = (canon ? canon.href : location.origin + location.pathname).split('?')[0];
+  var h1 = document.querySelector('h1');
+  var title = (h1 ? h1.textContent : document.title.replace(/\s+[—-]\s+Brian Bergstrom$/, '')).trim();
+  function link(site) { return base + '?ref=share-' + site; }
+  var enc = encodeURIComponent;
+
+  var sites = [
+    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(link('facebook'))],
+    ['Bluesky', 'https://bsky.app/intent/compose?text=' + enc(title + ' ' + link('bluesky'))],
+    ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(link('linkedin'))],
+    ['Reddit', 'https://www.reddit.com/submit?url=' + enc(link('reddit')) + '&title=' + enc(title)],
+    ['Email', 'mailto:?subject=' + enc(title) + '&body=' + enc(title + '\n\n' + link('email'))]
+  ];
+
+  var box = document.createElement('section');
+  box.className = 'share-story';
+  box.setAttribute('aria-labelledby', 'share-story-heading');
+  var html = '<h2 id="share-story-heading">Share this story</h2><div class="share-buttons">';
+  if (navigator.share) {
+    html += '<button type="button" class="share-btn share-native">Share&hellip;</button>';
+  }
+  sites.forEach(function (s) {
+    var ext = s[0] !== 'Email';
+    html += '<a class="share-btn" href="' + s[1] + '"' +
+      (ext ? ' target="_blank" rel="noopener"' : '') + '>' + s[0] +
+      (ext ? ' <span class="visually-hidden">(opens in a new tab)</span>' : '') + '</a>';
+  });
+  html += '<button type="button" class="share-btn share-copy">Copy link</button>' +
+    '</div><p class="share-status" aria-live="polite"></p>';
+  box.innerHTML = html;
+
+  var status = box.querySelector('.share-status');
+  box.querySelector('.share-copy').addEventListener('click', function () {
+    var url = link('copy');
+    function done() { status.textContent = 'Link copied.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { status.textContent = url; });
+    } else {
+      status.textContent = url;
+    }
+  });
+  var nat = box.querySelector('.share-native');
+  if (nat) nat.addEventListener('click', function () {
+    navigator.share({ title: title, url: link('native') }).catch(function () {});
+  });
+
+  var more = document.querySelector('.more-stories');
+  if (more) {
+    more.insertAdjacentElement('beforebegin', box);
+  } else {
+    var panels = main.querySelectorAll('.evidence-panel');
+    var last = panels[panels.length - 1];
+    if (last) last.insertAdjacentElement('afterend', box); else main.appendChild(box);
+  }
+})();
