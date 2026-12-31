@@ -746,3 +746,32 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
   padding: 2rem 0;
 }
+
+/* ---- "More stories" box at the end of each post (js/blog-sidebar.js) ---- */
+.more-stories {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.more-stories h2 { margin: 0 0 1.25rem; }
+.more-stories-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .more-stories-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.more-stories .card-body { padding: 1rem 1.1rem 1.2rem; }
+.more-stories .card-body h3 { font-size: 1rem; line-height: 1.35; }
+.more-stories .card-body h3 a { color: var(--text); text-decoration: none; }
+.more-stories .card-body h3 a:hover,
+.more-stories .card-body h3 a:focus-visible { color: var(--accent); text-decoration: underline; }
+.more-stories-all { margin: 1.25rem 0 0; font-weight: 600; }
+.more-stories-all a { color: var(--accent); }
+@media (max-width: 559px) {
+  .more-stories .project-card { flex-direction: row; align-items: center; }
+  .more-stories .card-media { flex: 0 0 120px; padding: 6px; }
+  .more-stories .card-body { padding: 0.75rem 1rem; }
+}

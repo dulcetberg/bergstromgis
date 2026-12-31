@@ -182,3 +182,55 @@
   renderCalendar();
   applyFilters();
 })();
+
+// "More stories" box at the end of every post page. Reads window.MORE_STORIES
+// (blog-post-data.js, generated from blog.html by tools/more_stories.py):
+// two stories on the same topic, best first, plus the newest story from
+// another topic, so recent posts get seen from older ones.
+(function () {
+  if (location.pathname.indexOf('/work/') === -1) return;
+  var main = document.querySelector('.blog-main');
+  var all = window.MORE_STORIES || [];
+  if (!main || !all.length || document.querySelector('.more-stories')) return;
+
+  var here = location.pathname.split('/').pop();
+  var cur = null;
+  all.forEach(function (s) { if (s.url.split('/').pop() === here) cur = s; });
+  var others = all.filter(function (s) { return s !== cur; });
+
+  var picks = [];
+  function add(s) { if (s && picks.indexOf(s) === -1 && picks.length < 3) picks.push(s); }
+  if (cur && cur.topic) {
+    others.filter(function (s) { return s.topic === cur.topic; })
+      .sort(function (a, b) { return a.rank - b.rank; })
+      .slice(0, 2).forEach(add);
+    add(others.filter(function (s) { return s.topic !== cur.topic; })[0]);
+  }
+  others.forEach(add); // newest first fills any gaps
+  if (!picks.length) return;
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  var cards = picks.map(function (s) {
+    var href = '../' + s.url + '?ref=more-stories';
+    var img = s.img
+      ? '<a class="card-media" href="' + href + '" tabindex="-1" aria-hidden="true">' +
+        '<img src="../' + encodeURI(s.img) + '" alt="" loading="lazy"></a>'
+      : '';
+    return '<article class="project-card">' + img +
+      '<div class="card-body"><h3><a href="' + href + '">' + esc(s.title) + '</a></h3></div></article>';
+  }).join('');
+
+  var box = document.createElement('section');
+  box.className = 'more-stories';
+  box.setAttribute('aria-labelledby', 'more-stories-heading');
+  box.innerHTML = '<h2 id="more-stories-heading">More stories</h2>' +
+    '<div class="more-stories-grid">' + cards + '</div>' +
+    '<p class="more-stories-all"><a href="../blog.html">See all stories <span aria-hidden="true">&rarr;</span></a></p>';
+  var panels = main.querySelectorAll('.evidence-panel');
+  var last = panels[panels.length - 1];
+  if (last) last.insertAdjacentElement('afterend', box); else main.appendChild(box);
+})();
