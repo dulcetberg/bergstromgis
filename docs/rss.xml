@@ -5,7 +5,14 @@
   <link>https://bergstromgis.com/blog.html</link>
   <description>Weekly and biweekly GIS projects and write-ups from Brian Bergstrom: civic data journalism, humanitarian mapping, and personal-interest builds.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 30 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 04:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Which 'L' Stations Came Back?</title>
+      <link>https://bergstromgis.com/work/l-station-recovery.html</link>
+      <guid isPermaLink="true">https://bergstromgis.com/work/l-station-recovery.html</guid>
+      <pubDate>Thu, 31 Dec 2026 04:30:00 GMT</pubDate>
+      <description>Chicagoans ride the 'L' on weekends almost as much as in 2019, but weekdays are at 64%, with Mondays and Fridays lowest. Station by station: Chinatown and Fulton Market grew, the Forest Park Blue Line didn't.</description>
+    </item>
     <item>
       <title>Who Takes an Uber at 4 A.M. in Chicago?</title>
       <link>https://bergstromgis.com/work/rideshare-after-dark.html</link>

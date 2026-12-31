@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which 'L' Stations Came Back? &mdash; Brian Bergstrom</title>
+<meta name="description" content="Nearly seven years after COVID, Chicagoans ride the &#x27;L&#x27; on weekends almost as much as in 2019, but weekdays are at 64%. Station by station: which came back, which didn&#x27;t, and why Mondays and Fridays lag.">
+<link rel="canonical" href="https://bergstromgis.com/work/l-station-recovery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Which 'L' Stations Came Back? &mdash; Brian Bergstrom">
+<meta property="og:description" content="Nearly seven years after COVID, Chicagoans ride the &#x27;L&#x27; on weekends almost as much as in 2019, but weekdays are at 64%. Station by station: which came back, which didn&#x27;t, and why Mondays and Fridays lag.">
+<meta property="og:image" content="https://bergstromgis.com/images/l-station-recovery.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Chicago&#x27;s &#x27;L&#x27; stations colored by how many weekday riders each has in 2026 compared with 2019. Most are at 50 to 80 percent. Cermak-Chinatown and Morgan are busier than in 2019; the Forest Park branch of the Blue Line is under 50 percent.">
+<meta property="og:url" content="https://bergstromgis.com/work/l-station-recovery.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which 'L' Stations Came Back? &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="Nearly seven years after COVID, Chicagoans ride the &#x27;L&#x27; on weekends almost as much as in 2019, but weekdays are at 64%. Station by station: which came back, which didn&#x27;t, and why Mondays and Fridays lag.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/l-station-recovery.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="redmap" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" result="gray"/>
+    <feComponentTransfer in="gray" result="normalized">
+      <feFuncR type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncG type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncB type="linear" slope="11.087" intercept="-3.348"/>
+    </feComponentTransfer>
+    <feComponentTransfer in="normalized">
+      <feFuncR type="table" tableValues="0.02 0.18 0.45 0.75 1.0"/>
+      <feFuncG type="table" tableValues="0.00 0.015 0.04 0.10 0.30"/>
+      <feFuncB type="table" tableValues="0.00 0.015 0.03 0.07 0.22"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Which 'L' Stations Came Back?</h1>
+      <p class="subtitle">Nearly seven years after COVID arrived, Chicagoans ride the 'L' on weekends almost as much as they did in 2019. On weekdays they don't, and the gap is biggest on Mondays and Fridays.</p>
+      <div class="meta-row">
+        <span class="stat">64% of 2019 weekday riders</span><span class="stat">91% of 2019 weekend riders</span><span class="stat">119% at Cermak-Chinatown</span><span class="stat">35% at Harlem on the Forest Park Blue Line</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../l-station-recovery/00-hero.webp" width="1200" height="630" alt="Map of Chicago&#x27;s &#x27;L&#x27; stations colored by how many weekday riders each has in 2026 compared with 2019. Most are at 50 to 80 percent. Cermak-Chinatown and Morgan are busier than in 2019; the Forest Park branch of the Blue Line is under 50 percent.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>64%</b><span>Of 2019's weekday 'L' riders, January to October 2026</span></div><div><b>91%</b><span>Of 2019's weekend riders</span></div><div><b>60%</b><span>Mondays, the emptiest weekday (Fridays 62%)</span></div><div><b>119%</b><span>Cermak-Chinatown, the station that grew most</span></div></div>
+<h2 id="the-short-answer">The short answer</h2>
+<p>CTA counts everyone who walks through the fare gates at every 'L' station, every day, and the city publishes the daily totals back to 2001. I compared January to October 2026 with the same months of 2019, the last year before COVID.</p>
+<p>What I found:</p>
+<ul><li><strong>Weekends are nearly back. Weekdays aren't.</strong> On an average weekday in 2026 there were <strong>379,000 entries</strong>, <strong>64%</strong> of 2019. On Saturdays and Sundays it's <strong>91%</strong>.</li><li><strong>Mondays and Fridays came back least</strong>, at <strong>60%</strong> and <strong>62%</strong>. Tuesdays to Thursdays are at 66 to 67%. That's the shape of hybrid work: the office days are the middle of the week.</li><li><strong>Downtown came back for weekends, not for work.</strong> Downtown stations are at <strong>61%</strong> on weekdays but <strong>94%</strong> on weekends.</li><li><strong>A few stations are busier than in 2019</strong>: Cermak-Chinatown (<strong>119%</strong>) and Morgan in the Fulton Market (<strong>108%</strong>). The <strong>Forest Park branch of the Blue Line</strong> is the lowest in the system, at <strong>35 to 39%</strong>.</li></ul>
+<h2 id="the-whole-system">The whole system</h2>
+<figure class=""><a href="../l-station-recovery/01-system.webp" title="Open full size"><img src="../l-station-recovery/01-system.webp" width="1500" height="750" loading="lazy" alt="Line chart of average daily entries at all CTA &#x27;L&#x27; stations, January to October of each year from 2001 to 2026, as a share of 2019. Weekdays rose to about 108 percent of the 2019 level in 2015, fell to 37 percent in 2020 and 32 percent in 2021, and have climbed to 64 percent in 2026. Weekends peaked near 122 percent in 2014, fell to under 40 percent in 2020, and have climbed to 91 percent in 2026."></a><figcaption>January to October of each year. Weekends are Saturdays and Sundays together. Click to open full size.</figcaption></figure>
+<p>'L' ridership was already falling before COVID. Weekday entries peaked in 2015 and had dropped about 7% by 2019, and weekends fell faster. Then 2020 cut everything to about a third.</p>
+<p>Since then weekends have climbed back steadily, to <strong>91%</strong> of 2019 this year. Weekdays have climbed too, but more slowly, to <strong>64%</strong>. Saturday and Sunday ridership is now about where it was in 2008. Weekday ridership is lower than in any year before COVID back to 2001, when this data starts.</p>
+<h2 id="mondays-and-fridays">Mondays and Fridays</h2>
+<figure class=""><a href="../l-station-recovery/02-day-of-week.webp" title="Open full size"><img src="../l-station-recovery/02-day-of-week.webp" width="1200" height="690" loading="lazy" alt="Bar chart of weekday &#x27;L&#x27; entries in 2026 as a share of 2019 by day of the week. Monday 60 percent (340,000 vs 569,000 entries), Tuesday 66 percent, Wednesday 67 percent, Thursday 67 percent, Friday 62 percent (361,000 vs 584,000). Monday and Friday are highlighted."></a><figcaption>Average entries per day at all 'L' stations, January to October, 2026 vs 2019. Click to open full size.</figcaption></figure>
+<p>In 2019, every weekday was about as busy as the others, around 570,000 to 600,000 entries. In 2026 the middle of the week is clearly busier: about <strong>400,000</strong> on Tuesdays, Wednesdays and Thursdays, and only <strong>340,000</strong> on Mondays and <strong>361,000</strong> on Fridays. Those are the most common work-from-home days.</p>
+<h2 id="station-by-station">Station by station</h2>
+<figure class=""><a href="../l-station-recovery/03-station-map.webp" title="Open full size"><img src="../l-station-recovery/03-station-map.webp" width="1050" height="1350" loading="lazy" alt="Map of Chicago with a dot for every &#x27;L&#x27; station, sized by its 2019 weekday riders and colored by 2026 weekday riders as a share of 2019. Most stations are at 50 to 80 percent. Cermak-Chinatown (119 percent) and Morgan (108 percent) are busier than in 2019. O&#x27;Hare is at 88 percent. The Blue Line&#x27;s Forest Park branch stations west of downtown are under 50 percent, Forest Park itself 38 percent, and Monroe/State in the Loop is at 44 percent."></a><figcaption>142 stations open through both periods. Bigger dot = busier in 2019. Click to open full size.</figcaption></figure>
+<p>I compared 142 stations that were open through both periods. Half of them are below <strong>65%</strong> of their 2019 weekday riders, and half above.</p>
+<figure class=""><a href="../l-station-recovery/04-stations.webp" title="Open full size"><img src="../l-station-recovery/04-stations.webp" width="1350" height="1050" loading="lazy" alt="Bar chart of the eight stations that came back most and the eight that came back least, weekday entries 2026 as a share of 2019, among stations with at least 1,000 a day in 2019. Most: Cermak-Chinatown 119 percent, Morgan 108, Washington/Wabash 98, Grand/Milwaukee 97, Cermak-McCormick Place 92, O&#x27;Hare 88, Sox-35th 83, Addison on the Red Line 81. Least: Harlem-Forest Park 35, Oak Park-Forest Park 36, Pulaski-Forest Park 37, Forest Park 38, Western-Forest Park 38, Austin-Forest Park 39, Racine 39, Monroe/State 44."></a><figcaption>Stations with at least 1,000 weekday entries a day in 2019. Washington/Wabash is helped by the closure of nearby State/Lake. Click to open full size.</figcaption></figure>
+<p><strong>The ones that came back</strong> are mostly places people go for reasons other than an office job:</p>
+<ul><li><strong>Cermak-Chinatown</strong> on the Red Line is busier than before COVID, at <strong>119%</strong> of 2019 on weekdays and 164% on weekends.</li><li><strong>Morgan</strong> on the Green and Pink lines, in the Fulton Market, has grown with the restaurants and offices around it: <strong>108%</strong> on weekdays, and more than double 2019 on weekends.</li><li><strong>Cermak-McCormick Place</strong> (92%), <strong>O'Hare</strong> (88%) and <strong>Sox-35th</strong> (83%) serve the convention center, the airport and the ballpark.</li></ul>
+<p><strong>The ones that didn't</strong> are mostly on the Blue Line's Forest Park branch, which runs through Austin, the West Side and into Oak Park and Forest Park. Harlem, Oak Park, Pulaski, Western, Austin and Forest Park itself are all at <strong>35 to 39%</strong> of 2019. Monthly numbers show the branch has been flat since 2022. It isn't still recovering; it's stuck. Downtown, <strong>Monroe</strong> on the Red and Blue lines (44 and 46%) are the lowest of the busy Loop stations.</p>
+<h2 id="downtown-vs-the-rest">Downtown vs the rest</h2>
+<figure class=""><a href="../l-station-recovery/05-downtown.webp" title="Open full size"><img src="../l-station-recovery/05-downtown.webp" width="1200" height="720" loading="lazy" alt="Bar chart comparing 2026 with 2019. Downtown stations: weekdays 61 percent, weekends 94 percent. The rest of the system: weekdays 67 percent, weekends 90 percent."></a><figcaption>Downtown is the Loop, Near North, Near West and Near South Side. Every station counts, including State/Lake (closed in 2026) and Damen on the Green Line (opened 2024). Click to open full size.</figcaption></figure>
+<p>Downtown here means the Loop, Near North Side, Near West Side and Near South Side: 35 stations. On weekdays they're at <strong>61%</strong> of 2019, a bit below the rest of the system (67%). On weekends it's the other way around: downtown is at <strong>94%</strong>, the rest at <strong>90%</strong>.</p>
+<p>By line, the <strong>Red Line</strong> came back best on weekdays (65%), and the <strong>Pink Line</strong> is the only line busier on weekends than in 2019 (104%). The <strong>Yellow Line</strong> to Skokie came back least, at 61% on weekdays and 79% on weekends.</p>
+<h2 id="what-this-can-t-tell-you">What this can't tell you</h2>
+<ul><li><strong>Who stopped riding.</strong> Entries count trips, not people. A person who went from five office days to three shows up as fewer entries, the same as someone who stopped riding.</li><li><strong>Everyone who rides.</strong> These are entries through the fare gates. People who get on without paying at the gates aren't counted, and transfers between trains inside a station aren't new entries. Some of the drop may be riders the gates no longer see.</li><li><strong>Buses.</strong> This is the 'L' only. CTA's buses have their own story.</li><li><strong>Closed and new stations.</strong> State/Lake has been closed for rebuilding all of 2026, so its riders now enter at nearby Loop stations, and Washington/Wabash and Clark/Lake look better than they otherwise would. I left State/Lake out of the station comparison but kept it in the downtown and line totals, at zero for 2026. The same goes for the new Damen station on the Green Line, which opened in 2024.</li><li><strong>November and December.</strong> The data runs through October 31, 2026, so every year here is January to October.</li></ul>
+<h2 id="data-and-methods">Data and methods</h2>
+<ul><li><strong>Ridership:</strong> City of Chicago data portal, CTA Ridership, 'L' Station Entries, Daily Totals, January 1, 2001 to October 31, 2026. Average entries per day, January to October, by weekday, Saturday and Sunday (holidays count as Sundays).</li><li><strong>Stations compared:</strong> open through both periods, with at least 200 weekdays of data and no more than 5 days at zero in each year (142 stations).</li><li><strong>Stations and lines:</strong> City of Chicago 'L' stops dataset. <strong>Downtown:</strong> the Loop, Near North Side, Near West Side and Near South Side community areas.</li><li>618 station-days in July and August 2011 appear twice with slightly different counts; they're averaged.</li></ul>
+<p>The code and notebooks are on GitHub: <a href="https://github.com/dulcetberg/l-station-recovery">github.com/dulcetberg/l-station-recovery</a></p>
+
+    <div class="evidence-panel">
+      <p>The notebook and the figure script are in the repo, from downloading 25 years of daily station
+      counts to the station-by-station comparison.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/l-station-recovery" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js"></script>
+<script src="../js/blog-sidebar.js"></script>
+</body>
+</html>
