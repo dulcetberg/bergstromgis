@@ -235,19 +235,19 @@
   if (last) last.insertAdjacentElement('afterend', box); else main.appendChild(box);
 })();
 
-// "Share this story" row at the end of every post page, just above
-// "More stories". Plain share links (no third-party scripts or trackers);
-// each link carries ?ref=share-<site> so GoatCounter shows which shares
-// bring visitors back.
+// Share links on every post page: logo buttons in a panel at the top of
+// the sticky sidebar (desktop), and the same logos in a row under the
+// story's header (phones, where the sidebar drops below the story).
+// Plain share links, no third-party scripts; each carries ?ref=share-<site>
+// so GoatCounter shows which shares bring visitors back.
 (function () {
   if (location.pathname.indexOf('/work/') === -1) return;
-  var main = document.querySelector('.blog-main');
-  if (!main || document.querySelector('.share-story')) return;
+  if (document.querySelector('.share-side')) return;
 
   var canon = document.querySelector('link[rel="canonical"]');
   var base = (canon ? canon.href : location.origin + location.pathname).split('?')[0];
   var h1 = document.querySelector('h1');
-  var title = (h1 ? h1.textContent : document.title.replace(/\s+[—-]\s+Brian Bergstrom$/, '')).trim();
+  var title = (h1 ? h1.textContent : document.title.replace(/\s+[\u2014-]\s+Brian Bergstrom$/, '')).trim();
   function link(site) { return base + '?ref=share-' + site; }
   var enc = encodeURIComponent;
 
@@ -261,6 +261,7 @@
     copy: '<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>',
     share: '<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'
   };
+
   var sites = [
     ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(link('facebook'))],
     ['Bluesky', 'https://bsky.app/intent/compose?text=' + enc(title + ' ' + link('bluesky'))],
@@ -269,71 +270,45 @@
     ['Email', 'mailto:?subject=' + enc(title) + '&body=' + enc(title + '\n\n' + link('email'))]
   ];
 
-  var box = document.createElement('section');
-  box.className = 'share-story';
-  box.setAttribute('aria-labelledby', 'share-story-heading');
-  var html = '<h2 id="share-story-heading">Share this story</h2><div class="share-buttons">';
-  if (navigator.share) {
-    html += '<button type="button" class="share-btn share-native">' + ICONS.share + 'Share&hellip;</button>';
-  }
-  sites.forEach(function (s) {
-    var ext = s[0] !== 'Email';
-    html += '<a class="share-btn" href="' + s[1] + '"' +
-      (ext ? ' target="_blank" rel="noopener"' : '') + '>' + ICONS[s[0].toLowerCase()] + s[0] +
-      (ext ? ' <span class="visually-hidden">(opens in a new tab)</span>' : '') + '</a>';
-  });
-  html += '<button type="button" class="share-btn share-copy">' + ICONS.copy + 'Copy link</button>' +
-    '</div><p class="share-status" aria-live="polite"></p>';
-  box.innerHTML = html;
-
-  var status = box.querySelector('.share-status');
-  box.querySelector('.share-copy').addEventListener('click', function () {
-    var url = link('copy');
-    function done() { status.textContent = 'Link copied.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, function () { status.textContent = url; });
-    } else {
-      status.textContent = url;
+  function build(cls, heading, withNative) {
+    var el = document.createElement('div');
+    el.className = cls;
+    var h = heading + '<div class="share-side-buttons">';
+    if (withNative && navigator.share) {
+      h += '<button type="button" class="share-icon-btn share-native" aria-label="Share" title="Share">' + ICONS.share + '</button>';
     }
-  });
-  var nat = box.querySelector('.share-native');
-  if (nat) nat.addEventListener('click', function () {
-    navigator.share({ title: title, url: link('native') }).catch(function () {});
-  });
-
-  // Compact copy at the top of the sidebar, beside the story (desktop only;
-  // on phones the sidebar drops below the story, so CSS hides it there).
-  var aside = document.querySelector('.blog-sidebar');
-  if (aside && !aside.querySelector('.share-side')) {
-    var panel = document.createElement('div');
-    panel.className = 'sidebar-panel share-side';
-    var ph = '<h2>Share this story</h2><div class="share-side-buttons">';
     sites.forEach(function (s) {
       var ext = s[0] !== 'Email';
-      ph += '<a class="share-icon-btn" href="' + s[1] + '" aria-label="Share on ' + s[0] +
-        (ext ? ' (opens in a new tab)' : '') + '" title="' + s[0] + '"' +
+      var label = ext ? 'Share on ' + s[0] + ' (opens in a new tab)' : 'Share by email';
+      h += '<a class="share-icon-btn" href="' + s[1] + '" aria-label="' + label + '" title="' + s[0] + '"' +
         (ext ? ' target="_blank" rel="noopener"' : '') + '>' + ICONS[s[0].toLowerCase()] + '</a>';
     });
-    ph += '<button type="button" class="share-icon-btn share-copy-side" aria-label="Copy link" title="Copy link">' +
+    h += '<button type="button" class="share-icon-btn share-copy" aria-label="Copy link" title="Copy link">' +
       ICONS.copy + '</button></div><p class="share-status share-status-side" aria-live="polite"></p>';
-    panel.innerHTML = ph.replace('aria-label="Share on Email"', 'aria-label="Share by email"');
-    var sstat = panel.querySelector('.share-status-side');
-    panel.querySelector('.share-copy-side').addEventListener('click', function () {
+    el.innerHTML = h;
+    var stat = el.querySelector('.share-status');
+    el.querySelector('.share-copy').addEventListener('click', function () {
       var url = link('copy');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { sstat.textContent = 'Link copied.'; },
-          function () { sstat.textContent = url; });
-      } else { sstat.textContent = url; }
+        navigator.clipboard.writeText(url).then(function () { stat.textContent = 'Link copied.'; },
+          function () { stat.textContent = url; });
+      } else { stat.textContent = url; }
     });
-    aside.insertBefore(panel, aside.firstChild);
+    var nat = el.querySelector('.share-native');
+    if (nat) nat.addEventListener('click', function () {
+      navigator.share({ title: title, url: link('native') }).catch(function () {});
+    });
+    return el;
   }
 
-  var more = document.querySelector('.more-stories');
-  if (more) {
-    more.insertAdjacentElement('beforebegin', box);
-  } else {
-    var panels = main.querySelectorAll('.evidence-panel');
-    var last = panels[panels.length - 1];
-    if (last) last.insertAdjacentElement('afterend', box); else main.appendChild(box);
+  var aside = document.querySelector('.blog-sidebar');
+  if (aside) aside.insertBefore(build('sidebar-panel share-side', '<h2>Share this story</h2>', false), aside.firstChild);
+
+  var header = document.querySelector('.project-header');
+  if (header) {
+    var row = build('share-top', '<span class="visually-hidden">Share this story</span>', true);
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Share this story');
+    header.appendChild(row);
   }
 })();

@@ -805,3 +805,6 @@ h1, h2, h3, h4 {
 @media (max-width: 899px) { .share-side { display: none; } }
 .share-status-side:empty { display: none; }
 @media (min-width: 900px) { .share-story { display: none; } }
+/* phone share row under the story header; desktop uses the sidebar panel */
+.share-top { margin-top: 1.1rem; }
+@media (min-width: 900px) { .share-top { display: none; } }
