@@ -312,3 +312,38 @@
     header.appendChild(row);
   }
 })();
+
+// Email signup box at the end of every post page, just above "More stories".
+// Posts to Buttondown's public embed endpoint (no scripts loaded from them).
+// Set NEWSLETTER to the Buttondown username; empty means no box is shown.
+(function () {
+  var NEWSLETTER = 'bergstrom';
+  if (!NEWSLETTER || location.pathname.indexOf('/work/') === -1) return;
+  var main = document.querySelector('.blog-main');
+  if (!main || document.querySelector('.signup-box')) return;
+
+  var box = document.createElement('section');
+  box.className = 'signup-box';
+  box.setAttribute('aria-labelledby', 'signup-heading');
+  box.innerHTML =
+    '<h2 id="signup-heading">Get the next story by email</h2>' +
+    '<p>A short email when I publish a new map or data story about Chicago. ' +
+    'No ads, no spam, and you can unsubscribe anytime.</p>' +
+    '<form class="signup-form" action="https://buttondown.com/api/emails/embed-subscribe/' +
+    encodeURIComponent(NEWSLETTER) + '" method="post" target="_blank">' +
+    '<label class="visually-hidden" for="signup-email">Email address</label>' +
+    '<input type="email" id="signup-email" name="email" required autocomplete="email" placeholder="you@example.com">' +
+    '<input type="hidden" name="embed" value="1">' +
+    '<input type="hidden" name="tag" value="site-signup">' +
+    '<button type="submit" class="btn">Subscribe</button>' +
+    '</form>';
+
+  var more = document.querySelector('.more-stories');
+  if (more) {
+    more.insertAdjacentElement('beforebegin', box);
+  } else {
+    var panels = main.querySelectorAll('.evidence-panel');
+    var last = panels[panels.length - 1];
+    if (last) last.insertAdjacentElement('afterend', box); else main.appendChild(box);
+  }
+})();

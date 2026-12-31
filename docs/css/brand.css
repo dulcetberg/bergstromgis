@@ -808,3 +808,20 @@ h1, h2, h3, h4 {
 /* phone share row under the story header; desktop uses the sidebar panel */
 .share-top { margin-top: 1.1rem; }
 @media (min-width: 900px) { .share-top { display: none; } }
+
+/* ---- email signup box (js/blog-sidebar.js) ---- */
+.signup-box {
+  max-width: 68ch; margin: 0 0 2.5rem; padding: 1.5rem 1.75rem;
+  background: var(--bg-raised); border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent); border-radius: 12px;
+}
+.signup-box h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+.signup-box p { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.95rem; }
+.signup-form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.signup-form input[type="email"] {
+  flex: 1 1 220px; min-height: 44px; padding: 0.55rem 0.9rem;
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1.5px solid var(--rule); border-radius: 8px;
+}
+.signup-form input[type="email"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--accent); }
+.signup-form .btn { min-height: 44px; }
