@@ -313,14 +313,18 @@
   }
 })();
 
-// Email signup on every post page: a panel under the calendar in the sticky
+// Email signup on every post page, the homepage, Blog and Start here: a
+// panel under the calendar in the sticky
 // sidebar (desktop), and a box at the end of the story (phones, where the
 // sidebar drops below the story). Posts to Buttondown's public embed
 // endpoint (no scripts loaded from them). NEWSLETTER is the Buttondown
 // username; empty means nothing is shown.
 (function () {
   var NEWSLETTER = 'bergstrom';
-  if (!NEWSLETTER || location.pathname.indexOf('/work/') === -1) return;
+  var page = location.pathname.split('/').pop();
+  var isStory = location.pathname.indexOf('/work/') !== -1;
+  var isHub = ['', 'index.html', 'blog.html', 'start-here.html'].indexOf(page) !== -1;
+  if (!NEWSLETTER || !(isStory || isHub)) return;
   var main = document.querySelector('.blog-main');
   if (!main || document.querySelector('.signup-box')) return;
 
