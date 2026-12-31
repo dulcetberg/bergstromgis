@@ -825,3 +825,44 @@ h1, h2, h3, h4 {
 }
 .signup-form input[type="email"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--accent); }
 .signup-form .btn { min-height: 44px; }
+/* sidebar signup panel (desktop); the end-of-story box is for phones */
+.signup-side p { margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--text-muted); }
+.signup-side .signup-form { flex-direction: column; }
+.signup-side .signup-form input[type="email"] { flex: none; width: 100%; box-sizing: border-box; }
+@media (min-width: 900px) { .signup-box { display: none; } }
+@media (max-width: 899px) { .signup-side { display: none; } }
+/* the sticky sidebar can be taller than the window (share + search +
+   calendar + signup); let it scroll on its own so nothing is cut off */
+@media (min-width: 900px) {
+  .blog-sidebar {
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+    padding-bottom: 0.5rem;
+  }
+}
+/* the Subscribe button: coral gradient with a soft glow */
+.subscribe-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 46px; padding: 0.6rem 1.4rem;
+  font: inherit; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.01em;
+  color: #120D0B;
+  background: linear-gradient(135deg, #FF8A6A 0%, #FF6A52 45%, #F04E36 100%);
+  border: 0; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 106, 82, 0.35), 0 6px 20px rgba(255, 106, 82, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.subscribe-btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.subscribe-arrow { transition: transform 0.2s ease; }
+.subscribe-btn:hover {
+  transform: translateY(-2px); filter: brightness(1.06);
+  box-shadow: 0 0 0 1px rgba(255, 106, 82, 0.55), 0 10px 28px rgba(255, 106, 82, 0.45);
+}
+.subscribe-btn:hover .subscribe-arrow { transform: translateX(3px); }
+.subscribe-btn:active { transform: translateY(0); }
+.subscribe-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-btn, .subscribe-arrow { transition: none; }
+  .subscribe-btn:hover, .subscribe-btn:hover .subscribe-arrow { transform: none; }
+}

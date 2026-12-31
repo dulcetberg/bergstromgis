@@ -313,31 +313,42 @@
   }
 })();
 
-// Email signup box at the end of every post page, just above "More stories".
-// Posts to Buttondown's public embed endpoint (no scripts loaded from them).
-// Set NEWSLETTER to the Buttondown username; empty means no box is shown.
+// Email signup on every post page: a panel under the calendar in the sticky
+// sidebar (desktop), and a box at the end of the story (phones, where the
+// sidebar drops below the story). Posts to Buttondown's public embed
+// endpoint (no scripts loaded from them). NEWSLETTER is the Buttondown
+// username; empty means nothing is shown.
 (function () {
   var NEWSLETTER = 'bergstrom';
   if (!NEWSLETTER || location.pathname.indexOf('/work/') === -1) return;
   var main = document.querySelector('.blog-main');
   if (!main || document.querySelector('.signup-box')) return;
 
+  function form(id) {
+    return '<form class="signup-form" action="https://buttondown.com/api/emails/embed-subscribe/' +
+      encodeURIComponent(NEWSLETTER) + '" method="post" target="_blank">' +
+      '<label class="visually-hidden" for="' + id + '">Email address</label>' +
+      '<input type="email" id="' + id + '" name="email" required autocomplete="email" placeholder="you@example.com">' +
+      '<input type="hidden" name="embed" value="1">' +
+      '<input type="hidden" name="tag" value="site-signup">' +
+      '<button type="submit" class="subscribe-btn">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>' +
+      '<span>Subscribe</span><span class="subscribe-arrow" aria-hidden="true">&rarr;</span></button></form>';
+  }
+  var blurb = 'A short email when I publish a new map or data story about Chicago. No ads, no spam, unsubscribe anytime.';
+
+  var aside = document.querySelector('.blog-sidebar');
+  if (aside) {
+    var panel = document.createElement('div');
+    panel.className = 'sidebar-panel signup-side';
+    panel.innerHTML = '<h2>Get new stories by email</h2><p>' + blurb + '</p>' + form('signup-email-side');
+    aside.appendChild(panel);
+  }
+
   var box = document.createElement('section');
   box.className = 'signup-box';
   box.setAttribute('aria-labelledby', 'signup-heading');
-  box.innerHTML =
-    '<h2 id="signup-heading">Get the next story by email</h2>' +
-    '<p>A short email when I publish a new map or data story about Chicago. ' +
-    'No ads, no spam, and you can unsubscribe anytime.</p>' +
-    '<form class="signup-form" action="https://buttondown.com/api/emails/embed-subscribe/' +
-    encodeURIComponent(NEWSLETTER) + '" method="post" target="_blank">' +
-    '<label class="visually-hidden" for="signup-email">Email address</label>' +
-    '<input type="email" id="signup-email" name="email" required autocomplete="email" placeholder="you@example.com">' +
-    '<input type="hidden" name="embed" value="1">' +
-    '<input type="hidden" name="tag" value="site-signup">' +
-    '<button type="submit" class="btn">Subscribe</button>' +
-    '</form>';
-
+  box.innerHTML = '<h2 id="signup-heading">Get the next story by email</h2><p>' + blurb + '</p>' + form('signup-email');
   var more = document.querySelector('.more-stories');
   if (more) {
     more.insertAdjacentElement('beforebegin', box);
