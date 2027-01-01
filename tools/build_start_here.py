@@ -134,6 +134,9 @@ def main():
   .start-links { padding-left: 1.2rem; line-height: 1.9; }
 """)
     assert 'id="redmap"' in page and "work-toggle" not in page
+    # GoatCounter: Brian asked 2027-01-01 to count the Start here page
+    if "data-goatcounter" not in page:
+        page = page.replace("</body>", '<script data-goatcounter="https://bergstromgis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n' + "</body>", 1)
     (DOCS / "start-here.html").write_text(page)
 
     sm = DOCS / "sitemap.xml"
