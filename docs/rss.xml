@@ -5,7 +5,14 @@
   <link>https://bergstromgis.com/blog.html</link>
   <description>Weekly and biweekly GIS projects and write-ups from Brian Bergstrom: civic data journalism, humanitarian mapping, and personal-interest builds.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 31 Dec 2026 18:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 23:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Did Bike Share Take Riders From the 'L'? Not Even Close.</title>
+      <link>https://bergstromgis.com/work/bike-share-vs-l.html</link>
+      <guid isPermaLink="true">https://bergstromgis.com/work/bike-share-vs-l.html</guid>
+      <pubDate>Thu, 31 Dec 2026 23:30:00 GMT</pubDate>
+      <description>Divvy is booming, with 57% more weekday rides than in 2019. But the 'L' is missing about 209,000 entries every weekday, and the bike trips that look like train trips haven't grown at all.</description>
+    </item>
     <item>
       <title>The Loop's Towers Went Quiet. That's Not Why the 'L' Lags.</title>
       <link>https://bergstromgis.com/work/loop-office-towers.html</link>

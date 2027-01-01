@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did Bike Share Take Riders From the 'L'? Not Even Close. &mdash; Brian Bergstrom</title>
+<meta name="description" content="Chicago&#x27;s Divvy bike share grew 57% since 2019, but the &#x27;L&#x27; is missing about 209,000 entries every weekday. Even if every added bike ride replaced a train ride, that&#x27;s about 3% of the gap, and train-like bike trips haven&#x27;t grown.">
+<link rel="canonical" href="https://bergstromgis.com/work/bike-share-vs-l.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brian Bergstrom">
+<meta property="og:title" content="Did Bike Share Take Riders From the 'L'? Not Even Close. &mdash; Brian Bergstrom">
+<meta property="og:description" content="Chicago&#x27;s Divvy bike share grew 57% since 2019, but the &#x27;L&#x27; is missing about 209,000 entries every weekday. Even if every added bike ride replaced a train ride, that&#x27;s about 3% of the gap, and train-like bike trips haven&#x27;t grown.">
+<meta property="og:image" content="https://bergstromgis.com/images/bike-share-vs-l.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Chicago&#x27;s community areas shaded by how much docked bike share riding grew from 2019 to 2026, with &#x27;L&#x27; stations colored by how far their weekday ridership has recovered. The biggest bike gains are on the North Side lakefront.">
+<meta property="og:url" content="https://bergstromgis.com/work/bike-share-vs-l.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Did Bike Share Take Riders From the 'L'? Not Even Close. &mdash; Brian Bergstrom">
+<meta name="twitter:description" content="Chicago&#x27;s Divvy bike share grew 57% since 2019, but the &#x27;L&#x27; is missing about 209,000 entries every weekday. Even if every added bike ride replaced a train ride, that&#x27;s about 3% of the gap, and train-like bike trips haven&#x27;t grown.">
+<meta name="twitter:image" content="https://bergstromgis.com/images/bike-share-vs-l.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/brand.css?v=20261231g">
+<style>
+  /* Page-local only. Every colour is a brand.css token. */
+  .project-body figure { margin: 2rem 0 0.6rem; }
+  .project-body figure img { display: block; width: 100%; height: auto; }
+  .project-body figure.wide { max-width: none; width: min(100%, 1000px); }
+  .project-body figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.9rem; line-height: 1.55; max-width: 640px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg-raised); margin: 1.5rem 0; }
+  .project-body table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  .project-body th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--rule); font-weight: 700; white-space: nowrap; }
+  .project-body td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top;
+    font-variant-numeric: tabular-nums; }
+  .project-body th.num, .project-body td.num { text-align: right; }
+  .project-body tbody tr:last-child td { border-bottom: none; }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin: 0 0 2rem; }
+  .figures div { background: var(--bg-raised); padding: 1rem; }
+  .figures b { display: block; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; }
+  .figures span { display: block; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.35rem; line-height: 1.4; }
+  @media (max-width: 720px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<!-- seo:start -->
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Did Bike Share Take Riders From the 'L'? Not Even Close.",
+ "description": "Chicago's Divvy bike share grew 57% since 2019, but the 'L' is missing about 209,000 entries every weekday. Even if every added bike ride replaced a train ride, that's about 3% of the gap, and train-like bike trips haven't grown.",
+ "image": [
+  "https://bergstromgis.com/images/bike-share-vs-l.jpg"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Brian Bergstrom",
+  "url": "https://bergstromgis.com/about.html"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "Brian Bergstrom",
+  "url": "https://bergstromgis.com/about.html"
+ },
+ "mainEntityOfPage": "https://bergstromgis.com/work/bike-share-vs-l.html",
+ "datePublished": "2026-12-31",
+ "dateModified": "2026-12-31"
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Primary">
+    <a class="wordmark" href="../index.html">Brian Bergstrom</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../work-civic.html">Work</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../../resume/resume.html">Resume</a></li>
+      <li><a href="../ai-use.html">AI Use</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="redmap" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" result="gray"/>
+    <feComponentTransfer in="gray" result="normalized">
+      <feFuncR type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncG type="linear" slope="11.087" intercept="-3.348"/>
+      <feFuncB type="linear" slope="11.087" intercept="-3.348"/>
+    </feComponentTransfer>
+    <feComponentTransfer in="normalized">
+      <feFuncR type="table" tableValues="0.02 0.18 0.45 0.75 1.0"/>
+      <feFuncG type="table" tableValues="0.00 0.015 0.04 0.10 0.30"/>
+      <feFuncB type="table" tableValues="0.00 0.015 0.03 0.07 0.22"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<main id="main">
+  <section class="site-hero">
+    <div class="hero-base"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-vignette"></div>
+    <svg class="hero-sparkles">
+      <defs>
+        <radialGradient id="sparkGrad">
+          <stop offset="0%" stop-color="#FFEFD6" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#FFB199" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sparkle" data-sx="211" data-sy="414" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-0.2s; animation-duration:2.3s;"/>
+      <circle class="sparkle" data-sx="988" data-sy="388" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.4s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="634" data-sy="539" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-0.8s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="849" data-sy="449" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-2.1s; animation-duration:3.1s;"/>
+      <circle class="sparkle" data-sx="1077" data-sy="463" r="3.5" fill="url(#sparkGrad)" style="animation-delay:-0.5s; animation-duration:2.4s;"/>
+      <circle class="sparkle" data-sx="1260" data-sy="552" r="3.0" fill="url(#sparkGrad)" style="animation-delay:-1.8s; animation-duration:2.8s;"/>
+      <circle class="sparkle" data-sx="1745" data-sy="527" r="4.0" fill="url(#sparkGrad)" style="animation-delay:-1.0s; animation-duration:2.6s;"/>
+      <circle class="sparkle" data-sx="965" data-sy="561" r="3.2" fill="url(#sparkGrad)" style="animation-delay:-2.4s; animation-duration:3.0s;"/>
+      <circle class="sparkle" data-sx="1169" data-sy="592" r="3.3" fill="url(#sparkGrad)" style="animation-delay:-0.1s; animation-duration:2.7s;"/>
+      <circle class="sparkle" data-sx="1262" data-sy="617" r="3.6" fill="url(#sparkGrad)" style="animation-delay:-1.6s; animation-duration:2.5s;"/>
+      <circle class="sparkle" data-sx="1060" data-sy="835" r="3.1" fill="url(#sparkGrad)" style="animation-delay:-0.9s; animation-duration:2.9s;"/>
+      <circle class="sparkle" data-sx="1135" data-sy="816" r="3.4" fill="url(#sparkGrad)" style="animation-delay:-2.0s; animation-duration:2.6s;"/>
+    </svg>
+    <svg class="hero-corner" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <div class="hero-content">
+      <span class="eyebrow">GIS Analyst &middot; Chicago</span>
+      <p class="hero-title">GIS that makes the overlooked undeniable.</p>
+      <p class="lede">Real maps, real data, real people who needed someone to notice. New ones posted here roughly every week.</p>
+    </div>
+  </section>
+
+  <div class="blog-layout container">
+  <div class="blog-main">
+    <div class="container">
+    <a class="breadcrumb" href="../work-personal.html">&larr; Back to personal work</a>
+
+    <header class="project-header">
+      <span class="tag tag-personal">Personal &mdash; Data story</span>
+      <h1>Did Bike Share Take Riders From the 'L'? Not Even Close.</h1>
+      <p class="subtitle">Divvy is booming: 57% more weekday rides than in 2019. But the 'L' is missing about 209,000 entries every weekday, and the bike trips that look like train trips haven't grown at all. Chicago's bikes found new riders instead of taking the train's.</p>
+      <div class="meta-row">
+        <span class="stat">57% more Divvy rides per weekday</span><span class="stat">209,000 fewer &#x27;L&#x27; entries per weekday</span><span class="stat">3% of the gap, at most</span><span class="stat">0.5% from train-like bike trips, at most</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="project-hero-media">
+    <div class="media-inner">
+      <img src="../bike-share-vs-l/00-hero.webp" width="1200" height="630" alt="Map of Chicago&#x27;s community areas shaded by how much docked bike share riding grew from 2019 to 2026, with &#x27;L&#x27; stations colored by how far their weekday ridership has recovered. The biggest bike gains are on the North Side lakefront.">
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="figures"><div><b>57%</b><span>More Divvy rides per weekday than in 2019</span></div><div><b>209,000</b><span>Fewer 'L' entries per weekday</span></div><div><b>3%</b><span>Of the 'L' gap, if every added bike ride replaced a train ride</span></div><div><b>0.5%</b><span>From train-like bike trips, at most</span></div></div>
+<h2 id="the-question">The question</h2>
+<p>When I posted my story on <a href="https://bergstromgis.com/work/l-station-recovery.html">which 'L' stations came back</a>, a reader on Reddit asked a question I hadn't thought to check: how much of the missing 'L' ridership went to Divvy? They'd moved to Chicago the year before and ride Divvy almost everywhere, even in winter.</p>
+<p>It's a fair guess. Divvy has grown a lot since COVID, it added e-bikes, and it now reaches every neighborhood in the city. So I compared Divvy's public trip records with 'L' fare gate entries for the same months, January to October, in 2019 and 2026.</p>
+<p>What I found:</p>
+<ul><li><strong>Divvy grew, but the hole in 'L' ridership is far bigger.</strong> Divvy went from about <strong>12,100</strong> rides per weekday to about <strong>19,000</strong>, roughly 6,900 more. The 'L' went from about <strong>589,000</strong> entries per weekday to about <strong>379,000</strong>, roughly 209,000 fewer. Even if every extra bike ride replaced a train ride, that covers about <strong>3%</strong> of the drop.</li><li><strong>Bike trips that look like train trips didn't grow.</strong> Rides that start near one 'L' station and end near another went from about <strong>2,900</strong> per weekday to about <strong>2,600</strong> at docks. Counting e-bikes parked outside docks generously, maybe <strong>3,900</strong>. Either way, a rounding error next to 209,000.</li><li><strong>Divvy's growth is a different kind of trip.</strong> Casual riders, people paying by the ride or the day, nearly <strong>tripled</strong>. Members grew <strong>31%</strong>. The share of weekday rides at rush hour fell, and evenings and late nights grew.</li><li><strong>Station by station, there's no pattern.</strong> Around the 106 'L' stations with Divvy docks nearby in both years, Divvy didn't grow more where the train came back less. The correlation is essentially zero.</li></ul>
+<h2 id="the-size-of-the-gap">The size of the gap</h2>
+<figure class=""><a href="../bike-share-vs-l/01-headline.webp" title="Open full size"><img src="../bike-share-vs-l/01-headline.webp" width="1500" height="690" loading="lazy" alt="Two horizontal bars, each the length of the 209,333 &#x27;L&#x27; entries lost per weekday from 2019 to 2026. On the first, a small blue segment shows all 6,873 added Divvy rides per weekday, 3.3 percent of the gap. On the second, a thinner orange sliver shows about 1,000 added train-like Divvy rides, 0.5 percent."></a><figcaption>Per weekday, January to October. Both bars assume every added bike ride replaced a train ride. Click to open full size.</figcaption></figure>
+<p>This is the whole story in one picture. Divvy's growth is real: 57% is a lot for any transit service. But it's growth on a base of about 12,000 rides a day. The 'L' was carrying nearly 600,000.</p>
+<p>The 3% is a ceiling, not an estimate. It assumes every new bike ride is someone who used to take the train, and plenty of them aren't: people riding to dinner, to the lake, or home from a bar at midnight. The real share is smaller.</p>
+<h2 id="month-by-month">Month by month</h2>
+<figure class=""><a href="../bike-share-vs-l/02-months.webp" title="Open full size"><img src="../bike-share-vs-l/02-months.webp" width="1650" height="720" loading="lazy" alt="Two line charts by month, January to October. Left: Divvy rides per weekday, rising from about 3,900 in January 2019 and 5,200 in January 2026 to peaks of about 19,200 and 27,800 in August. Right: &#x27;L&#x27; weekday entries as a share of 2019, 61 percent in January, rising to 68 percent in July and August and staying there through October."></a><figcaption>CTA weekdays only, so holidays are left out. Click to open full size.</figcaption></figure>
+<p>Divvy is a summer service. It carries about five times as many weekday rides in August as in January. If bikes were pulling people off the train, the 'L' should look worst in summer, when Divvy is busiest.</p>
+<p>It's the opposite. The 'L' was at about <strong>60%</strong> of 2019 from January to March, and about <strong>68%</strong> from July to October. Riders come back to the train in warm months, the same months Divvy is busiest. In January, the extra Divvy rides covered less than <strong>1%</strong> of the weekday 'L' loss. Even in October, Divvy's best month against 2019, it was under <strong>6%</strong>.</p>
+<h2 id="who-s-riding-and-when">Who's riding, and when</h2>
+<figure class=""><a href="../bike-share-vs-l/03-hours.webp" title="Open full size"><img src="../bike-share-vs-l/03-hours.webp" width="1500" height="720" loading="lazy" alt="Line chart of the share of weekday Divvy rides starting in each hour, 2019 and 2026. 2019 has sharp peaks at 8 a.m. (about 9 percent) and 5 p.m. (about 14 percent). 2026 peaks are lower (about 7 and 12 percent), and 2026 is higher every hour from 7 p.m. to 4 a.m. Rush hours carried 64 percent of rides in 2019 and 57 percent in 2026."></a><figcaption>Rush hour = 6 to 10 a.m. and 3 to 7 p.m. Click to open full size.</figcaption></figure>
+<p>In 2019, Divvy looked like a commuter service: <strong>64%</strong> of weekday rides started in the morning or evening rush (6 to 10 a.m. and 3 to 7 p.m.), with big peaks at 8 a.m. and 5 p.m. In 2026 that share is <strong>57%</strong>. The rush-hour peaks are smaller, and rides after 8 p.m. are way up.</p>
+<p>The riders changed too. Members, the regulars with a membership and the riders most likely to commute, went from about <strong>10,000</strong> to <strong>13,000</strong> rides per weekday, up <strong>31%</strong>. Casual riders went from about <strong>2,100</strong> to <strong>6,000</strong>, up <strong>179%</strong>. Casual riders pay by the ride or the day, so they're less likely to be making the same commute every morning.</p>
+<p>And three quarters of 2026 weekday rides are on e-bikes, which don't appear at all in Divvy's 2019 data. E-bikes make longer and hillier trips easy, so some of the growth is trips nobody would have made on a pedal bike, or on the train.</p>
+<h2 id="trips-the-train-could-have-carried">Trips the train could have carried</h2>
+<p>To find bike trips most likely to replace a train ride, I counted rides that start within 400 meters, about a five-minute walk, of one 'L' station and end within 400 meters of a different one. That's generous: the two stations might be on different lines.</p>
+<p>Those trips didn't grow. There were about <strong>2,864</strong> per weekday in 2019 and <strong>2,625</strong> in 2026, counting trips with a dock at both ends. A third of 2026 rides start or end outside a dock, where the location is too rough to test. If those are train-like at the same rate, the 2026 total is about <strong>3,900</strong>, still only about <strong>1,000</strong> more than 2019, or <strong>0.5%</strong> of the 'L' loss.</p>
+<p>The most common train-like bike trips are short hops in River North and the West Loop: Merchandise Mart to Clinton, Clinton to Morgan, Chicago Avenue to Merchandise Mart. Those are trips of a mile or so where a bike beats walking to a platform and waiting.</p>
+<h2 id="where-divvy-grew">Where Divvy grew</h2>
+<figure class=""><a href="../bike-share-vs-l/04-map.webp" title="Open full size"><img src="../bike-share-vs-l/04-map.webp" width="1200" height="1410" loading="lazy" alt="Map of Chicago&#x27;s 77 community areas shaded by docked Divvy trip ends added per weekday from 2019 to 2026, with &#x27;L&#x27; stations as dots colored by weekday ridership as a share of 2019. The lightest purple, 500 or more added, covers the North Side lakefront and the Near North and Near West Sides. The Loop and the areas just south are gray, fewer than 2019. The Forest Park branch&#x27;s deep orange dots, 35 to 48 percent, sit in dark areas with almost no Divvy."></a><figcaption>Trip ends at docks only (a trip counts at each end that's at a dock); trips parked outside a dock can't be placed. 'L' stations with at least 1,000 weekday entries in 2019. Click to open full size.</figcaption></figure>
+<p>Divvy's network tripled, from 611 docks in 2019 to 1,923 in 2026, and it now has docks in all 77 community areas, up from 45. But most of the new South and Northwest Side docks see only a handful of rides a day. The growth is concentrated where Divvy was already strong: the North Side lakefront (Lake View, Lincoln Park, Uptown), the Near North Side, West Town, Logan Square and Hyde Park.</p>
+<p>The biggest gains near 'L' stations are around <strong>Morgan</strong> in Fulton Market, <strong>Addison</strong> by Wrigley Field, <strong>Clark/Division</strong> and <strong>Merchandise Mart</strong>, busy North Side and West Loop neighborhoods.</p>
+<p>Two places stand out for the opposite reason:</p>
+<ul><li><strong>The Forest Park branch of the Blue Line</strong>, the furthest-behind part of the 'L' at <strong>39%</strong> of 2019, barely has Divvy. Docks near its nine stations see about <strong>85</strong> bike trips a day, the same as in 2019, against about <strong>10,000</strong> train entries lost there every weekday. Divvy's 2026 data has no docks at all in Oak Park or Forest Park.</li><li><strong>The Loop itself.</strong> Divvy rides starting in the Loop are at about <strong>92%</strong> of 2019, even counting e-bikes. Just across the river they're way up (<strong>158%</strong> on the Near North Side, <strong>123%</strong> on the Near West Side). The Loop lost bike commuters too.</li></ul>
+<h2 id="what-this-can-t-tell-you">What this can't tell you</h2>
+<ul><li><strong>What people would have done instead.</strong> The data shows where bike trips went, not whether each rider used to take the train. That's why the numbers here are ceilings.</li><li><strong>Trips parked outside a dock.</strong> A third of 2026 weekday rides start or end outside a dock, with locations rounded to about a kilometer. They're in the citywide totals but can't be placed near specific stations, so the station-level counts for 2026 are a little low.</li><li><strong>Riders who skip the fare gates.</strong> The 'L' numbers are gate entries, so they miss anyone who doesn't tap.</li><li><strong>Scooters and personal bikes.</strong> This is Divvy only. Chicago's scooter program and people riding their own bikes aren't counted.</li><li><strong>Not the same product.</strong> In 2019 Divvy was pedal bikes at docks. In 2026 it's mostly e-bikes that can be left almost anywhere. Some of its growth is new kinds of trips that didn't exist before.</li></ul>
+<h2 id="data-and-methods">Data and methods</h2>
+<ul><li><strong>Bike share trips:</strong> Divvy system data, published by Lyft Bikes and Scooters, LLC, which operates Divvy for the City of Chicago, under the Divvy Data License Agreement. 2019 quarterly files and January to October 2026 monthly files. 2019 stations were located using Divvy's July 2020 file, which uses the same station ids and includes coordinates (611 of 616 stations, covering virtually all trips; 99.4% have the same name in both files). This project is not affiliated with, approved or endorsed by Lyft or the City of Chicago.</li><li><strong>Ridership:</strong> City of Chicago data portal, CTA 'L' Station Entries, Daily Totals, from <a href="https://bergstromgis.com/work/l-station-recovery.html">my 'L' stations story</a>.</li><li><strong>Weekdays:</strong> the CTA's own weekday calendar, so holidays are left out of both datasets. 214 weekdays in 2019, 213 in 2026.</li><li><strong>Near a station:</strong> within 400 meters of an 'L' station. Station comparisons use stations with at least 1,000 weekday entries in 2019, as in the 'L' story. Station-level Divvy counts are trip ends at docks (a trip counts at each end that's at a dock).</li><li><strong>Correlation:</strong> Spearman rank correlation between each station's weekday recovery and the growth in Divvy trip ends within 400 meters, for the 106 stations with Divvy docks nearby in both years (0.02).</li></ul>
+<p>The code and notebooks are on GitHub: <a href="https://github.com/dulcetberg/bike-share-vs-l">github.com/dulcetberg/bike-share-vs-l</a></p>
+
+    <div class="evidence-panel">
+      <p>Both notebooks and the figure script are in the repo, from the bike share trip files and the daily
+      'L' station counts to the station-by-station comparison. The raw trip files aren't included; they're
+      published by Lyft and can be downloaded from Divvy's system data page.</p>
+      <a class="btn btn-outline" href="https://github.com/dulcetberg/bike-share-vs-l" target="_blank" rel="noopener">
+        View the code <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Search and browse by date">
+      <div class="sidebar-panel">
+        <h2>Search posts</h2>
+        <form class="search-field" id="sidebarSearchForm">
+          <label class="visually-hidden" for="blogSearch">Search posts</label>
+          <input type="search" id="blogSearch" name="q" placeholder="Search titles, tags, topics…">
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 104.472 10.03l4.749 4.748 1.414-1.414-4.748-4.749A6 6 0 0010 4zm-4 6a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+          </button>
+        </form>
+        <p class="search-status" id="searchStatus" hidden></p>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2>Browse by date</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">&larr;</button>
+          <span class="cal-label" id="calLabel"></span>
+          <button class="cal-nav" id="calNext" type="button" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="Post dates"></div>
+        <button class="cal-clear" id="calClear" type="button" hidden>Clear date filter</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <svg class="footer-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="255 40" transform="rotate(-58 60 60)" /></svg>
+    <p class="footer-note">&copy; <a href="mailto:brian@bergstromgis.com">Brian Bergstrom</a>. Built by Claude, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js-ready');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script src="../js/hero-sparkles.js"></script>
+<script src="../js/blog-post-data.js?v=20261231g"></script>
+<script src="../js/blog-sidebar.js?v=20261231g"></script>
+<!-- invisible visit count (no cookies) -->
+<script data-goatcounter="https://bergstromgis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
