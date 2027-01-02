@@ -132,8 +132,9 @@ select { background: var(--bg); color: var(--text); border: 1px solid var(--rule
 /* ---- trip guide ---- */
 .pop .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
 .pop button.go { border: 0; font: inherit; font-weight: 600; cursor: pointer; margin: 0; }
-.leaflet-container .pop a.go2 { display: inline-block; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--rule); color: var(--text); text-decoration: none; }
-.leaflet-container .pop a.go2:hover { border-color: var(--accent); }
+.pop .btns .go { flex: 1 1 100%; text-align: center; padding: 8px 12px; font-size: 1.05em; }
+.leaflet-container .pop a.go2 { flex: 1 1 100%; font-size: .9em; color: var(--muted, var(--text)); }
+.leaflet-container .pop a.go2:hover { color: var(--accent); }
 .trip { position: fixed; z-index: 1500; background: var(--bg-raised); border: 1px solid var(--rule); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   overflow-y: auto; font-size: 14px; line-height: 1.5; padding: 14px 16px 16px; }
 .trip[hidden] { display: none; }
@@ -380,7 +381,7 @@ function popup(o) {
     <div class="row"><b>Phone:</b> ${phone}</div>${web}${offers}
     <div class="row"><b>Near transit:</b><br>${near}</div>
     <div class="btns"><button type="button" class="go" data-trip="${o.i}">How do I get there?</button>
-    <a class="go2" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Directions by transit</a></div>
+    <a class="go2" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">or open in Google Maps</a></div>
     <div class="src">Listing from ${esc(o.src)}${o.chk ? ", " + esc(o.chk) : ""}. Not confirmed by phone, so call ahead.</div></div>`;
 }
 const layer = L.layerGroup().addTo(map);
